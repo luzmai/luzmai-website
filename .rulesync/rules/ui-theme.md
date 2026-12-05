@@ -5,15 +5,15 @@ globs: ["src/**/*.astro", "src/**/*.css", "src/**/*.ts", "design/**"]
 
 # UI theme
 
-**Canonical:** the design canvas's Fundamentos, Componentes, and Logo artboards, through their snapshot in `design/` and the procedure in `design/README.md` and `design/SYNC.md` (LUZWEB-4). If this file disagrees with them, they win.
+**Canonical:** the design canvas's Fundamentos, Componentes, and Logo artboards, through their snapshot in `design/` and the procedure in `design/README.md` and `design/SYNC.md` If this file disagrees with them, they win.
 
 ## Tokens
 
-- The tokens are written from Fundamentos: the palette, Línea, the type scale, radii, the one shadow, and spacing. They live in one place in `src/styles/` (the Tailwind v4 `@theme` block, or the tokens file it imports). A feature uses the semantic token names.
+- The tokens are written from Fundamentos: the palette, Línea, the type scale, radii, the one shadow, and spacing. They live in one file, `src/styles/tokens.css` (a Tailwind v4 `@theme` block). Tailwind's default colors, type sizes, radii, and shadows are removed there, so only the tokens exist. A feature uses the token names.
 - **No hex, rgb, font family, radius, or shadow in a component.** No arbitrary Tailwind value (`bg-[#…]`, `text-[13px]`, `rounded-[10px]`) for something a token covers. A value Fundamentos lacks is added to Fundamentos and the tokens together, not to one component.
 - Colors are the palette's only. A transparency is of a palette color. No color is invented to pass contrast: a pair that fails is changed to another palette pair.
 - One shadow. One type family, self-hosted. The type scale is Fundamentos', not Tailwind's defaults.
-- A token change in code updates Fundamentos in the canvas in the same pull request, and a design change lands as a new snapshot in its own pull request (`design/SYNC.md`).
+- A pull request that changes a token asks the orchestrator to update Fundamentos in the canvas; the orchestrator adds the new snapshot to the same pull request. A design change lands as a new snapshot in its own pull request. A builder never edits the canvas (`design/SYNC.md`).
 
 ## The design snapshot
 

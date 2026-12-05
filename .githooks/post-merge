@@ -1,6 +1,7 @@
 #!/bin/sh
-# .claude/ and .cursor/ are generated from .rulesync/, openspec/, and skills-lock.json, and are
-# not committed. Regenerate them when the checked-out tree changes, so the next session reads
-# current rules.
+# The rules, the /web-* commands and skills, and the MCP files in .claude/ and .cursor/ are
+# generated from .rulesync/ and not committed. Regenerate them when the checked-out tree changes,
+# so the next session reads current rules. Only rulesync runs here: OpenSpec and the stack-skill
+# fetcher run from pnpm sync:agents.
 [ -x node_modules/.bin/rulesync ] || exit 0
 pnpm -s sync:rules >/dev/null 2>&1 || echo "Rules sync failed. Run: pnpm sync:rules" >&2

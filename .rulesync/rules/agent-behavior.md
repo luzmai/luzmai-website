@@ -9,12 +9,12 @@ alwaysApply: true
 
 ## Harness
 
-| Layer         | Source                                        | Output                          |
-| ------------- | --------------------------------------------- | ------------------------------- |
-| Stack skills  | `skills-lock.json` → `pnpm sync:stack-skills` | `.agents/skills/`               |
-| Project rules | `.rulesync/rules/`                            | IDE rules, `CLAUDE.md`          |
-| MCP           | `.rulesync/mcp.json`                          | `.mcp.json`, `.cursor/mcp.json` |
-| Process       | `.rulesync/skills/` + `openspec/`             | `/web-*` and `/opsx:*`          |
+| Layer         | Source                                                                      | Output                                         |
+| ------------- | --------------------------------------------------------------------------- | ---------------------------------------------- |
+| Stack skills  | `skills-lock.json` → `pnpm sync:stack-skills`                               | `.agents/skills/`, linked in `.claude/skills/` |
+| Project rules | `.rulesync/rules/`                                                          | IDE rules, `CLAUDE.md`                         |
+| MCP           | `.rulesync/mcp.json`                                                        | `.mcp.json`, `.cursor/mcp.json`                |
+| Process       | `.rulesync/skills/` → `pnpm sync:rules`; `openspec/` → `pnpm sync:openspec` | `/web-*` and `/opsx:*`                         |
 
 **Skill routing:** `openspec/references/agent-skills-routing.md`.
 
@@ -30,13 +30,13 @@ alwaysApply: true
 
 Run the checks and paste their output into the pull request:
 
-| Command                | What it proves                                         |
-| ---------------------- | ------------------------------------------------------ |
-| `pnpm check`           | Types and `.astro` diagnostics                         |
-| `pnpm lint`            | Prettier and ESLint                                    |
-| `pnpm build`           | The site prerenders                                    |
-| `pnpm test`            | The unit tests, once the test runner exists (LUZWEB-4) |
-| `pnpm check:reference` | No mention of the Main Reference App                   |
+| Command                | What it proves                                                          |
+| ---------------------- | ----------------------------------------------------------------------- |
+| `pnpm check`           | Types and `.astro` diagnostics                                          |
+| `pnpm lint`            | Prettier and ESLint                                                     |
+| `pnpm build`           | The site prerenders                                                     |
+| `pnpm test`            | The unit tests (Vitest), including the tokens-against-Fundamentos check |
+| `pnpm check:reference` | No mention of the Main Reference App                                    |
 
 A change to a page or a component adds the visual evidence: screenshots at 1440 and 390 with the Playwright MCP, next to the artboard, and Lighthouse scores (`.rulesync/rules/performance-media.md`). Do not mark a task done without the command output.
 

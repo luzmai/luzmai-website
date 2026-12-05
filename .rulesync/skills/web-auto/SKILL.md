@@ -37,7 +37,7 @@ Do not propose, apply, verify, sync, or archive on a `without spec` issue. If st
 
 ## Evidence on the final head
 
-Before `/web-open-pr`, on a clean tree: `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm lint`, `pnpm build`, `pnpm test` (once the script exists), `pnpm check:reference`, all exit 0. A change to a page or a component adds the screenshots at 1440 and 390 (Playwright MCP) and Lighthouse. A local server uses the port the orchestrator assigned.
+Before `/web-open-pr`, on a clean tree: `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm lint`, `pnpm build`, `pnpm test`, `pnpm check:reference`, all exit 0. A change to a page or a component adds the screenshots at 1440 and 390 (Playwright MCP) and Lighthouse. A local server uses the port the orchestrator assigned.
 
 ## Never
 

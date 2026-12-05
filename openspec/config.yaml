@@ -16,7 +16,7 @@ context: |
   Every page meets WCAG 2.2 AA, honors reduced motion, and has 44 px targets.
   Skill selection: openspec/references/agent-skills-routing.md. Only skills-lock.json keys.
 
-  Checks: pnpm check, pnpm lint, pnpm build, pnpm test (Vitest, once the test runner exists), pnpm check:reference.
+  Checks: pnpm check, pnpm lint, pnpm build, pnpm test (Vitest), pnpm check:reference.
 rules:
   proposal:
     - Include a clear Problem statement.

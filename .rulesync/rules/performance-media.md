@@ -16,7 +16,7 @@ The site is static. It stays fast by shipping little, not by optimizing late. Me
 | Interaction to Next Paint                                  | 200 ms or less                       | Field data, once there is traffic                |
 | Lighthouse Performance, Accessibility, Best Practices, SEO | 90 or above each, mobile and desktop | `pnpm build && pnpm preview`, or the preview URL |
 
-A change that drops a score below its target is fixed in the same pull request, or the pull request names the cause and the issue that fixes it.
+The Lighthouse budget (90 or above in all four categories) is the orchestrator's decision of 2026-12-05. It is checked on every pull request that changes a page, and on every page at the launch check (LUZWEB-15). A change that drops a score below its target is fixed in the same pull request, or the pull request names the cause and the issue that fixes it.
 
 ## Images
 

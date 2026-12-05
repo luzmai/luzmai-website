@@ -26,7 +26,7 @@ Conventional Commit style, with the issue key at the end: `feat(home): the hero 
 - **How** — the approach. When the workflow line is `without spec`, include the four recon sections here.
 - **Acceptance criteria** — the issue's criteria as a checklist, each checked or explained.
 - **Verification** — on the final head:
-  - the commands and their exit codes: `pnpm check`, `pnpm lint`, `pnpm build`, `pnpm test` (once the script exists), `pnpm check:reference`;
+  - the commands and their exit codes: `pnpm check`, `pnpm lint`, `pnpm build`, `pnpm test`, `pnpm check:reference`;
   - when the change has a page or a component: screenshots of the built page at 1440 and 390, the artboards they were compared with, by name, and the differences that stayed, with the reason;
   - Lighthouse scores (mobile and desktop), the keyboard pass, and the axe result for each changed page.
 - **Risk** — a URL change, a new dependency that ships to the browser, a deploy or header change, a claim. Rollback when any apply.
@@ -35,7 +35,7 @@ Conventional Commit style, with the issue key at the end: `feat(home): the hero 
 
 Commits end with the `Co-Authored-By` line of the agent that wrote them.
 
-Before creating it, pipe the title and the body through `pnpm -s check:reference --stdin`. A hit stops here until the text is fixed (`.rulesync/rules/reference-app.md`).
+Before creating it, write the title and the body to `.agent-out/pr-<id>.md` and run `pnpm -s check:reference --file .agent-out/pr-<id>.md`. A hit stops here until the text is fixed (`.rulesync/rules/reference-app.md`). Then create the pull request with `--body-file`.
 
 ## Never
 

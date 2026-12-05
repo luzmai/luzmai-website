@@ -2,7 +2,7 @@
 
 Canonical routing for `/web-*` and OpenSpec. Stack skills come only from `skills-lock.json`. If a task needs a skill that is not listed there, stop and tell the Product Owner. Do not read an unlocked skill, and do not invent a playbook from memory.
 
-After `pnpm sync:stack-skills` (or `pnpm sync:rules`, which runs it), each locked skill is `.agents/skills/<name>/SKILL.md`.
+After `pnpm sync:stack-skills` (or `pnpm sync:agents`, which runs it), each locked skill is `.agents/skills/<name>/SKILL.md`, linked into `.claude/skills/`.
 
 ## Three layers
 
@@ -25,14 +25,13 @@ Astro reference knowledge is not a skill. Before writing Astro code, read the As
 
 Names below are the keys of `skills-lock.json`. No others.
 
-| Skill                       | Use when                                                                      |
-| --------------------------- | ----------------------------------------------------------------------------- |
-| `accessibility`             | Every page and component: WCAG 2.2, keyboard, names, contrast                 |
-| `seo`                       | Metadata, `hreflang`, sitemap, structured data                                |
-| `frontend-design`           | Visual polish of a page or a component                                        |
-| `web-perf`                  | What a page loads: images, video, fonts, scripts, Core Web Vitals, Lighthouse |
-| `tailwind-css-patterns`     | Tailwind v4 utilities, `@theme`, layout and responsive styling                |
-| `playwright-best-practices` | End-to-end or visual tests with Playwright, when the test suite uses it       |
+| Skill                   | Use when                                                                      |
+| ----------------------- | ----------------------------------------------------------------------------- |
+| `accessibility`         | Every page and component: WCAG 2.2, keyboard, names, contrast                 |
+| `seo`                   | Metadata, `hreflang`, sitemap, structured data                                |
+| `frontend-design`       | Visual polish of a page or a component                                        |
+| `web-perf`              | What a page loads: images, video, fonts, scripts, Core Web Vitals, Lighthouse |
+| `tailwind-css-patterns` | Tailwind v4 utilities, `@theme`, layout and responsive styling                |
 
 ## Piece map
 
@@ -47,21 +46,21 @@ One issue is built from pieces. Each piece has one row. The row names the source
 | Implementation `without spec` | Before each piece, load its row.                                                    |
 | `/web-review`                 | Every piece in the diff has its row in the selection.                               |
 
-| Piece                                                         | Sources                                                        | Rules                                  | Skills                                                                              |
-| ------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------- |
-| Page or layout (`src/pages/`, `src/layouts/`)                 | The artboard from recon; Astro docs on pages, layouts, routing | ui-theme, accessibility, copy-language | accessibility, frontend-design                                                      |
-| Component (`src/components/`)                                 | Componentes and the artboards from recon                       | ui-theme, accessibility, code-quality  | accessibility, tailwind-css-patterns, frontend-design                               |
-| Styling and tokens (`src/styles/`)                            | Fundamentos; `design/SYNC.md`                                  | ui-theme                               | tailwind-css-patterns                                                               |
-| Copy (any string a person reads)                              | The artboard; `docs/claims-and-words.md`; the glossary         | copy-language, claims                  | none locked                                                                         |
-| Media (images, video, fonts)                                  | The media issue; Astro docs on images and fonts                | performance-media, accessibility       | web-perf                                                                            |
-| SEO (metadata, sitemap, structured data, 404)                 | `docs/claims-and-words.md` for any claim in metadata           | seo, claims                            | seo                                                                                 |
-| Motion and interaction (carousel, menu, logo entrance)        | The artboard and the issue                                     | accessibility, performance-media       | accessibility, web-perf                                                             |
-| Reading the design, and the visual check                      | `design/README.md`                                             | ui-theme                               | none locked; use the Playwright MCP (`browser_snapshot`, `browser_take_screenshot`) |
-| Unit test (Vitest, once LUZWEB-4 adds it)                     | —                                                              | code-quality                           | none locked; read the Vitest docs for the installed version                         |
-| End-to-end or visual test (Playwright)                        | —                                                              | accessibility                          | playwright-best-practices                                                           |
-| Shell or package script (`scripts/`)                          | —                                                              | code-quality                           | none locked                                                                         |
-| Deploy and Cloudflare (`wrangler.jsonc`, headers, redirects)  | The deploy issue; Cloudflare docs                              | performance-media                      | web-perf; use the Cloudflare MCP, do not invent settings                            |
-| Agent harness (`.rulesync/`, `openspec/`, `skills-lock.json`) | `AGENTS.md`                                                    | agent-behavior, reference-app          | none locked                                                                         |
+| Piece                                                         | Sources                                                        | Rules                                  | Skills                                                                                                          |
+| ------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Page or layout (`src/pages/`, `src/layouts/`)                 | The artboard from recon; Astro docs on pages, layouts, routing | ui-theme, accessibility, copy-language | accessibility, frontend-design                                                                                  |
+| Component (`src/components/`)                                 | Componentes and the artboards from recon                       | ui-theme, accessibility, code-quality  | accessibility, tailwind-css-patterns, frontend-design                                                           |
+| Styling and tokens (`src/styles/`)                            | Fundamentos; `design/SYNC.md`                                  | ui-theme                               | tailwind-css-patterns                                                                                           |
+| Copy (any string a person reads)                              | The artboard; `docs/claims-and-words.md`; the glossary         | copy-language, claims                  | none locked                                                                                                     |
+| Media (images, video, fonts)                                  | The media issue; Astro docs on images and fonts                | performance-media, accessibility       | web-perf                                                                                                        |
+| SEO (metadata, sitemap, structured data, 404)                 | `docs/claims-and-words.md` for any claim in metadata           | seo, claims                            | seo                                                                                                             |
+| Motion and interaction (carousel, menu, logo entrance)        | The artboard and the issue                                     | accessibility, performance-media       | accessibility, web-perf                                                                                         |
+| Reading the design, and the visual check                      | `design/README.md`                                             | ui-theme                               | none locked; use the Playwright MCP (`browser_snapshot`, `browser_take_screenshot`)                             |
+| Unit test (Vitest, `tests/`)                                  | —                                                              | code-quality                           | none locked; read the Vitest docs for the installed version                                                     |
+| End-to-end or visual test (Playwright)                        | —                                                              | accessibility                          | none locked: `playwright-best-practices` is added to `skills-lock.json` by the issue that adds Playwright tests |
+| Shell or package script (`scripts/`)                          | —                                                              | code-quality                           | none locked                                                                                                     |
+| Deploy and Cloudflare (`wrangler.jsonc`, headers, redirects)  | The deploy issue; Cloudflare docs                              | performance-media                      | web-perf; use the Cloudflare MCP, do not invent settings                                                        |
+| Agent harness (`.rulesync/`, `openspec/`, `skills-lock.json`) | `AGENTS.md`                                                    | agent-behavior, reference-app          | none locked                                                                                                     |
 
 A piece with no row: stop and name it. Do not borrow a skill from outside the lock file.
 

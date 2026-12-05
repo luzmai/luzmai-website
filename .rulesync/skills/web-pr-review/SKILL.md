@@ -9,11 +9,11 @@ claudecode:
     - Bash(gh pr view:*)
     - Bash(gh pr diff:*)
     - Bash(gh pr list:*)
-    - Bash(gh pr review:*)
-    - Bash(pnpm -s check:reference:*)
+    - Bash(gh pr review * --comment --body-file .agent-out/*)
+    - Bash(pnpm -s check:reference --file .agent-out/*)
     - Bash(gh issue view:*)
     - Bash(gh search:*)
-    - Bash(gh api:*)
+    - Bash(git fetch origin pull/*)
     - Bash(git log:*)
     - Bash(git blame:*)
     - Bash(git show:*)
@@ -21,6 +21,7 @@ claudecode:
     - Bash(git ls-files:*)
     - Bash(git grep:*)
     - Read
+    - Write
     - TodoWrite
 ---
 
@@ -58,7 +59,7 @@ Make a todo list first.
    - `design/README.md`, when the diff changes a page or a component.
    - Any `AGENTS.md` or `CLAUDE.md` in a directory the pull request modified.
 3. **Diff.** Read it with `gh pr diff <number>`. Keep a summary of the change.
-   - GitHub refuses `gh pr diff` above 20,000 lines. Then read the patch of each file with `gh api repos/luzmai/luzmai-website/pulls/<number>/files --paginate`. A file whose `patch` is missing is too large to diff there. Read it at the head commit with `git show <headRefOid>:<path>`.
+   - GitHub refuses `gh pr diff` above 20,000 lines. Then list the files with `gh pr diff <number> --name-only`, fetch the head with `git fetch origin pull/<number>/head`, and read each file's change with `git diff <base>...<headRefOid> -- <path>` or the file with `git show <headRefOid>:<path>`.
    - Do not review hunks under `openspec/`, `design/canvas/`, binary media, or `pnpm-lock.yaml`. Planning artifacts, the design snapshot, media, and the lockfile are read by a person in the GitHub UI.
    - Read the pull request body too. **What** states the scope. **Agent** names the skill selection.
 4. **Lenses.** Make six passes over the diff you already hold, one after another. For each issue, record the lens and the reason it was flagged.
@@ -89,8 +90,8 @@ Make a todo list first.
 7. **Eligibility again.** Repeat step 1 before posting.
 8. **Output.**
    - Without `--comment`, print the review body to the terminal and stop.
-   - With `--comment`, first pipe the body through `pnpm -s check:reference --stdin` when `CLAUDE.local.md` exists, and fix any hit. Then submit `gh pr review <number> --comment --body "…"`.
-   - Never use `--approve` or `--request-changes`. Never use `gh pr comment`. Never post through `gh api`. Never run `gh pr merge`.
+   - With `--comment`, write the body to `.agent-out/review-<number>.md` with `Write`, run `pnpm -s check:reference --file .agent-out/review-<number>.md`, and fix any hit. Then submit `gh pr review <number> --comment --body-file .agent-out/review-<number>.md`.
+   - The only review command allowed is the comment form above. Never use `--approve` or `--request-changes`. Never use `gh pr comment`, `gh api`, or `gh pr merge`.
    - Posting from the author's own account is fine. GitHub accepts a commented review from the author.
 
 ## False positives
@@ -108,7 +109,7 @@ Do not report any of these:
 ## Shell
 
 - Read files with `Read`. List them with `git ls-files <pattern>` and search them with `git grep <pattern>`. Do not use `ls`, `find`, `cat`, `sed` or `grep` in the shell.
-- Use the shell only for `gh`, and for `git log`, `git blame`, `git show`, `git diff`, `git ls-files` and `git grep`.
+- Use the shell only for the `gh` commands above, and for `git log`, `git blame`, `git show`, `git diff`, `git ls-files`, `git grep` and `git fetch origin pull/<number>/head`.
 - Quote a path in single quotes when it has `(`, `)`, `[` or `]`.
 - Run each shell command on its own, from the current directory. No `cd` prefix, no `&&`, `;` or `|`, no `$(…)`, no redirect to a file. Permission is granted by command prefix. A chained command is refused, and a refused call leaves gaps in the review without saying so.
 

@@ -1,5 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "OPENSPEC_TELEMETRY": "0"
+  },
   "permissions": {
     "allow": [
       "Bash(git status:*)",
@@ -8,7 +11,6 @@
       "Bash(git show:*)",
       "Bash(git blame:*)",
       "Bash(git ls-files:*)",
-      "Bash(git grep:*)",
       "Bash(git rev-parse:*)",
       "Bash(git branch --show-current)",
       "Bash(git check-ignore:*)",

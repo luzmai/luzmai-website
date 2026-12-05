@@ -8,6 +8,7 @@
 # Usage:
 #   scripts/check-reference-leak.sh            scan tracked and new files
 #   scripts/check-reference-leak.sh --stdin    scan a PR body, review, or issue text
+#   scripts/check-reference-leak.sh --file F   scan the text in file F (same as --stdin)
 set -Eeuo pipefail
 
 repo_root="$(git rev-parse --show-toplevel)"
@@ -60,6 +61,18 @@ case "${1:-}" in
       exit 1
     fi
     ;;
+  --file)
+    file="${2:-}"
+    if [[ -z "$file" || ! -f "$file" ]]; then
+      printf 'check-reference-leak: --file needs a readable file\n' >&2
+      exit 2
+    fi
+    if search grep -n -i -E -e "$pattern" -- "$file"; then
+      lines="$(printf '%s\n' "$hits" | cut -d: -f1 | paste -sd ' ' -)"
+      printf 'check-reference-leak: %s names the Main Reference App on line(s) %s\n' "$file" "$lines" >&2
+      exit 1
+    fi
+    ;;
   "")
     if search git -C "$repo_root" grep -I -i -c -E --untracked -e "$pattern"; then
       printf 'check-reference-leak: these files name the Main Reference App (file:count):\n%s\n' "$hits" >&2
@@ -67,7 +80,7 @@ case "${1:-}" in
     fi
     ;;
   *)
-    printf 'usage: %s [--stdin]\n' "$0" >&2
+    printf 'usage: %s [--stdin | --file <path>]\n' "$0" >&2
     exit 2
     ;;
 esac

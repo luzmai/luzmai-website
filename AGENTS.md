@@ -12,15 +12,17 @@ Instructions for agents working on the public website, and for the person who ru
 | OpenSpec            | `openspec/config.yaml`                     | `pnpm sync:openspec`     | `/opsx:*`                                       |
 | Stack skills        | `skills-lock.json`                         | `pnpm sync:stack-skills` | `.agents/skills/`, linked in `.claude/skills/`  |
 
-`pnpm sync:rules` runs all three: rulesync, then OpenSpec, then the stack skills. `pnpm exec rulesync generate --check` says whether the rule output is current. Rulesync runs with `delete: false` (`rulesync.jsonc`): its delete would also remove OpenSpec's commands, the stack-skill links, and `CLAUDE.local.md`. So a rule, command, or skill that is renamed or removed leaves its old output behind; delete that file from `.claude/` and `.cursor/` by hand.
+`pnpm sync:agents` runs the three syncs in that order. Run it after `pnpm install` on a fresh clone, and after pulling a change to `openspec/config.yaml` or `skills-lock.json`. The git hooks in `.githooks/` (`pnpm install` turns them on) run only `pnpm sync:rules`, after a pull, a merge, or a branch switch, as in `luzmai-core`; they never run OpenSpec or the skill fetcher. `pnpm exec rulesync generate --check` says whether the rule output is current.
 
-The output is not committed, except `CLAUDE.md` (so a session that has not synced still reads the rules) and `.claude/settings.json` (the read-only commands agents may run without asking). Do not edit generated files by hand. Run `pnpm sync:rules` after `pnpm install` on a fresh clone. After that, the git hooks in `.githooks/` (`pnpm install` turns them on) run it after a pull, a merge, or a branch switch.
+The output is not committed, except `CLAUDE.md` (so a session that has not synced still reads the rules) and `.claude/settings.json` (the read-only commands agents may run without asking). Do not edit generated files by hand.
 
-**Skill selection is the first step of `/web-start`.** The only skills an agent may read are keys of `skills-lock.json`. The table is `openspec/references/agent-skills-routing.md`. `pnpm sync:stack-skills` installs exactly the locked skills, from autoskills' audited registry, and fails when a lock entry does not match it. A skill is added or removed by editing `skills-lock.json` in a pull request.
+**Rulesync and stale files.** Rulesync runs with `delete: false` (`rulesync.jsonc`), because its delete also removes OpenSpec's commands, the stack-skill links, and `CLAUDE.local.md`. Instead, `scripts/sync-rules.sh` first removes only what rulesync owns: `.claude/rules/`, `.cursor/rules/`, and the `web-*` commands and skills (a locked stack skill named `web-*`, such as `web-perf`, stays). A renamed or removed rule, command, or skill leaves nothing behind.
+
+**OpenSpec profile.** `/opsx:*` come from OpenSpec 1.x, which still writes command files (2.x does not). OpenSpec reads which workflows to install from a global config, so `scripts/sync-openspec.sh` gives it a config home inside the repository (`.openspec-home/`, gitignored) with the profile `custom` and the workflows `propose`, `explore`, `new`, `continue`, `apply`, `ff`, `sync`, `verify`, `archive`. Every machine gets the same commands, nothing is written to the person's home, and the sync fails if `/opsx:verify` is missing. Telemetry is off (`OPENSPEC_TELEMETRY=0`) in the script and in `.claude/settings.json`.
+
+**Stack skills.** Skill selection is the first step of `/web-start`. The only skills an agent may read are keys of `skills-lock.json`; the table is `openspec/references/agent-skills-routing.md`. Each lock entry pins a GitHub repository, a full commit SHA, the skill's folder, its licence (read from the repository's licence file), and the sha256 of every file. `scripts/sync-stack-skills.mjs`, with no dependency, downloads a skill only when it is missing or its files differ, refuses any file whose hash differs, links it into `.claude/skills/`, and removes a skill that left the lock. A skill is added, updated, or removed by editing `skills-lock.json` in a pull request, with the new commit looked up (never a branch name) and its licence checked: only licences a company may use (MIT, Apache-2.0, and the like; never a non-commercial one).
 
 `CLAUDE.local.md` is local and gitignored. It names the Main Reference App and holds the pattern `pnpm check:reference` reads (`.rulesync/rules/reference-app.md`). A worktree under `.worktrees/` reads the main checkout's copy.
-
-`/opsx:*` come from OpenSpec 1.x, which still writes command files. Which workflows it installs follows the person's OpenSpec profile (`openspec config profile`); the loop below needs `verify` and `sync` in it.
 
 ## Sources
 
@@ -53,7 +55,7 @@ Once the pull request is open, `/web-pr-review <number> --comment` runs the inde
 | `pnpm check`           | yes                                            |
 | `pnpm lint`            | yes                                            |
 | `pnpm build`           | yes                                            |
-| `pnpm test`            | yes, once the test runner lands (LUZWEB-4)     |
+| `pnpm test`            | yes                                            |
 | `pnpm check:reference` | no: it needs `CLAUDE.local.md`; run it locally |
 
 A change to a page or a component adds screenshots at 1440 and 390 (Playwright MCP) next to the artboard, and Lighthouse scores.

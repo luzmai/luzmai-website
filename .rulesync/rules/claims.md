@@ -15,7 +15,7 @@ alwaysApply: true
 - **Security, availability, and results** are stated as measures and targets, never as outcomes or guarantees (rules 2, 3, 4, 17).
 - **No refund rule** appears on the site, for or against (rule 7). A refund question links to the Terms.
 - **Where the research is silent** (§4: testimonials, customer logos, user counts, cookies and analytics, a "soon" item), the text asks the Product Owner first. Analytics is Cloudflare Web Analytics, cookieless, and nothing else (LUZWEB-14).
-- **Luzmai Assistant** is a separate product, coming soon. Its page follows its own issue. Nothing on the site attributes the assistant's abilities to Luzmai Business: rule 16 holds for Luzmai Business.
+- **Luzmai Assistant** is a separate product, coming soon. Rule 16 ("Luzmai is not the chat, the assistant, or the cashier"; never "asistente con inteligencia artificial") is about Luzmai Business only. The Assistant page's own copy was approved by the Product Owner in the design canvas on 2026-12-05 (`design/canvas/Assistant.dc.html`: "Un asistente con inteligencia artificial que conoce su negocio."), and that page follows it. Nothing on the site attributes the assistant's abilities to Luzmai Business.
 
 ## Keeping the copy current
 
