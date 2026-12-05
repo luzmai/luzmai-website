@@ -137,6 +137,8 @@ Each visible difference, marked: **(a)** the canvas should follow the build, **(
 
 Done in canvas version `1796501192-d218`, synced to `design/canvas/` (2026-12-05). The artboards now draw buttons 48 px tall with 24 px padding and a 16 px label, pills at 13 px, and the h1 at weight 300 with -0.025em tracking. A new artboard, `Built.dc.html` ("Construido y diseño"), lists, in 13 rules, the rest of the table below: what the site follows where an artboard still draws something else; where they disagree, that list wins. The screenshots in the pull request were taken against the earlier version.
 
+Since canvas version `1796512551-692a` the artboards draw the built site at 1440 px, and `Built.dc.html` keeps only the 11 rules a static artboard cannot show: motion, the phone, touch, and the keyboard.
+
 | Where                       | Artboard                                                          | Build                                                          | Reason                                                                                                            |
 | --------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | Every page                  | Buttons 52 px tall, 17 px label                                   | 48 px, 16 px (`Button`)                                        | Shared `Button` from Componentes (#7, #10–#13)                                                                    |
