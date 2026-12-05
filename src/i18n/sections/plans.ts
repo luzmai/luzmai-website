@@ -107,7 +107,7 @@ const en: typeof es = {
   conditionsLabel: "Conditions",
   conditions: [
     "14-day trial, no card needed.",
-    "Nothing is charged by itself.",
+    "Nothing is charged automatically.",
     "Cancel any time.",
   ],
 };

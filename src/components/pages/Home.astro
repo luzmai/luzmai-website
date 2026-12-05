@@ -54,18 +54,18 @@ const slides = [
 ];
 
 // The Business card pictures a day of the admin. The artboard draws it as "jue, 4 dic", a Thursday,
-// which 4 December is in 2025; its times are on a 24-hour clock in both languages.
+// which 4 December is in 2025. Spanish keeps its 24-hour clock ("09:00"); English takes en-US's own
+// 12-hour clock ("9:00 AM"), as the footer's hours write it. On a narrow card the state drops under
+// the service rather than past the card's edge.
 const today = formatDate(new Date("2025-12-04T12:00:00-06:00"), lang, {
   weekday: "short",
   day: "numeric",
   month: "short",
 });
+const clock: Intl.DateTimeFormatOptions =
+  lang === "es" ? { hour: "2-digit", hourCycle: "h23" } : { hour: "numeric" };
 const time = (iso: string) =>
-  formatDate(new Date(iso), lang, {
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  });
+  formatDate(new Date(iso), lang, { ...clock, minute: "2-digit" });
 const business = copy.products.business;
 const bookings = [
   {
@@ -122,9 +122,18 @@ const assistant = copy.products.assistant;
                 { "border-b border-line": index < bookings.length - 1 },
               ]}
             >
-              <span class="w-11 font-medium">{booking.time}</span>
-              <span class="flex-1">{booking.service}</span>
-              <Pill tone={booking.tone}>{booking.status}</Pill>
+              <span
+                class:list={[
+                  "flex-none font-medium whitespace-nowrap",
+                  lang === "es" ? "w-11" : "w-16",
+                ]}
+              >
+                {booking.time}
+              </span>
+              <span class="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                <span>{booking.service}</span>
+                <Pill tone={booking.tone}>{booking.status}</Pill>
+              </span>
             </span>
           ))}
         </ProductCard>

@@ -79,7 +79,7 @@ const es = {
     body: "Luzmai no recibe los mensajes de sus clientes: eso lo hace la herramienta de chat que usted ya usa. Luzmai le da sus ofertas, sus horarios libres y la cita creada.",
     steps: [
       {
-        title: "Copie una URL y un token",
+        title: "Cree un token y copie las tres direcciones",
         text: "Desde Configuración, sin armar nada.",
       },
       {
@@ -120,9 +120,9 @@ const es = {
         text: "Contrato de Encargo escrito sobre la Ley 8968 de Costa Rica.",
       },
       {
-        // The percentage as Intl writes it for es-CR ("99,5 %"), the claims page's own wording.
+        // The claims page's "99,5 %", with a no-break space (U+00A0) so "%" never falls onto a line of its own.
         title: "Disponibilidad y soporte",
-        text: "Procuramos una disponibilidad del 99,5 %. Primera respuesta en un día hábil.",
+        text: "Procuramos una disponibilidad del 99,5\u00a0%. Primera respuesta en un día hábil.",
       },
     ],
   },
@@ -200,7 +200,7 @@ const en: typeof es = {
     body: "Luzmai does not receive your customers' messages: the chat tool you already use does that. Luzmai gives it your offerings, your free times, and the booking once it is created.",
     steps: [
       {
-        title: "Copy a URL and a token",
+        title: "Create a token and copy the three addresses",
         text: "From Settings, with nothing to build.",
       },
       {
@@ -249,7 +249,7 @@ const en: typeof es = {
   },
   closing: {
     title: "Try Luzmai Business for 14 days.",
-    body: "No card needed. Nothing is charged by itself.",
+    body: "No card needed. Nothing is charged automatically.",
     cta: "Try Luzmai",
   },
 };

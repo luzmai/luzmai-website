@@ -41,7 +41,7 @@ Under the cards the section SHALL list, as "Condiciones" / "Conditions", the thr
 #### Scenario: AC-5 Conditions
 
 - **WHEN** the section renders
-- **THEN** a list named "Condiciones" holds "Prueba de 14 días, sin tarjeta.", "No se cobra nada por sí solo.", "Cancele cuando quiera." (English: "14-day trial, no card needed.", "Nothing is charged by itself.", "Cancel any time.")
+- **THEN** a list named "Condiciones" holds "Prueba de 14 días, sin tarjeta.", "No se cobra nada por sí solo.", "Cancele cuando quiera." (English: "14-day trial, no card needed.", "Nothing is charged automatically.", "Cancel any time.")
 
 ### Requirement: FR-4 Both languages
 

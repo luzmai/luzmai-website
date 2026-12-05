@@ -77,7 +77,7 @@ The agenda example SHALL be markup, not a picture file, exposed as one image wit
 #### Scenario: AC-10 Dates and times per locale
 
 - **WHEN** the example is shown
-- **THEN** its day reads "jue, 4 dic" in Spanish and "Thu, Dec 4" in English, and its times are on a 24-hour clock as Home's example writes them
+- **THEN** its day reads "jue, 4 dic" in Spanish and "Thu, Dec 4" in English, and its times read "09:00" on the 24-hour clock in Spanish and "9:00 AM" on the 12-hour clock in English, as the footer's hours write each language, and no time wraps at 320, 390 or 1440
 
 ### Requirement: FR-6 Quality targets
 
