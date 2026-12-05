@@ -121,6 +121,8 @@ Every string in `src/i18n/**` (header, footer, the four pages, the plans band, t
 | 18 Costa Rican law, no superlative    | Pass   | "Contrato de Encargo escrito sobre la Ley 8968 de Costa Rica." No "el único", "el primero". "Sus queques eran los mejores" is the family story, not a product claim.                                                                                             |
 | §4 Where the research is silent       | Pass   | No testimonial, customer logo, user count, or cookie text. "Próximamente" marks Luzmai Assistant only, whose page copy the Product Owner approved.                                                                                                               |
 
+**Resolved: the tense of the English home's Luzmai Assistant card.** The re-read found the card in the present tense ("An AI assistant that knows your business…", "Attends to them on WhatsApp…"), while `/en/assistant` says what the product will do. The rule, set when the Assistant page was reviewed, is that a product in development is described by what it will do. The English card now says "An AI assistant that will know your business and help you run it." Its three lines begin with "Will attend", "Will answer" and "will create", the verbs `/en/assistant` uses. The Spanish stays exactly as the artboard has it. The other English strings about Luzmai Assistant say nothing in the present: the header's "AI assistant", the page's meta description ("will"), and the Premium plan ("Coming soon", "Price to be announced").
+
 ### Media
 
 The About closing video has no 480 px poster variant. Decided on 2026-12-05: leave it. The poster is 14 KB, and no Lighthouse score is affected.

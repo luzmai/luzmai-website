@@ -109,20 +109,20 @@ const en: typeof es = {
     },
     assistant: {
       statement:
-        "An AI assistant that knows your business and helps you run it.",
+        "An AI assistant that will know your business and help you run it.",
       cta: "Learn about Luzmai Assistant",
       rows: [
         {
           title: "For your customers",
-          text: "Attends to them on WhatsApp, and books and changes their bookings.",
+          text: "Will attend to them on WhatsApp, and book and change their bookings.",
         },
         {
           title: "For you",
-          text: "Answers you about your schedule, your services, and your numbers.",
+          text: "Will answer you about your schedule, your services, and your numbers.",
         },
         {
           title: "For your team",
-          text: "Inside Luzmai Business: creates services and teaches how to use it.",
+          text: "Inside Luzmai Business: will create services and teach how to use it.",
         },
       ],
     },
