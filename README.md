@@ -25,6 +25,15 @@ pnpm format         # Prettier write
 
 CI (`.github/workflows/ci.yml`) runs `check`, `lint` and `build` on every pull request and on `main`. The job `required` passes only when all of them pass; branch protection requires that single check.
 
+## Agents
+
+Agents follow `AGENTS.md`. The rules are in `.rulesync/`; `pnpm sync:rules` generates the agent files from them, and the git hooks rerun it after a pull, a merge, or a branch switch.
+
+```bash
+pnpm sync:rules       # rules, /web-* commands, MCP, /opsx:* commands, and the stack skills
+pnpm check:reference  # needs the local CLAUDE.local.md
+```
+
 ## Preview on Workers
 
 ```bash

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Only a branch switch changes the tree; a file checkout ($3 = 0) does not.
+[ "$3" = "1" ] || exit 0
+exec "$(dirname "$0")/post-merge"

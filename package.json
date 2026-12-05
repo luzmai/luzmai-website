@@ -14,7 +14,12 @@
     "check": "astro check",
     "lint": "prettier --check . && eslint .",
     "format": "prettier --write .",
-    "astro": "astro"
+    "astro": "astro",
+    "postinstall": "git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks || true",
+    "sync:rules": "rulesync generate && pnpm -s sync:openspec && pnpm -s sync:stack-skills",
+    "sync:openspec": "openspec init --tools cursor,claude --force >/dev/null",
+    "sync:stack-skills": "node scripts/sync-stack-skills.mjs",
+    "check:reference": "bash scripts/check-reference-leak.sh"
   },
   "packageManager": "pnpm@12.26.0",
   "dependencies": {
@@ -25,12 +30,15 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@eslint/js": "^10.0.1",
+    "@fission-ai/openspec": "^1.17.0",
     "@types/node": "^24.19.4",
+    "autoskills": "0.4.1",
     "eslint": "^10.16.0",
     "eslint-plugin-astro": "^3.2.3",
     "globals": "^17.15.0",
     "prettier": "^3.10.2",
     "prettier-plugin-astro": "^1.1.2",
+    "rulesync": "^43.20.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.74.0",
     "wrangler": "^4.171.0"
