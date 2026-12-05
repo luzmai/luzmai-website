@@ -25,6 +25,13 @@
 - [x] 4.2 axe with no violations on `/` and `/en` at 1440, 390, 320, playing and paused; keyboard pass; no reflow at 320; console clean. Row: Reading the design, and the visual check.
 - [x] 4.3 Lighthouse (mobile and desktop, `/` and `/en`) on `wrangler dev`: Performance ≥ 95 mobile, Accessibility and Best Practices 100, SEO 100 except `meta-description` (LUZWEB-12), LCP < 2.5 s mobile; reports in the evidence folder. Row: Media. Skills: web-perf.
 
+## 5. Review round 1
+
+- [x] 5.1 Drop the `load()` after raising the next video's `preload`, so each video is one request and none is aborted. Verify: network log.
+- [x] 5.2 Start buffering the next videos only after the carousel has been on screen. Verify: `/#planes` fetches no hero-02 or hero-03 file.
+- [x] 5.3 Keyboard focus entering the carousel pauses it until the pause button resumes it (AC-7). Verify: in the browser, and axe on `/` at 390 and 1440.
+- [x] 5.4 The plans band uses the page sections' vertical padding (`py-section`, `lg:py-40`). Verify: `pnpm build`.
+
 ## Workflow follow-up
 
 - `/opsx:verify`, `/opsx:sync`, `/opsx:archive` on this branch, then `/web-review` and `/web-open-pr`.

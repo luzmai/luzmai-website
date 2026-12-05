@@ -36,7 +36,7 @@ On a wide screen the hero's text SHALL sit beside the carousel, right-aligned an
 
 ### Requirement: FR-3 Hero carousel
 
-The carousel SHALL show the three hero videos, one at a time, crossfading to the next every 6 s while motion is allowed and the person has not paused it. It SHALL have one named button per video, the current one marked `aria-current="true"`, and one pause button labelled "Pausar los videos" / "Pause the videos" while playing and "Reanudar los videos" / "Resume the videos" while paused, with no `aria-pressed`. It SHALL never move the focus.
+The carousel SHALL show the three hero videos, one at a time, crossfading to the next every 6 s while motion is allowed and the person has not paused it. It SHALL have one named button per video, the current one marked `aria-current="true"`, and one pause button labelled "Pausar los videos" / "Pause the videos" while playing and "Reanudar los videos" / "Resume the videos" while paused, with no `aria-pressed`. When keyboard focus enters the carousel, the rotation SHALL stop and SHALL resume only when the person activates the pause button (the WAI-ARIA carousel pattern). It SHALL never move the focus.
 
 #### Scenario: AC-5 Rotation
 
@@ -48,10 +48,14 @@ The carousel SHALL show the three hero videos, one at a time, crossfading to the
 - **WHEN** the person activates the pause button
 - **THEN** the video stops, the rotation stops, and the button's name becomes "Reanudar los videos"; activating it again resumes both
 
-#### Scenario: AC-7 Choosing a video
+#### Scenario: AC-7 Keyboard focus and choosing a video
 
-- **WHEN** the person activates "Ver video 2 de 3"
-- **THEN** the second video shows, its button is `aria-current="true"`, the focus stays on that button, and the 6 s count starts again
+- **WHEN** keyboard focus enters the carousel, on a dot or on the pause button
+- **THEN** the video and the rotation stop, the pause button's name becomes "Reanudar los videos", and nothing resumes by itself while the focus stays or leaves
+- **AND WHEN** the person then activates "Ver video 2 de 3"
+- **THEN** the second video shows, its button is `aria-current="true"`, the focus stays on that button, and the rotation stays stopped until the person activates "Reanudar los videos"
+- **AND WHEN** the person clicks "Ver video 2 de 3" with a pointer while the carousel rotates
+- **THEN** the second video shows, its button is `aria-current="true"`, and the 6 s count starts again
 
 #### Scenario: AC-8 Reduced motion
 
@@ -61,7 +65,7 @@ The carousel SHALL show the three hero videos, one at a time, crossfading to the
 #### Scenario: AC-9 Media loading
 
 - **WHEN** the page loads
-- **THEN** the first poster is fetched eagerly with high priority (AVIF, JPEG fallback), the first video preloads, the others are `preload="none"`, and every video is muted, `playsinline`, and has no audio track
+- **THEN** the first poster is fetched eagerly with high priority (AVIF, JPEG fallback), the first video preloads, the others are `preload="none"` and start buffering only after the carousel has been on screen and the video before them can play through, with one request per video and none aborted (opening `/#planes` downloads no other hero video), and every video is muted, `playsinline`, and has no audio track
 
 ### Requirement: FR-4 Products
 

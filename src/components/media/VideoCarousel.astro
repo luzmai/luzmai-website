@@ -2,8 +2,9 @@
 /*
  * The video carousel of Componentes ("Carrusel de videos"): silent videos stacked in one 16:13 box
  * that crossfade every 6 s, a dot button for each, and one pause button (WCAG 2.2.2). CSS does the
- * fade; the script below only says which slide is current and plays its video. docs/media.md has
- * the loading and reduced-motion rules each `Video` follows.
+ * fade; the script below only says which slide is current and plays its video. Keyboard focus
+ * entering the carousel pauses it, and only the pause button resumes it (the WAI-ARIA carousel
+ * pattern). docs/media.md has the loading and reduced-motion rules each `Video` follows.
  *
  * With reduced motion only the first poster shows: no video downloads, nothing rotates, and the
  * controls hide, as Componentes says.
@@ -181,17 +182,28 @@ const { slides, labels, class: className } = Astro.props;
       sync();
     };
 
-    // Each video, once it can play through, lets the next one start buffering, so the next slide
-    // is ready by its crossfade without competing with the first paint. With reduced motion no
-    // source matches, so nothing downloads.
+    // Each video, once it can play through and the carousel has been on screen, lets the next one
+    // start buffering, so the next slide is ready by its crossfade without competing with the first
+    // paint, and a visit that never reaches the hero (/#planes) downloads no other video. Raising
+    // `preload` starts the fetch by itself; a `load()` after it would abort that request and send
+    // another. With reduced motion no source matches, so nothing downloads.
+    let seen = false;
+    const canPlayThrough = videos.map(() => false);
+    const bufferNext = () => {
+      if (!seen) return;
+      videos.forEach((_video, index) => {
+        const next = videos[(index + 1) % videos.length];
+        if (canPlayThrough[index] && next?.preload === "none") {
+          next.preload = "auto";
+        }
+      });
+    };
     videos.forEach((video, index) => {
-      const next = videos[(index + 1) % videos.length];
       video?.addEventListener(
         "canplaythrough",
         () => {
-          if (!next || next.preload !== "none") return;
-          next.preload = "auto";
-          if (next.readyState === 0) next.load();
+          canPlayThrough[index] = true;
+          bufferNext();
         },
         { once: true },
       );
@@ -206,8 +218,26 @@ const { slides, labels, class: className } = Astro.props;
       sync();
     });
 
+    // The WAI-ARIA carousel pattern: keyboard focus entering the carousel stops the rotation for
+    // good, and only the pause button resumes it. A mouse click on a dot only picks the video.
+    root.addEventListener("focusin", (event) => {
+      if (
+        pausedByPerson ||
+        !(event.target instanceof HTMLElement) ||
+        !event.target.matches(":focus-visible")
+      ) {
+        return;
+      }
+      setPaused(true);
+      sync();
+    });
+
     new IntersectionObserver(([entry]) => {
       onScreen = entry?.isIntersecting ?? false;
+      if (onScreen) {
+        seen = true;
+        bufferNext();
+      }
       sync();
     }).observe(root);
 
