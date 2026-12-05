@@ -1,0 +1,97 @@
+---
+/*
+ * The Business hero's picture of a day in the admin: today's bookings, each with its time, service,
+ * customer and resource, and state, then the free times left. It is one image to assistive
+ * technology (role="img" and the copy's name); its words still come from the copy file, so the
+ * English page shows an English agenda.
+ *
+ * Not Home's strip inside the Business product card: that one is two rows, hidden from assistive
+ * technology, with no customer line and no free times.
+ */
+import { formatDate } from "../../i18n/format";
+import business from "../../i18n/pages/business";
+import type { Lang } from "../../i18n/routing";
+import Pill from "../Pill.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = business[lang].agenda;
+
+// The artboard draws "jue, 4 dic", a Thursday, which 4 December is in 2025. Spanish keeps the
+// artboard's 24-hour clock ("09:00"); English takes en-US's own 12-hour clock ("9:00 AM"), as the
+// footer's hours and Home's example write it. The time column is as wide as each language's longest
+// time ("10:30", "10:30 AM") and never wraps.
+const day = "2025-12-04";
+const today = formatDate(new Date(`${day}T12:00:00-06:00`), lang, {
+  weekday: "short",
+  day: "numeric",
+  month: "short",
+});
+const clock: Intl.DateTimeFormatOptions =
+  lang === "es" ? { hour: "2-digit", hourCycle: "h23" } : { hour: "numeric" };
+const time = (hhmm: string) =>
+  formatDate(new Date(`${day}T${hhmm}:00-06:00`), lang, {
+    ...clock,
+    minute: "2-digit",
+  });
+
+const states = {
+  confirmed: { label: copy.confirmed, tone: "mint" },
+  pending: { label: copy.pending, tone: "line" },
+} as const;
+const schedule = [
+  { at: "09:00", state: states.confirmed },
+  { at: "10:30", state: states.pending },
+  { at: "13:00", state: states.confirmed },
+  { at: "15:30", state: states.pending },
+];
+const rows = copy.bookings.map((booking, index) => ({
+  ...booking,
+  ...schedule[index],
+}));
+const free = ["11:30", "14:00", "16:30"].map(time);
+---
+
+<div
+  role="img"
+  aria-label={copy.label}
+  class="overflow-hidden rounded-panel bg-paper text-ink"
+>
+  {/* The picture's name says what it shows; its rows are not read one by one. */}
+  <div aria-hidden="true">
+    <div class="flex items-baseline justify-between gap-4 border-b border-line px-4 py-4 sm:px-6">
+      <span class="text-body">{copy.today}</span>
+      <span class="text-small text-slate-soft">{today}</span>
+    </div>
+    {rows.map((row) => (
+      <div class="flex items-start gap-4 border-b border-line px-4 py-3 sm:px-6">
+        <span
+          class:list={[
+            "flex-none text-body font-medium whitespace-nowrap",
+            lang === "es" ? "w-12" : "w-18",
+          ]}
+        >
+          {time(row.at)}
+        </span>
+        <span class="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-1">
+          <span class="flex min-w-0 flex-col">
+            <span class="text-body">{row.service}</span>
+            <span class="text-small text-slate-soft">{row.who}</span>
+          </span>
+          <Pill tone={row.state.tone}>{row.state.label}</Pill>
+        </span>
+      </div>
+    ))}
+    <div class="flex flex-wrap items-center gap-2 px-4 py-4 sm:px-6">
+      <span class="mr-1 text-small text-slate-soft">{copy.free}</span>
+      {free.map((at) => (
+        <span class="rounded-full border border-mint px-3 py-1 text-small">
+          {at}
+        </span>
+      ))}
+    </div>
+  </div>
+</div>
