@@ -1,0 +1,197 @@
+---
+/*
+ * The site's header: the logo, "Productos" (a disclosure with the two products), Planes, Nosotros
+ * and Iniciar sesión. On a phone the links collapse behind one menu button. Both buttons follow
+ * the disclosure pattern: aria-expanded, Escape closes and returns focus, a click outside closes.
+ */
+import { links, useTranslations, type Lang } from "../i18n/ui";
+import Logo from "./Logo.astro";
+import Pill from "./Pill.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const path = Astro.url.pathname;
+const current = (href: string) => (path === href ? "page" : undefined);
+
+const linkClass =
+  "inline-flex min-h-12 w-full items-center text-ink hover:text-slate md:w-auto";
+---
+
+<header class="relative z-10 px-gutter" data-site-header>
+  <nav
+    aria-label={t("navLabel")}
+    class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-8 gap-y-2 py-6"
+  >
+    <a
+      href={links.home}
+      aria-label={t("logoHome")}
+      class="inline-flex min-h-11 items-center"
+    >
+      <Logo animated />
+    </a>
+    <button
+      type="button"
+      aria-label={t("mainMenu")}
+      aria-expanded="false"
+      aria-controls="site-menu"
+      class="group -mr-2 inline-flex size-11 items-center justify-center rounded-control text-ink hover:bg-mist md:hidden"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        class="size-6 group-aria-expanded:hidden"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+      <svg
+        viewBox="0 0 24 24"
+        class="hidden size-6 group-aria-expanded:block"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </button>
+    <ul
+      id="site-menu"
+      class="hidden w-full flex-col pb-4 text-body data-open:flex md:flex md:w-auto md:flex-row md:items-center md:gap-8 md:pb-0"
+    >
+      <li class="relative">
+        <button
+          type="button"
+          aria-expanded="false"
+          aria-controls="products-menu"
+          class="group inline-flex min-h-12 w-full items-center gap-2 text-ink hover:text-slate md:w-auto"
+        >
+          {t("products")}
+          <svg
+            viewBox="0 0 24 24"
+            class="size-3.5 transition-transform group-aria-expanded:rotate-180"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M6 9l6 6 6-6"></path>
+          </svg>
+        </button>
+        <ul
+          id="products-menu"
+          class="mb-2 hidden flex-col rounded-card border border-line bg-paper p-2 shadow-card data-open:flex md:absolute md:top-full md:-left-6 md:mt-1 md:mb-0 md:w-84"
+        >
+          <li>
+            <a
+              href={links.business}
+              aria-current={current(links.business)}
+              class="flex flex-col gap-1 rounded-control p-4 text-ink hover:bg-mist"
+            >
+              <span class="font-medium">{t("business")}</span>
+              <span class="text-small text-slate">{t("businessSummary")}</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={links.assistant}
+              aria-current={current(links.assistant)}
+              class="flex flex-col gap-1 rounded-control p-4 text-ink hover:bg-mist"
+            >
+              <span class="flex flex-wrap items-center gap-2 font-medium">
+                {t("assistant")}
+                <Pill caps>{t("soon")}</Pill>
+              </span>
+              <span class="text-small text-slate">{t("assistantSummary")}</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href={links.plans} class={linkClass}>
+          {t("plans")}
+        </a>
+      </li>
+      <li>
+        <a
+          href={links.about}
+          aria-current={current(links.about)}
+          class={linkClass}
+        >
+          {t("about")}
+        </a>
+      </li>
+      <li>
+        <a href={links.signIn} class={linkClass}>
+          {t("signIn")}
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-site-header]");
+
+  if (header) {
+    // In document order: the phone's menu button, then "Productos", which sits inside its panel.
+    const toggles = Array.from(
+      header.querySelectorAll<HTMLButtonElement>("button[aria-controls]"),
+    );
+    const panelOf = (button: HTMLButtonElement) =>
+      document.getElementById(button.getAttribute("aria-controls") ?? "");
+    const isOpen = (button: HTMLButtonElement) =>
+      button.getAttribute("aria-expanded") === "true";
+
+    const setOpen = (button: HTMLButtonElement, open: boolean) => {
+      const panel = panelOf(button);
+      button.setAttribute("aria-expanded", String(open));
+      panel?.toggleAttribute("data-open", open);
+      if (!open) {
+        // Closing a panel also closes the disclosures inside it.
+        toggles
+          .filter((inner) => inner !== button && panel?.contains(inner))
+          .forEach((inner) => setOpen(inner, false));
+      }
+    };
+
+    toggles.forEach((button) =>
+      button.addEventListener("click", () => setOpen(button, !isOpen(button))),
+    );
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      // The innermost open disclosure closes first, and its button takes the focus back.
+      const open = toggles.filter(isOpen).at(-1);
+      if (!open) return;
+      setOpen(open, false);
+      open.focus();
+    });
+
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      toggles
+        .filter(
+          (button) =>
+            isOpen(button) &&
+            !button.contains(target) &&
+            !panelOf(button)?.contains(target),
+        )
+        .forEach((button) => setOpen(button, false));
+    });
+  }
+</script>

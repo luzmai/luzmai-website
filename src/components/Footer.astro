@@ -1,0 +1,56 @@
+---
+/*
+ * The site's footer, on navy: the logo in rose (5.2:1) and the copyright, the products and the
+ * story, the legal links (always present), and support. The logo here does not move.
+ */
+import { links, useTranslations, type Lang } from "../i18n/ui";
+import Logo from "./Logo.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const columns = [
+  [
+    { label: t("business"), href: links.business },
+    { label: t("assistant"), href: links.assistant },
+    { label: t("about"), href: links.about },
+  ],
+  [
+    { label: t("terms"), href: links.terms },
+    { label: t("privacy"), href: links.privacy },
+    { label: t("subprocessors"), href: links.subprocessors },
+  ],
+];
+
+const linkClass = "inline-flex min-h-11 items-center hover:text-paper";
+---
+
+<footer class="bg-navy px-gutter text-small text-mist">
+  <div class="mx-auto flex max-w-page flex-wrap justify-between gap-x-8 gap-y-10 pt-20 pb-36">
+    <div class="flex flex-col gap-4">
+      <Logo size="sm" label={t("logoName")} />
+      <p>{t("copyright")}</p>
+    </div>
+    {columns.map((column) => (
+      <ul class="flex flex-col">
+        {column.map(({ label, href }) => (
+          <li>
+            <a href={href} class={linkClass}>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    ))}
+    <div class="flex flex-col">
+      <a href={links.support} class={linkClass}>
+        {t("supportEmail")}
+      </a>
+      <p>{t("supportHours")}</p>
+    </div>
+  </div>
+</footer>

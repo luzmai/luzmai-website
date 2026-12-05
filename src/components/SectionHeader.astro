@@ -1,0 +1,23 @@
+---
+/*
+ * Label, title and lead, always in that order and aligned left (Componentes, "Encabezado de
+ * sección").
+ */
+import Eyebrow from "./Eyebrow.astro";
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  /** The title's heading level; a page's first header is its h1. */
+  as?: "h1" | "h2";
+}
+
+const { eyebrow, title, lead, as: Heading = "h2" } = Astro.props;
+---
+
+<div class="flex max-w-text flex-col gap-4">
+  <Eyebrow>{eyebrow}</Eyebrow>
+  <Heading class="text-title text-ink">{title}</Heading>
+  {lead && <p class="text-lead text-slate">{lead}</p>}
+</div>

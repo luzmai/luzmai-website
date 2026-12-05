@@ -25,7 +25,8 @@
   --drop-shadow-*: initial;
 
   /* One family, weights 300, 400 and 500; tabular numbers everywhere. */
-  --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  /* Inter Tight and its metric-matched fallback come from the Fonts API (astro.config.ts). */
+  --font-sans: var(--font-inter-tight, ui-sans-serif, system-ui, sans-serif);
   --default-font-feature-settings: "tnum";
 
   --text-display: 4rem;

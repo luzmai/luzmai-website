@@ -1,0 +1,29 @@
+---
+/*
+ * A short tag: "Próximamente" and "Para equipos" on the cards and the menu, and a booking's state
+ * in the product illustrations ("Confirmado" on mint, "Pendiente" on line).
+ */
+interface Props {
+  tone?: "mint" | "ink" | "line";
+  /** In capitals with the label's tracking, as "Próximamente" is. */
+  caps?: boolean;
+}
+
+const { tone = "mint", caps = false } = Astro.props;
+
+const tones = {
+  mint: "bg-mint text-ink",
+  ink: "bg-ink text-paper",
+  line: "bg-line text-ink",
+};
+---
+
+<span
+  class:list={[
+    "inline-flex flex-none items-center rounded-full px-3 py-1 text-label",
+    tones[tone],
+    caps ? "uppercase" : "tracking-normal normal-case",
+  ]}
+>
+  <slot />
+</span>

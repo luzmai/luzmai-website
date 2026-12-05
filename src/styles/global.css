@@ -4,3 +4,25 @@
 @source not "../../design";
 @source not "../../docs";
 @source not "../../README.md";
+
+@layer base {
+  /* The ring takes the text color, so it holds the text's contrast on every surface. A
+     component whose text sits on its own fill (a filled button) sets the ring color itself. */
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+/* The site-wide guard: with reduced motion, nothing moves. Components also stop their own motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
