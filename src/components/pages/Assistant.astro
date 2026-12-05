@@ -23,7 +23,7 @@ const links = localizedLinks(lang);
 
 <BaseLayout title={copy.title}>
   <section class="px-gutter pt-8 pb-section">
-    <div class="mx-auto grid max-w-page items-center gap-12 lg:grid-cols-11 lg:gap-x-20">
+    <div class="mx-auto grid max-w-page items-center gap-12 lg:grid-cols-11 lg:gap-x-16">
       <div class="flex flex-col gap-6 lg:col-span-5">
         <Eyebrow>
           {copy.eyebrow}{" "}
@@ -45,32 +45,35 @@ const links = localizedLinks(lang);
           aria-label={copy.conversation.label}
           class="overflow-hidden rounded-card bg-paper"
         >
-          <div class="flex items-center gap-3 border-b border-line px-6 py-4">
-            <span class="flex size-9 flex-none items-center justify-center rounded-full bg-navy text-small font-medium text-paper">
-              {copy.conversation.initials}
-            </span>
-            <span class="flex flex-col">
-              <span class="text-body font-medium">
-                {copy.conversation.business}
+          {/* The picture's name says what it shows; its bubbles are not read one by one. */}
+          <div aria-hidden="true">
+            <div class="flex items-center gap-3 border-b border-line px-6 py-4">
+              <span class="flex size-9 flex-none items-center justify-center rounded-full bg-navy text-small font-medium text-paper">
+                {copy.conversation.initials}
               </span>
-              <span class="text-small text-slate-soft">
-                {copy.conversation.role}
+              <span class="flex flex-col">
+                <span class="text-body font-medium">
+                  {copy.conversation.business}
+                </span>
+                <span class="text-small text-slate-soft">
+                  {copy.conversation.role}
+                </span>
               </span>
-            </span>
-          </div>
-          <div class="flex flex-col gap-2 p-6 text-body">
-            <div class="max-w-4/5 self-start rounded-bubble rounded-bl-tail bg-mist px-4 py-3">
-              {copy.conversation.question}
             </div>
-            <div class="max-w-4/5 self-end rounded-bubble rounded-br-tail bg-navy px-4 py-3 text-paper">
-              {copy.conversation.answer}
+            <div class="flex flex-col gap-2 p-6 text-body">
+              <div class="max-w-4/5 self-start rounded-bubble rounded-bl-tail bg-mist px-4 py-3">
+                {copy.conversation.question}
+              </div>
+              <div class="max-w-4/5 self-end rounded-bubble rounded-br-tail bg-navy px-4 py-3 text-paper">
+                {copy.conversation.answer}
+              </div>
+              <div class="max-w-4/5 self-start rounded-bubble rounded-bl-tail bg-mist px-4 py-3">
+                {copy.conversation.choice}
+              </div>
+              <span class="flex self-end rounded-bubble rounded-br-tail bg-navy p-4">
+                <TypingDots />
+              </span>
             </div>
-            <div class="max-w-4/5 self-start rounded-bubble rounded-bl-tail bg-mist px-4 py-3">
-              {copy.conversation.choice}
-            </div>
-            <span class="flex self-end rounded-bubble rounded-br-tail bg-navy p-4">
-              <TypingDots />
-            </span>
           </div>
         </div>
       </div>

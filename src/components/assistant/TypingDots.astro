@@ -33,16 +33,21 @@ const { size = "sm", tone = "paper" } = Astro.props;
 </span>
 
 <style>
+  /* The artboard's bounce, ending where it starts: at rest, at full opacity. A dot that stops on
+     its last step, or waits for its delay, does not jump, and the three runs join with no flicker. */
   @keyframes typing {
     0%,
-    60%,
     100% {
       transform: translateY(0);
-      opacity: 0.45;
+      opacity: 1;
     }
     30% {
       transform: translateY(-4px);
       opacity: 1;
+    }
+    60% {
+      transform: translateY(0);
+      opacity: 0.45;
     }
   }
 

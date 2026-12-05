@@ -23,7 +23,7 @@ const es = {
     initials: "SA",
     business: "Salón Aurora",
     role: "Asistente con inteligencia artificial",
-    // The times as Intl writes them for es-CR.
+    // The times are the artboard's, on the 24-hour clock, as the footer's support hours write them.
     question: "Hola, ¿tienen espacio mañana para un corte?",
     answer:
       "¡Hola! Mañana hay espacio a las 10:30 y a las 15:00. ¿Cuál le sirve?",
@@ -98,7 +98,7 @@ const es = {
 const en: typeof es = {
   title: "Luzmai Assistant",
   eyebrow: "Luzmai Assistant",
-  heading: "An AI assistant that knows your business.",
+  heading: "An AI assistant that will know your business.",
   lead: "It will work with the same schedule, the same services, and the same customers as Luzmai Business. It will attend to your customers, answer you, and support your team.",
   cta: "Try Luzmai Business",
   ctaNote: "Your schedule can start today.",
@@ -142,15 +142,15 @@ const en: typeof es = {
         items: [
           "Creates services when asked",
           "Explains how each screen is used",
-          "Takes you where you need to go",
+          "Takes people where they need to go",
         ],
       },
     ],
   },
   agenda: {
     eyebrow: "One schedule",
-    title: "What the assistant books, your team sees.",
-    body: "Luzmai Assistant will use the same schedule, the same services, and the same customers as Luzmai Business. A booking is the same whether your team, your chat tool, or the assistant creates it.",
+    title: "What the assistant books, your team will see.",
+    body: "Luzmai Assistant will use the same schedule, the same services, and the same customers as Luzmai Business. A booking will be the same whether your team, your chat tool, or the assistant creates it.",
     mannersTitle: "How it will behave",
     manners: [
       "It will say it is an AI assistant.",
