@@ -12,7 +12,7 @@ Home's Business card, the header's Productos menu and the footer all link to `/b
 - The agenda example is markup with `role="img"` and an accessible name in each language, its day and times formatted per locale with `src/i18n/format.ts`, in a page-local component under `src/components/business/`.
 - "Planes" is `src/components/sections/Plans.astro`, unchanged.
 - The page's copy is one file, `src/i18n/pages/business.ts` (`es` from the artboard, `en: typeof es`). "Sus datos" uses `docs/claims-and-words.md`'s wording.
-- The navy band's label uses `Eyebrow`'s `surface="dark"` from LUZWEB-9 (PR #12) once it merges; `Eyebrow` is not edited here.
+- The navy band's label uses `Eyebrow`'s `surface="dark"` from LUZWEB-9 (PR #12, merged); `Eyebrow` is not edited here.
 
 **Non-goals:** the SEO component, the meta description, Open Graph and the `SoftwareApplication` structured data (LUZWEB-12); any change to a shared component (Button, Eyebrow, Plans, PlanCard, ProductCard, Header, Footer, BaseLayout); any change to the canvas or the tokens; the header's "Planes" link (it keeps pointing to the home page's plans).
 
