@@ -1,5 +1,5 @@
 ---
-description: WCAG 2.2 AA for every page, reduced motion, 44 px targets, keyboard and screen reader
+description: WCAG 2.2 AA for every page, reduced motion, 44 px targets on touch, keyboard and screen reader
 alwaysApply: true
 ---
 
@@ -23,7 +23,8 @@ Every page, in both languages, meets **WCAG 2.2 level AA**. It is a requirement,
 
 ## Interaction
 
-- **Targets are at least 44 by 44 CSS px** for every link, button, and control a person taps, with spacing so two targets never overlap. WCAG 2.2 asks for 24; this site asks for 44.
+- **Targets are at least 44 by 44 CSS px on a touch screen** (`pointer: coarse`) for every link, button, and control, with spacing so two targets never overlap. WCAG 2.2 asks for 24; this site asks for 44 on touch.
+- **With a mouse** (`pointer: fine`), a dense control may have a 24 px target, the WCAG 2.5.8 minimum: the footer's links and the carousel dots. Every other target stays 44. On touch the carousel dots are 44 px tall and as wide as their 24 px spacing, so the dots stay close together and the pill does not grow.
 - Everything works with the keyboard alone, in a logical order, with no trap. The focus ring is always visible (`:focus-visible`) and never hidden by a sticky header (WCAG 2.4.11).
 - A disclosure or menu is a `button` with `aria-expanded`. Escape closes it and focus returns to the button.
 - A carousel has controls with names, a pause button, and does not move focus by itself.

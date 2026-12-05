@@ -1,7 +1,12 @@
 ---
 /*
  * The video carousel of Componentes ("Carrusel de videos"): silent videos stacked in one 16:13 box
- * that crossfade every 6 s, a dot button for each, and one pause button (WCAG 2.2.2). CSS does the
+ * that crossfade every 6 s, a dot button for each, and one pause button (WCAG 2.2.2).
+ *
+ * The dots are 6 px, close together, on a translucent navy pill that only wraps them. Each dot's
+ * target is 24 px with a mouse (WCAG 2.5.8). On touch (pointer: coarse) each target is 44 px tall
+ * through its ::after, and as wide as the 24 px between the dots, so the pill does not grow. A dot at rest is
+ * paper at 50 %: at least 3:1 against the pill over the brightest or the darkest frame. CSS does the
  * fade; the script below only says which slide is current and plays its video. Keyboard focus
  * entering the carousel pauses it, and only the pause button resumes it (the WAI-ARIA carousel
  * pattern). docs/media.md has the loading and reduced-motion rules each `Video` follows.
@@ -61,7 +66,7 @@ const { slides, labels, class: className } = Astro.props;
   <div class="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 motion-reduce:hidden">
     <div
       data-surface="dark"
-      class="flex items-center rounded-full bg-navy px-1"
+      class="flex items-center rounded-full bg-navy/80 px-1"
     >
       {labels.slides.map((name, index) => (
         <button
@@ -69,9 +74,9 @@ const { slides, labels, class: className } = Astro.props;
           aria-label={name}
           aria-current={index === 0 ? "true" : "false"}
           data-dot
-          class="group grid size-11 cursor-pointer place-items-center rounded-full"
+          class="group relative grid h-6 w-6 cursor-pointer place-items-center rounded-full pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-2.5"
         >
-          <span class="block h-2 w-2 rounded-full bg-slate-soft transition-[width] duration-300 group-aria-[current=true]:w-6 group-aria-[current=true]:bg-paper" />
+          <span class="block size-1.5 rounded-full bg-paper/50 transition-[width] duration-300 group-aria-[current=true]:w-4.5 group-aria-[current=true]:bg-paper" />
         </button>
       ))}
     </div>
