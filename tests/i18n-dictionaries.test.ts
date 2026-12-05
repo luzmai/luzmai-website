@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { langs } from "../src/i18n/routing";
-import { languageNames, plansAnchor, ui } from "../src/i18n/ui";
+import { languageCodes, languageNames, plansAnchor, ui } from "../src/i18n/ui";
 
 /*
  * The types already make `en` hold Spanish's keys. This checks the same at run time, and deeper:
@@ -42,6 +42,10 @@ describe("ui", () => {
 
   it("names every language", () => {
     expect(Object.keys(languageNames).sort()).toEqual([...langs].sort());
+  });
+
+  it("gives every language a code", () => {
+    expect(Object.keys(languageCodes).sort()).toEqual([...langs].sort());
   });
 
   it("has a plans anchor for every language", () => {

@@ -23,7 +23,7 @@ The approved design of luzmai.com is a Claude Design canvas. It is private; the 
 | `Foundations.dc.html` | Sistema de diseño | Fundamentos                       | Color, type, space, corners, the one shadow, and the rules                                                | `src/styles/tokens.css` |
 | `Components.dc.html`  | Sistema de diseño | Componentes                       | The repeated pieces: buttons, navigation, cards, carousel, footer                                         | The site's components   |
 | `Logo.dc.html`        | Sistema de diseño | Logo                              | Versions, sizes, clear space, misuse, the approved icon                                                   | `assets/logo-*.svg`     |
-| `Built.dc.html`       | Sistema de diseño | Construido y diseño               | The 13 rules the site follows where an artboard draws something else; where they disagree, this list wins | The site's components   |
+| `Built.dc.html`       | Sistema de diseño | Construido y diseño               | The 16 rules the site follows where an artboard draws something else; where they disagree, this list wins | The site's components   |
 
 The canvas names the about page "Nosotros"; the site's route is English, `/about`. Routes, code, and file names stay English.
 

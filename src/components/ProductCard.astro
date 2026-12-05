@@ -7,7 +7,8 @@
  * focus stop (the "block link" pattern). Its name is the words it shows, as WCAG 2.5.3 asks; the
  * pill and the statement describe it. Making the card itself the link would name the link with
  * all its text, or, with aria-labelledby, with less than the text it shows. The focus ring is
- * drawn around the card.
+ * drawn around the card. The arrow takes no clicks: its transform lifts it above the link's
+ * ::after, and a click on it must still reach the link.
  */
 import Pill from "./Pill.astro";
 
@@ -79,7 +80,7 @@ const describedBy = pill ? `${id}-pill ${id}-statement` : `${id}-statement`;
     <span
       aria-hidden="true"
       class:list={[
-        "flex size-12 flex-none items-center justify-center rounded-full transition-transform group-hover:translate-x-1",
+        "pointer-events-none flex size-12 flex-none items-center justify-center rounded-full transition-transform group-hover:translate-x-1",
         navy ? "bg-paper text-ink" : "bg-ink text-paper",
       ]}
     >

@@ -27,6 +27,8 @@ const es = {
   plans: "Planes",
   about: "Nosotros",
   signIn: "Iniciar sesión",
+  // The call to try the app: the header's button and the plans' buttons, one label.
+  tryLuzmai: "Probar Luzmai",
   copyright: "© 2026 Luzmai",
   terms: "Términos",
   privacy: "Privacidad",
@@ -53,6 +55,7 @@ const en: Dictionary = {
   plans: "Plans",
   about: "About us",
   signIn: "Sign in",
+  tryLuzmai: "Try Luzmai",
   copyright: "© 2026 Luzmai",
   terms: "Terms",
   privacy: "Privacy",
@@ -71,6 +74,15 @@ export const ui = { es, en } satisfies Record<Lang, Dictionary>;
 export const languageNames: Record<Lang, string> = {
   es: "Español",
   en: "English",
+};
+
+/**
+ * Each language's code, which the header's language switch shows ("EN" on a Spanish page). The
+ * link's name is the code and the language's name, so it holds the visible text (WCAG 2.5.3).
+ */
+export const languageCodes: Record<Lang, string> = {
+  es: "ES",
+  en: "EN",
 };
 
 /**
