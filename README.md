@@ -20,10 +20,11 @@ pnpm dev            # http://localhost:4321
 pnpm build          # writes dist/
 pnpm check          # astro check (types and .astro diagnostics)
 pnpm lint           # Prettier check, then ESLint for .astro and .ts
+pnpm test           # Vitest: the design tokens agree with the design
 pnpm format         # Prettier write
 ```
 
-CI (`.github/workflows/ci.yml`) runs `check`, `lint` and `build` on every pull request and on `main`. The job `required` passes only when all of them pass; branch protection requires that single check.
+CI (`.github/workflows/ci.yml`) runs `check`, `lint`, `test` and `build` on every pull request and on `main`. The job `required` passes only when all of them pass; branch protection requires that single check.
 
 ## Preview on Workers
 
@@ -37,4 +38,4 @@ Cloudflare Workers Builds deploys `main` to production and every other branch to
 
 ## Design
 
-The design source is a private Claude Design canvas, linked from the Linear issue LUZWEB-4. A snapshot of it will live in `design/` (LUZWEB-4).
+The design source is a private Claude Design canvas, linked from the Linear issue LUZWEB-4. Its snapshot, the assets, and the sync procedure are in `design/` (start with `design/README.md`). The design tokens are in `src/styles/tokens.css`.
