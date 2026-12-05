@@ -129,7 +129,7 @@ const en: typeof es = {
   },
   story: {
     title: "Every good product starts with a good story.",
-    body: "Luzmai is named after Luz María: baker, shopkeeper, mother, and entrepreneur, always serving others. This is ours. We hope your business's story is one too.",
+    body: "Luzmai is named after Luz María: baker, merchant, mother, and entrepreneur, always serving others. This is ours. We hope your business's story is one too.",
     link: "Read Luz María's story",
     alt: "A grandmother's hands kneading dough on the kitchen table",
   },
