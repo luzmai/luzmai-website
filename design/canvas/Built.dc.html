@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Luzmai — construido y diseño</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&amp;display=swap">
+<style>body{margin:0;background:#FDFEFE;font-family:'Inter Tight',Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#12161C}</style>
+</helmet>
+<main style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; font-size: 52px; line-height: 1.05; font-weight: 300; letter-spacing: -0.025em">Construido y diseño</h1>
+<p style="margin: 0; max-width: 760px; font-size: 20px; line-height: 1.5; color: #50617A">El sitio sigue estas reglas donde los tableros dibujan otra cosa. Cuando un tablero y esta lista no coinciden, manda esta lista. Los botones, las etiquetas y el peso de los títulos ya están al día en los tableros.</p>
+<table style="border-collapse: collapse; font-size: 16px; line-height: 1.5; margin-top: 16px">
+<tbody>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 16px 24px 16px 0; font-weight: 500; width: 280px; border-top: 1px solid #E4F1FA">Botones</th><td style="padding: 16px 0; border-top: 1px solid #E4F1FA; color: #50617A">48 px de alto, 24 px a los lados y texto de 16 px en 500. Un solo tamaño en todo el sitio (Fundamentos).</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 16px 24px 16px 0; font-weight: 500; width: 280px; border-top: 1px solid #E4F1FA">Etiquetas (pills)</th><td style="padding: 16px 0; border-top: 1px solid #E4F1FA; color: #50617A">Texto de 13 px. Es el tamaño menor de la escala; 11 y 12 px no llegan a la lectura mínima.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 16px 24px 16px 0; font-weight: 500; width: 280px; border-top: 1px solid #E4F1FA">Espacio entre secciones</th><td style="padding: 16px 0; border-top: 1px solid #E4F1FA; color: #50617A">96 px en el teléfono (token section); 128 o 160 px en pantalla ancha. Margen de página de 32 px a 390.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 16px 24px 16px 0; font-weight: 500; width: 280px; border-top: 1px solid #E4F1FA">Tipografía</th><td style="padding: 16px 0; border-top: 1px solid #E4F1FA; color: #50617A">Los títulos usan la escala de Fundamentos: título principal en 300, -0,025em. Las líneas de 15, 19, 22 y 24 px pasan a 16, 20 o 26 px.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 16px 24px 16px 0; font-weight: 500; width: 280px; border-top: 1px solid #E4F1FA">Precios de los planes</th><td style="padding: 16px 0; border-top: 1px solid #E4F1FA; color: #50617A">El precio usa el tamaño title de la escala.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 16px 24px 16px 0; font-weight: 500; width: 280px; border-top: 1px solid #E4F1FA">Navegación en el teléfono</th><td style="padding: 16px 0; border-top: 1px solid #E4F1FA; color: #50617A">Un solo botón de menú a 390, con el menú completo dentro.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 16px 24px 16px 0; font-weight: 500; width: 280px; border-top: 1px solid #E4F1FA">Pie</th><td style="padding: 16px 0; border-top: 1px solid #E4F1FA; color: #50617A">Filas de 44 px para el toque; una columna a 390.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 16px 24px 16px 0; font-weight: 500; width: 280px; border-top: 1px solid #E4F1FA">Rejilla de 8 px</th><td style="padding: 16px 0; border-top: 1px solid #E4F1FA; color: #50617A">Rellenos en 24, 32 o 48 px; 4 y 12 px solo dentro de piezas pequeñas.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 16px 24px 16px 0; font-weight: 500; width: 280px; border-top: 1px solid #E4F1FA">Carrusel de Inicio</th><td style="padding: 16px 0; border-top: 1px solid #E4F1FA; color: #50617A">Puntos de 44 px de toque, a 16 px del borde, y un control para pausar (WCAG 2.2.2). Con el teclado dentro, el carrusel se detiene.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 16px 24px 16px 0; font-weight: 500; width: 280px; border-top: 1px solid #E4F1FA">Puntos de escritura (Assistant)</th><td style="padding: 16px 0; border-top: 1px solid #E4F1FA; color: #50617A">Rebotan tres veces y se detienen: menos de 5 s, sin necesidad de control de pausa.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 16px 24px 16px 0; font-weight: 500; width: 280px; border-top: 1px solid #E4F1FA">Etiqueta sobre azul</th><td style="padding: 16px 0; border-top: 1px solid #E4F1FA; color: #50617A">Texto en menta, puntos en rosa (contraste 9,5:1).</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 16px 24px 16px 0; font-weight: 500; width: 280px; border-top: 1px solid #E4F1FA">Horas en inglés</th><td style="padding: 16px 0; border-top: 1px solid #E4F1FA; color: #50617A">Formato de 12 horas (10:30 AM). En español, 24 horas como en el diseño.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 16px 24px 16px 0; font-weight: 500; width: 280px; border-top: 1px solid #E4F1FA">Agenda de ejemplo en el teléfono</th><td style="padding: 16px 0; border-top: 1px solid #E4F1FA; color: #50617A">El estado (Confirmado, Pendiente) baja bajo el servicio cuando no cabe.</td></tr>
+</tbody>
+</table>
+</main>
+</x-dc>
+</body>
+</html>
