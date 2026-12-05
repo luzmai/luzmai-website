@@ -14,9 +14,11 @@ interface Props {
   title: string;
   body: string;
   link: { label: string; href: string };
+  /** Where the photo is cropped, as an object-position class from the design: "object-[62%_55%]". */
+  imageClass?: string;
 }
 
-const { image, alt, eyebrow, title, body, link } = Astro.props;
+const { image, alt, eyebrow, title, body, link, imageClass } = Astro.props;
 ---
 
 <div class="grid overflow-hidden rounded-media bg-mist md:grid-cols-2">
@@ -29,7 +31,7 @@ const { image, alt, eyebrow, title, body, link } = Astro.props;
       width={1200}
       sizes="(min-width: 768px) 50vw, 100vw"
       loading="lazy"
-      class="absolute inset-0 size-full object-cover"
+      class:list={["absolute inset-0 size-full object-cover", imageClass]}
     />
   </div>
   <div class="flex flex-col justify-center gap-6 p-8 md:px-16 md:py-20">

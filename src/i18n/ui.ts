@@ -95,6 +95,7 @@ export function localizedLinks(lang: Lang) {
     plans: `${home}#${plansAnchor[lang]}`,
     about: localizePath("/about", lang),
     signIn: "https://app.luzmai.com",
+    signUp: "https://app.luzmai.com/sign-up",
     terms: "/terms",
     privacy: "/privacy",
     subprocessors: "/subprocessors",
