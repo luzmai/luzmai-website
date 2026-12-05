@@ -2,6 +2,12 @@
 /*
  * A product, as one link: its name, what it is, an illustration on a white panel (the default
  * slot), and the call to open its page. Luzmai Business is navy; Luzmai Assistant is rose.
+ *
+ * The call is the link, and its ::after covers the card, so the whole card is one target and one
+ * focus stop (the "block link" pattern). Its name is the words it shows, as WCAG 2.5.3 asks; the
+ * pill and the statement describe it. Making the card itself the link would name the link with
+ * all its text, or, with aria-labelledby, with less than the text it shows. The focus ring is
+ * drawn around the card.
  */
 import Pill from "./Pill.astro";
 
@@ -28,19 +34,14 @@ const {
 } = Astro.props;
 
 const navy = tone === "navy";
-// The link is named by its call, which already holds the product's name, and its pill; the
-// statement describes it. Without this, a screen reader reads the whole card as the link's name.
 const id = `product-${href.replace(/\W+/g, "")}`;
-const labelledBy = pill ? `${id}-cta ${id}-pill` : `${id}-cta`;
+const describedBy = pill ? `${id}-pill ${id}-statement` : `${id}-statement`;
 ---
 
-<a
-  href={href}
+<div
   data-surface={navy ? "dark" : undefined}
-  aria-labelledby={labelledBy}
-  aria-describedby={`${id}-statement`}
   class:list={[
-    "group flex min-h-130 flex-col justify-between gap-8 overflow-hidden rounded-media p-8 sm:p-10",
+    "group relative flex min-h-130 flex-col justify-between gap-8 overflow-hidden rounded-media p-8 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-navy sm:p-10",
     navy ? "bg-navy text-paper" : "bg-rose text-ink",
   ]}
 >
@@ -68,7 +69,13 @@ const labelledBy = pill ? `${id}-cta ${id}-pill` : `${id}-cta`;
     <slot />
   </span>
   <span class="flex items-center justify-between gap-4 text-body font-medium">
-    <span id={`${id}-cta`}>{cta}</span>
+    <a
+      href={href}
+      aria-describedby={describedBy}
+      class="after:absolute after:inset-0 focus-visible:outline-none"
+    >
+      {cta}
+    </a>
     <span
       aria-hidden="true"
       class:list={[
@@ -79,4 +86,4 @@ const labelledBy = pill ? `${id}-cta ${id}-pill` : `${id}-cta`;
       →
     </span>
   </span>
-</a>
+</div>

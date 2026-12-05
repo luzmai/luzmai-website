@@ -5,10 +5,11 @@ import { languageNames, plansAnchor, ui } from "../src/i18n/ui";
 /*
  * The types already make `en` hold Spanish's keys. This checks the same at run time, and deeper:
  * nested objects, the length of lists, and that no string is empty. Every page dictionary in
- * src/i18n/pages is read, so a new page is checked without being added here.
+ * src/i18n/pages and every section dictionary in src/i18n/sections is read, so a new page or
+ * section is checked without being added here.
  */
 const pages = import.meta.glob<{ default: Record<string, unknown> }>(
-  "../src/i18n/pages/*.ts",
+  ["../src/i18n/pages/*.ts", "../src/i18n/sections/*.ts"],
   { eager: true },
 );
 
@@ -48,9 +49,14 @@ describe("ui", () => {
   });
 });
 
-describe("page dictionaries", () => {
-  it("finds at least the home page", () => {
-    expect(Object.keys(pages)).toContain("../src/i18n/pages/home.ts");
+describe("page and section dictionaries", () => {
+  it("finds at least the home page and the plans section", () => {
+    expect(Object.keys(pages)).toEqual(
+      expect.arrayContaining([
+        "../src/i18n/pages/home.ts",
+        "../src/i18n/sections/plans.ts",
+      ]),
+    );
   });
 
   describe.each(Object.entries(pages))("%s", (_file, module) => {
