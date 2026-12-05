@@ -3,6 +3,7 @@
  * The site's header: the logo, "Productos" (a disclosure with the two products), Planes, Nosotros
  * and Iniciar sesión. On a phone the links collapse behind one menu button. Both buttons follow
  * the disclosure pattern: aria-expanded, Escape closes and returns focus, a click outside closes.
+ * "Productos" also closes when the focus leaves it, and the phone's menu resets at the md width.
  */
 import { links, useTranslations, type Lang } from "../i18n/ui";
 import Logo from "./Logo.astro";
@@ -174,8 +175,11 @@ const linkClass =
 
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape") return;
-      // The innermost open disclosure closes first, and its button takes the focus back.
-      const open = toggles.filter(isOpen).at(-1);
+      // The innermost open disclosure closes first, and its button takes the focus back. A hidden
+      // button (the phone's menu on a wide screen) is skipped: it cannot take the focus.
+      const open = toggles
+        .filter((button) => isOpen(button) && button.checkVisibility())
+        .at(-1);
       if (!open) return;
       setOpen(open, false);
       open.focus();
@@ -192,6 +196,30 @@ const linkClass =
             !panelOf(button)?.contains(target),
         )
         .forEach((button) => setOpen(button, false));
+    });
+
+    // "Productos" closes when the focus moves to something outside its item. A null
+    // relatedTarget (a click on the page, Safari not focusing a clicked link) is left to the click
+    // handler, so a click inside the panel still lands.
+    toggles
+      .filter((button) => button.getAttribute("aria-controls") !== "site-menu")
+      .forEach((button) => {
+        const item = button.closest("li");
+        item?.addEventListener("focusout", (event) => {
+          const next = event.relatedTarget;
+          if (next instanceof Node && !item.contains(next))
+            setOpen(button, false);
+        });
+      });
+
+    // From Tailwind's md width the links show in a row and the menu button hides: an open phone
+    // menu would otherwise stay open, with "Productos" in it, behind a button no one can see.
+    const menuButton = toggles.find(
+      (button) => button.getAttribute("aria-controls") === "site-menu",
+    );
+    const wide = window.matchMedia("(width >= 48rem)");
+    wide.addEventListener("change", (event) => {
+      if (event.matches && menuButton) setOpen(menuButton, false);
     });
   }
 </script>

@@ -29,8 +29,8 @@
   --font-sans: var(--font-inter-tight, ui-sans-serif, system-ui, sans-serif);
   --default-font-feature-settings: "tnum";
 
-  /* Four sizes follow the screen's width, from the phone's size to the largest at 1200 px;
-     the rest of the scale is fixed. */
+  /* Four sizes follow the screen's width, from the phone's size to the largest on a wide
+     screen; the rest of the scale is fixed. */
   /* Only the opening of /about. */
   --text-display-xl: clamp(2.75rem, 6vw, 5.25rem);
   --text-display-xl--line-height: 1.03;
@@ -67,7 +67,8 @@
   --text-label--letter-spacing: 0.08em;
   --text-label--font-weight: 500;
 
-  /* 8 px base: Tailwind's 4 px step stays, and every space used is a multiple of 8. */
+  /* 8 px base: Tailwind's 4 px step stays. Every space is a multiple of 8, except inside a small
+     piece (the three dots, an icon beside its text, a label), which also uses 4 and 12. */
   --spacing-gutter: 2rem;
   --spacing-section: 6rem;
   --container-page: 75rem;

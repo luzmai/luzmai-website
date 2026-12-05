@@ -1,6 +1,6 @@
 /*
- * The words of the header and the footer, by language. Spanish is the source; English adds an
- * `en` object with the same keys, and the type below refuses a missing key.
+ * The words of the header and the footer, by language. Spanish is the source; English is
+ * `const en: Dictionary = { ... }`, so a missing key and an extra key both fail the build.
  * Every string is the design canvas's, word for word, except the two marked: those are the
  * admin's own words (luzmai-core, messages/es.json, `shell`), because the canvas has none.
  */
@@ -30,8 +30,9 @@ const es = {
 };
 
 type UiKey = keyof typeof es;
+type Dictionary = Record<UiKey, string>;
 
-export const ui = { es } satisfies Record<string, Record<UiKey, string>>;
+export const ui = { es } satisfies Record<string, Dictionary>;
 
 export type Lang = keyof typeof ui;
 

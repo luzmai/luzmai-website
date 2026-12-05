@@ -28,11 +28,17 @@ const {
 } = Astro.props;
 
 const navy = tone === "navy";
+// The link is named by its call, which already holds the product's name, and its pill; the
+// statement describes it. Without this, a screen reader reads the whole card as the link's name.
+const id = `product-${href.replace(/\W+/g, "")}`;
+const labelledBy = pill ? `${id}-cta ${id}-pill` : `${id}-cta`;
 ---
 
 <a
   href={href}
   data-surface={navy ? "dark" : undefined}
+  aria-labelledby={labelledBy}
+  aria-describedby={`${id}-statement`}
   class:list={[
     "group flex min-h-130 flex-col justify-between gap-8 overflow-hidden rounded-media p-8 sm:p-10",
     navy ? "bg-navy text-paper" : "bg-rose text-ink",
@@ -44,12 +50,16 @@ const navy = tone === "navy";
         {name}
       </span>
       {pill && (
-        <Pill tone="ink" caps>
-          {pill}
-        </Pill>
+        <span id={`${id}-pill`} class="flex">
+          <Pill tone="ink" caps>
+            {pill}
+          </Pill>
+        </span>
       )}
     </span>
-    <span class="text-statement">{statement}</span>
+    <span id={`${id}-statement`} class="text-statement">
+      {statement}
+    </span>
   </span>
   <span
     class="flex flex-col overflow-hidden rounded-panel bg-paper text-small text-ink"
@@ -58,7 +68,7 @@ const navy = tone === "navy";
     <slot />
   </span>
   <span class="flex items-center justify-between gap-4 text-body font-medium">
-    {cta}
+    <span id={`${id}-cta`}>{cta}</span>
     <span
       aria-hidden="true"
       class:list={[
