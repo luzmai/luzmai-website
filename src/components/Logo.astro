@@ -9,7 +9,7 @@ interface Props {
   animated?: boolean;
   /** Sets the logo's name. Without it the logo is decoration and its link carries the name. */
   label?: string;
-  /** md is 38 px tall from 388 px wide, and the sm size below that, so the phone's header row fits. */
+  /** md is 36 px tall from the xs width, and the sm size (28 px) below it, so the phone's header row fits. */
   size?: "md" | "sm";
 }
 
@@ -20,7 +20,7 @@ const { animated = false, label, size = "md" } = Astro.props;
   viewBox="0 0 112 33"
   class:list={[
     "block shrink-0 overflow-visible text-rose",
-    size === "md" ? "h-7 w-24 xs:h-9.5 xs:w-32.25" : "h-7 w-24",
+    size === "md" ? "h-7 w-24 xs:h-9 xs:w-30.5" : "h-7 w-24",
     { animated },
   ]}
   role={label ? "img" : undefined}

@@ -4,6 +4,8 @@
  * src/pages/en/assistant.astro both render it. Layout from design/canvas/Assistant.dc.html; values
  * from the tokens.
  */
+import { Picture } from "astro:assets";
+import sunset from "../../assets/media/assistant-closing-sunset.jpg";
 import assistant from "../../i18n/pages/assistant";
 import { langFromPath } from "../../i18n/routing";
 import { localizedLinks, useTranslations } from "../../i18n/ui";
@@ -159,14 +161,19 @@ const links = localizedLinks(lang);
   <section aria-labelledby="closing-heading" class="px-gutter py-section">
     <div class="mx-auto flex max-w-260 flex-col gap-16">
       <div class="flex flex-col items-center justify-center gap-12 lg:flex-row lg:gap-20">
-        <div
-          aria-hidden="true"
-          class="flex aspect-16/11 w-full max-w-120 items-center justify-center rounded-media bg-rose"
-        >
-          <span class="flex rounded-media rounded-bl-tail bg-paper px-8 py-6">
-            <TypingDots size="lg" tone="rose" />
-          </span>
-        </div>
+        {/* Decorative, in the box of the about page's closing video: 480 px wide at most. */}
+        <Picture
+          src={sunset}
+          alt=""
+          formats={["avif", "webp"]}
+          widths={[320, 480, 640, 960]}
+          sizes="(min-width: 544px) 480px, calc(100vw - 4rem)"
+          width={960}
+          height={660}
+          loading="lazy"
+          pictureAttributes={{ class: "w-full max-w-120" }}
+          class="aspect-16/11 w-full max-w-120 rounded-media object-cover"
+        />
         <div class="flex w-full max-w-120 flex-col items-start gap-4">
           <h2 id="closing-heading" class="text-title text-ink">
             {copy.closing.heading}
