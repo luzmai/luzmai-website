@@ -1,0 +1,48 @@
+---
+description: Spanish and English copy of the site, usted, verb + noun buttons, and the glossary words
+alwaysApply: true
+---
+
+# Copy and language
+
+**Canonical:** the glossary of `luzmai-core`, `docs/design/glossary.md` (read it with `gh api repos/luzmai/luzmai-core/contents/docs/design/glossary.md -H "Accept: application/vnd.github.raw"`, or from a local clone). For claims, `docs/claims-and-words.md` in this repository. If this file disagrees with them, they win.
+
+## Languages
+
+- Spanish is the default and the source, at the root. English is the translation, under `/en/`.
+- A page, a section, or a string added in one language is added in the other in the same pull request. One language alone does not ship.
+- Copy lives in one dictionary per language, or in content files, never inline in a component. The page that sets this up is the English version issue (LUZWEB-11); until then a page keeps its strings in one place the dictionary can take over.
+- Dates, prices, and numbers use `Intl` with the page's locale.
+- `<html lang>` is `es` on Spanish pages and `en` on English pages.
+
+## Spanish
+
+- The site addresses the reader as **usted**, never tú or vos ("¿Ya tiene cuenta?", not "¿Ya tienes cuenta?").
+- Buttons and links that act are **verb + noun**, in the infinitive, with no article and no gendered adjective next to a domain noun. The glossary's example: "Crear cita", not "Nueva cita" and not "Cree una cita".
+- One word for one thing. A booking is "cita" on every page. No synonym swaps for variety.
+
+## Words
+
+The glossary's words, in both languages, with no synonyms. The ones a page of the site uses most:
+
+| Thing                      | Español              | English              | Never                                            |
+| -------------------------- | -------------------- | -------------------- | ------------------------------------------------ |
+| The app                    | Luzmai Business      | Luzmai Business      | Luzmai Negocios, LB, translated or shortened     |
+| The brand                  | Luzmai               | Luzmai               | an initialism                                    |
+| A booking                  | cita / citas         | booking / bookings   | another word for the same thing on the same page |
+| The plans                  | Basic, Plus, Premium | Basic, Plus, Premium | Básico, Más, Prémium, Starter, Team              |
+| The offer on Basic or Plus | precio fundador      | founding price       | Founder, Fundadores                              |
+| The trial                  | prueba               | trial                | período de prueba, demo, versión gratuita        |
+| The tax                    | IVA                  | IVA                  | VAT, impuesto                                    |
+
+Product and plan names are names: the same in Spanish and English, never translated. A word the glossary does not hold is asked for before it is written; it is not invented on a page.
+
+## English
+
+- English follows the Spanish meaning and the glossary's English column. Plain and direct. No hype ("you'll love", "seamless", "revolutionary").
+- Routes, file names, code identifiers, and commit messages are English in every case.
+
+## Not here
+
+- The design's text is the reference for copy, but `docs/claims-and-words.md` wins over it. A sentence in an artboard that breaks a claim rule is not copied: it is flagged.
+- Copy is not invented to fill a gap. A section with no approved text stops and asks.

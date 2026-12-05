@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dyoshikawa/rulesync/refs/heads/main/mcp-schema.json",
+  "mcpServers": {
+    "linear-luzmai": {
+      "description": "Linear issues for the Luzmai workspace, team Luzmai Website (LUZWEB). OAuth in the browser on first connect; pick the Luzmai workspace. Named apart from a user-scope Linear so each keeps its own token.",
+      "type": "http",
+      "url": "https://mcp.linear.app/mcp"
+    },
+    "cloudflare-luzmai": {
+      "description": "Cloudflare API for the Luzmai account: the Worker luzmai-website, DNS and rules of luzmai.com. OAuth in the browser on first connect; pick the account that holds luzmai.com.",
+      "type": "http",
+      "url": "https://mcp.cloudflare.com/mcp"
+    },
+    "playwright": {
+      "description": "Local browser for the design artboards, the built pages, screenshots at 1440 and 390, and accessibility snapshots. Isolated session.",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest", "--isolated", "--caps=storage"]
+    }
+  }
+}
