@@ -72,6 +72,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      - run: pnpm check:built
 
   # Branch protection requires this one check. It fails unless every job above succeeded,
   # including when one of them was skipped or cancelled.

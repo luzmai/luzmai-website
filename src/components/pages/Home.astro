@@ -1,0 +1,17 @@
+---
+/*
+ * The home page, in the language of its URL: src/pages/index.astro and src/pages/en/index.astro
+ * both render it.
+ */
+import home from "../../i18n/pages/home";
+import { langFromPath } from "../../i18n/routing";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const copy = home[langFromPath(Astro.url.pathname)];
+---
+
+<BaseLayout title={copy.title}>
+  <div class="grid min-h-96 place-items-center px-gutter">
+    <h1 class="text-display">{copy.heading}</h1>
+  </div>
+</BaseLayout>

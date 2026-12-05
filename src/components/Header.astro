@@ -1,21 +1,26 @@
 ---
 /*
- * The site's header: the logo, "Productos" (a disclosure with the two products), Planes, Nosotros
- * and Iniciar sesión. On a phone the links collapse behind one menu button. Both buttons follow
- * the disclosure pattern: aria-expanded, Escape closes and returns focus, a click outside closes.
+ * The site's header: the logo, "Productos" (a disclosure with the two products), Planes, Nosotros,
+ * Iniciar sesión, and the language switch. On a phone the links collapse behind one menu button.
+ * Both buttons follow the disclosure pattern: aria-expanded, Escape closes and returns focus, a
+ * click outside closes.
  * "Productos" also closes when the focus leaves it, and the phone's menu resets at the md width.
  */
-import { links, useTranslations, type Lang } from "../i18n/ui";
+import { pagePath, type Lang } from "../i18n/routing";
+import { languageNames, localizedLinks, useTranslations } from "../i18n/ui";
 import Logo from "./Logo.astro";
 import Pill from "./Pill.astro";
 
 interface Props {
   lang: Lang;
+  /** The same page in the other language; the switch shows only when there is one. */
+  alternate?: { lang: Lang; href: string };
 }
 
-const { lang } = Astro.props;
+const { lang, alternate } = Astro.props;
 const t = useTranslations(lang);
-const path = Astro.url.pathname;
+const links = localizedLinks(lang);
+const path = pagePath(Astro.url.pathname);
 const current = (href: string) => (path === href ? "page" : undefined);
 
 const linkClass =
@@ -140,6 +145,19 @@ const linkClass =
           {t("signIn")}
         </a>
       </li>
+      {alternate && (
+        <li>
+          <a
+            href={alternate.href}
+            lang={alternate.lang}
+            hreflang={alternate.lang}
+            data-lang-switch
+            class={linkClass}
+          >
+            {languageNames[alternate.lang]}
+          </a>
+        </li>
+      )}
     </ul>
   </nav>
 </header>

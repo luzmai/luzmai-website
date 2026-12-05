@@ -2,22 +2,47 @@
 /*
  * Every page's frame: the language, the font, the skip link, the header, the page in <main>, and
  * the footer. The reduced-motion guard is in global.css, which this layout loads.
+ *
+ * The language is the URL's. An indexable page names its Spanish and English versions, and
+ * x-default (Spanish), with absolute URLs, and the header and the footer link to the other one.
+ * A page out of search (the styleguide) is Spanish only: no alternates and no language switch.
  */
 import { Font } from "astro:assets";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
-import { useTranslations, type Lang } from "../i18n/ui";
+import {
+  defaultLang,
+  langFromPath,
+  langs,
+  localizePath,
+  type Lang,
+} from "../i18n/routing";
+import { useTranslations } from "../i18n/ui";
 import "../styles/global.css";
 
 interface Props {
-  lang: Lang;
   title: string;
   /** Keeps the page out of search results. */
   noindex?: boolean;
 }
 
-const { lang, title, noindex = false } = Astro.props;
+const { title, noindex = false } = Astro.props;
+const path = Astro.url.pathname;
+const lang = langFromPath(path);
 const t = useTranslations(lang);
+
+const otherLang = langs.find((each) => each !== lang) ?? defaultLang;
+const alternate = noindex
+  ? undefined
+  : { lang: otherLang, href: localizePath(path, otherLang) };
+const absolute = (target: Lang) =>
+  new URL(localizePath(path, target), Astro.site).href;
+const alternates = noindex
+  ? []
+  : [
+      ...langs.map((each) => ({ hreflang: each, href: absolute(each) })),
+      { hreflang: "x-default", href: absolute(defaultLang) },
+    ];
 ---
 
 <!doctype html>
@@ -33,6 +58,9 @@ const t = useTranslations(lang);
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {noindex && <meta name="robots" content="noindex" />}
+    {alternates.map(({ hreflang, href }) => (
+      <link rel="alternate" hreflang={hreflang} href={href} />
+    ))}
     <title>{title}</title>
   </head>
   <body class="flex min-h-dvh flex-col bg-paper font-sans text-ink antialiased">
@@ -42,10 +70,10 @@ const t = useTranslations(lang);
     >
       {t("skipToContent")}
     </a>
-    <Header lang={lang} />
+    <Header lang={lang} alternate={alternate} />
     <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
       <slot />
     </main>
-    <Footer lang={lang} />
+    <Footer lang={lang} alternate={alternate} />
   </body>
 </html>

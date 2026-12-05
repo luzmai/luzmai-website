@@ -1,17 +1,22 @@
 ---
 /*
  * The site's footer, on navy: the logo in rose (5.2:1) and the copyright, the products and the
- * story, the legal links (always present), and support. The logo here does not move.
+ * story, the legal links (always present), and support. The language switch sits under the
+ * copyright. The logo here does not move.
  */
-import { links, useTranslations, type Lang } from "../i18n/ui";
+import type { Lang } from "../i18n/routing";
+import { languageNames, localizedLinks, useTranslations } from "../i18n/ui";
 import Logo from "./Logo.astro";
 
 interface Props {
   lang: Lang;
+  /** The same page in the other language; the switch shows only when there is one. */
+  alternate?: { lang: Lang; href: string };
 }
 
-const { lang } = Astro.props;
+const { lang, alternate } = Astro.props;
 const t = useTranslations(lang);
+const links = localizedLinks(lang);
 
 const columns = [
   [
@@ -35,6 +40,17 @@ const linkClass =
     <div class="flex flex-col gap-4">
       <Logo size="sm" label={t("logoName")} />
       <p>{t("copyright")}</p>
+      {alternate && (
+        <a
+          href={alternate.href}
+          lang={alternate.lang}
+          hreflang={alternate.lang}
+          data-lang-switch
+          class:list={[linkClass, "self-start"]}
+        >
+          {languageNames[alternate.lang]}
+        </a>
+      )}
     </div>
     {columns.map((column) => (
       <ul class="flex flex-col">
