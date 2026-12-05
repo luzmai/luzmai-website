@@ -1,20 +1,40 @@
-# Luzmai Website
+# luzmai.com
 
-Legal pages website for Luzmai app - Privacy Policy and Terms of Service.
+The public website for Luzmai. Astro, fully prerendered, served by Cloudflare Workers as static assets.
 
-## Deployment
+## Requirements
 
-This website is deployed to Azure Static Web Apps at: https://witty-field-09c67a70f.1.azurestaticapps.net
+- Node.js 24 (`.nvmrc`). With nvm or fnm: `nvm use` / `fnm use`.
+- pnpm, the version in `package.json` `packageManager`. `corepack enable` picks it up.
 
-## Development
+## Run
 
 ```bash
 pnpm install
-pnpm run dev
+pnpm dev            # http://localhost:4321
 ```
 
-## Build
+## Build and check
 
 ```bash
-pnpm run build
+pnpm build          # writes dist/
+pnpm check          # astro check (types and .astro diagnostics)
+pnpm lint           # Prettier check, then ESLint for .astro and .ts
+pnpm format         # Prettier write
 ```
+
+CI (`.github/workflows/ci.yml`) runs `check`, `lint` and `build` on every pull request and on `main`. The job `required` passes only when all of them pass; branch protection requires that single check.
+
+## Preview on Workers
+
+```bash
+pnpm preview:worker # builds, then serves dist/ with Wrangler at http://localhost:8787
+```
+
+`wrangler.jsonc` declares the Worker `luzmai-website`. It has no Worker script: Cloudflare serves `dist/` as static assets, answers a missing path with `dist/404.html` and status 404, and serves URLs without a trailing slash: Astro builds `/about` as `dist/about.html`, and `/about/` redirects to `/about`. A server adapter is added only when a page needs on-demand rendering.
+
+Deploying and DNS are not set up in this repository yet.
+
+## Design
+
+The design source is a private Claude Design canvas, linked from the Linear issue LUZWEB-4. A snapshot of it will live in `design/` (LUZWEB-4).
