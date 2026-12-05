@@ -1,0 +1,71 @@
+---
+/*
+ * The plans band (Inicio, "Planes"): Basic, Plus (the featured one), and Premium, then the
+ * conditions that hold for every plan. One section with its own copy (src/i18n/sections/plans.ts),
+ * shown as it is on the home page and the Business page. Its id is the plans anchor the header's
+ * "Planes" links to. It has no outer margin: the page sets the space around it.
+ */
+import { formatPrice } from "../../i18n/format";
+import type { Lang } from "../../i18n/routing";
+import plans, { planNames, planPrices } from "../../i18n/sections/plans";
+import { localizedLinks, plansAnchor, useTranslations } from "../../i18n/ui";
+import PlanCard from "../PlanCard.astro";
+import PlanFootnotes from "../PlanFootnotes.astro";
+import SectionHeader from "../SectionHeader.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = plans[lang];
+const t = useTranslations(lang);
+const links = localizedLinks(lang);
+const usd = (amount: number) => formatPrice(amount, lang);
+const { basic, plus, extraPerson } = planPrices;
+---
+
+<section id={plansAnchor[lang]} class="bg-mist px-gutter">
+  <div class="mx-auto flex max-w-page flex-col gap-12 py-section lg:py-40">
+    <SectionHeader eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
+    <div class="grid gap-6 lg:grid-cols-3">
+      <PlanCard
+        name={planNames.basic}
+        description={copy.basic.description}
+        price={usd(basic.price)}
+        priceSuffix={copy.perMonth}
+        priceDetail={copy.withTax(usd(basic.total))}
+        cta={{ label: copy.tryLuzmai, href: links.signUp }}
+        featuresIntro={copy.basic.featuresIntro}
+        features={copy.basic.features}
+      />
+      <PlanCard
+        name={planNames.plus}
+        tone="featured"
+        pill={{ label: copy.plus.pill, tone: "ink" }}
+        description={copy.plus.description}
+        price={usd(plus.price)}
+        priceSuffix={copy.perMonth}
+        priceDetail={copy.withTax(usd(plus.total))}
+        cta={{ label: copy.tryLuzmai, href: links.signUp }}
+        featuresIntro={copy.plus.featuresIntro}
+        features={[
+          ...copy.plus.features,
+          copy.plus.extraPerson(usd(extraPerson.price), usd(extraPerson.total)),
+        ]}
+      />
+      <PlanCard
+        name={planNames.premium}
+        tone="premium"
+        pill={{ label: t("soon"), tone: "mint", caps: true }}
+        description={copy.premium.description}
+        price={copy.premium.price}
+        priceDetail={copy.premium.priceDetail}
+        cta={{ label: copy.premium.cta, href: links.assistant }}
+        featuresIntro={copy.premium.featuresIntro}
+        features={copy.premium.features}
+      />
+    </div>
+    <PlanFootnotes label={copy.conditionsLabel} items={copy.conditions} />
+  </div>
+</section>

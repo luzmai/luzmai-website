@@ -1,17 +1,170 @@
 ---
 /*
  * The home page, in the language of its URL: src/pages/index.astro and src/pages/en/index.astro
- * both render it.
+ * both render it. The Inicio artboard (design/canvas/Home.dc.html), top to bottom: the hero and its
+ * video carousel, the two products, the plans band, and the story.
  */
+import hero1Mp4 from "../../assets/media/hero-01-work.mp4";
+import hero1Avif from "../../assets/media/hero-01-work-poster.avif";
+import hero1Jpg from "../../assets/media/hero-01-work-poster.jpg";
+import hero1Webm from "../../assets/media/hero-01-work.webm";
+import hero2Mp4 from "../../assets/media/hero-02-pause.mp4";
+import hero2Avif from "../../assets/media/hero-02-pause-poster.avif";
+import hero2Jpg from "../../assets/media/hero-02-pause-poster.jpg";
+import hero2Webm from "../../assets/media/hero-02-pause.webm";
+import hero3Mp4 from "../../assets/media/hero-03-family.mp4";
+import hero3Avif from "../../assets/media/hero-03-family-poster.avif";
+import hero3Jpg from "../../assets/media/hero-03-family-poster.jpg";
+import hero3Webm from "../../assets/media/hero-03-family.webm";
+import storyImage from "../../assets/media/story-hands-dough.jpg";
+import { formatDate } from "../../i18n/format";
 import home from "../../i18n/pages/home";
 import { langFromPath } from "../../i18n/routing";
+import { localizedLinks, useTranslations } from "../../i18n/ui";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../Button.astro";
+import Pill from "../Pill.astro";
+import ProductCard from "../ProductCard.astro";
+import SectionHeader from "../SectionHeader.astro";
+import StoryBlock from "../StoryBlock.astro";
+import VideoCarousel from "../media/VideoCarousel.astro";
+import Plans from "../sections/Plans.astro";
 
-const copy = home[langFromPath(Astro.url.pathname)];
+const lang = langFromPath(Astro.url.pathname);
+const copy = home[lang];
+const t = useTranslations(lang);
+const links = localizedLinks(lang);
+
+const slides = [
+  {
+    webm: hero1Webm,
+    mp4: hero1Mp4,
+    poster: { avif: hero1Avif, jpg: hero1Jpg },
+  },
+  {
+    webm: hero2Webm,
+    mp4: hero2Mp4,
+    poster: { avif: hero2Avif, jpg: hero2Jpg },
+  },
+  {
+    webm: hero3Webm,
+    mp4: hero3Mp4,
+    poster: { avif: hero3Avif, jpg: hero3Jpg },
+  },
+];
+
+// The Business card pictures a day of the admin. The artboard draws it as "jue, 4 dic", a Thursday,
+// which 4 December is in 2025; its times are on a 24-hour clock in both languages.
+const today = formatDate(new Date("2025-12-04T12:00:00-06:00"), lang, {
+  weekday: "short",
+  day: "numeric",
+  month: "short",
+});
+const time = (iso: string) =>
+  formatDate(new Date(iso), lang, {
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  });
+const business = copy.products.business;
+const bookings = [
+  {
+    time: time("2025-12-04T09:00:00-06:00"),
+    service: business.services[0],
+    status: business.confirmed,
+    tone: "mint" as const,
+  },
+  {
+    time: time("2025-12-04T10:30:00-06:00"),
+    service: business.services[1],
+    status: business.pending,
+    tone: "line" as const,
+  },
+];
+const assistant = copy.products.assistant;
 ---
 
 <BaseLayout title={copy.title}>
-  <div class="grid min-h-96 place-items-center px-gutter">
-    <h1 class="text-display">{copy.heading}</h1>
-  </div>
+  <section class="px-gutter">
+    <div class="mx-auto grid max-w-page gap-12 pt-8 pb-section lg:grid-cols-[4fr_7fr] lg:items-end lg:gap-16 lg:pb-30">
+      <div class="flex min-w-0 flex-col items-start gap-6 lg:items-end lg:text-right">
+        <h1 class="text-display text-slate">{copy.hero.title}</h1>
+        <p class="max-w-90 text-lead text-slate">{copy.hero.lead}</p>
+        <div class="flex flex-col items-start gap-3 lg:items-end">
+          <Button href={links.signUp}>{copy.hero.cta}</Button>
+          <p class="text-small text-slate-soft">{copy.hero.trial}</p>
+        </div>
+      </div>
+      <VideoCarousel slides={slides} labels={copy.carousel} class="min-w-0" />
+    </div>
+  </section>
+
+  <section class="px-gutter">
+    <div class="mx-auto flex max-w-page flex-col gap-12 pb-section lg:pt-18 lg:pb-40">
+      <SectionHeader eyebrow={t("products")} title={copy.products.title} />
+      <div class="grid gap-5 lg:grid-cols-2">
+        <ProductCard
+          href={links.business}
+          tone="navy"
+          name={t("business")}
+          statement={business.statement}
+          cta={business.cta}
+          decorative
+        >
+          <span class="flex justify-between border-b border-line px-4 py-3">
+            <span>{business.today}</span>
+            <span class="text-slate-soft">{today}</span>
+          </span>
+          {bookings.map((booking, index) => (
+            <span
+              class:list={[
+                "flex items-center gap-4 px-4 py-3",
+                { "border-b border-line": index < bookings.length - 1 },
+              ]}
+            >
+              <span class="w-11 font-medium">{booking.time}</span>
+              <span class="flex-1">{booking.service}</span>
+              <Pill tone={booking.tone}>{booking.status}</Pill>
+            </span>
+          ))}
+        </ProductCard>
+        <ProductCard
+          href={links.assistant}
+          tone="rose"
+          name={t("assistant")}
+          pill={t("soon")}
+          statement={assistant.statement}
+          cta={assistant.cta}
+        >
+          {assistant.rows.map((row, index) => (
+            <span
+              class:list={[
+                "flex flex-col gap-0.5 px-4 py-3",
+                { "border-b border-line": index < assistant.rows.length - 1 },
+              ]}
+            >
+              <span class="font-medium">{row.title}</span>
+              <span class="text-slate">{row.text}</span>
+            </span>
+          ))}
+        </ProductCard>
+      </div>
+    </div>
+  </section>
+
+  <Plans lang={lang} />
+
+  <section class="px-gutter">
+    <div class="mx-auto max-w-page py-section lg:py-40">
+      <StoryBlock
+        image={storyImage}
+        alt={copy.story.alt}
+        eyebrow={t("about")}
+        title={copy.story.title}
+        body={copy.story.body}
+        link={{ label: copy.story.link, href: links.about }}
+        imageClass="object-[62%_55%]"
+      />
+    </div>
+  </section>
 </BaseLayout>
