@@ -1,0 +1,342 @@
+---
+/*
+ * Every shared component and variant, for review against the canvas's Componentes artboard. Not
+ * for search engines and not in any sitemap. Section names are the components' file names; the
+ * copy is the design's, from the Inicio and Componentes artboards.
+ */
+import storyImage from "../assets/media/story-hands-dough.jpg";
+import Button from "../components/Button.astro";
+import CheckList from "../components/CheckList.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import Pill from "../components/Pill.astro";
+import PlanCard from "../components/PlanCard.astro";
+import PlanFootnotes from "../components/PlanFootnotes.astro";
+import ProductCard from "../components/ProductCard.astro";
+import SectionHeader from "../components/SectionHeader.astro";
+import StoryBlock from "../components/StoryBlock.astro";
+import { links, type Lang } from "../i18n/ui";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const lang: Lang = "es";
+const amount = new Intl.NumberFormat(lang, { maximumFractionDigits: 2 });
+const usd = (value: number) => `US$${amount.format(value)}`;
+
+const copy = {
+  title: "Componentes del sitio",
+  eyebrow: "Sistema de diseño · Componentes",
+  heading: "Las piezas que se repiten",
+  createAccount: "Crear cuenta",
+  seePlans: "Ver planes",
+  tryLuzmai: "Probar Luzmai",
+  productsEyebrow: "Productos",
+  productsTitle: "Dos productos con un mismo propósito: devolverle tiempo.",
+  plansEyebrow: "Planes",
+  plansTitle: "Elija su plan según cuántas personas atienden.",
+  plansLead:
+    "Sin límite mensual de citas. Las cuentas de su equipo no tienen costo. Precios mensuales en dólares estadounidenses.",
+  soon: "Próximamente",
+  forTeams: "Para equipos",
+  confirmed: "Confirmado",
+  pending: "Pendiente",
+  business: {
+    name: "Luzmai Business",
+    statement:
+      "Su agenda, sus servicios, sus clientes y su equipo, en un solo lugar.",
+    cta: "Conocer Luzmai Business",
+    today: "Citas de hoy",
+    date: "jue, 4 dic",
+    rows: [
+      { time: "09:00", service: "Corte de cabello", state: "confirmed" },
+      { time: "10:30", service: "Manicura", state: "pending" },
+    ],
+  },
+  assistant: {
+    name: "Luzmai Assistant",
+    statement:
+      "Un asistente con inteligencia artificial que conoce su negocio y le ayuda a manejarlo.",
+    cta: "Conocer Luzmai Assistant",
+    rows: [
+      {
+        title: "Para sus clientes",
+        text: "Los atiende por WhatsApp, agenda y cambia sus citas.",
+      },
+      {
+        title: "Para usted",
+        text: "Le responde sobre su agenda, sus servicios y sus números.",
+      },
+      {
+        title: "Para su equipo",
+        text: "Dentro de Luzmai Business: crea servicios y enseña a usarlo.",
+      },
+    ],
+  },
+  perMonth: "+ IVA al mes",
+  withTax: (value: number) => `${usd(value)} con IVA`,
+  basic: {
+    name: "Basic",
+    description: "Para un profesional independiente, sin personal.",
+    intro: "Incluye:",
+    features: [
+      "1 persona que atiende",
+      "Catálogo, agenda, citas y clientes",
+      "Recordatorios por correo antes de cada cita",
+      "Conexión con su herramienta de chat",
+      "Las cuentas de su equipo no tienen costo",
+    ],
+  },
+  plus: {
+    name: "Plus",
+    description:
+      "Para un negocio con personal: un spa, un salón, una academia.",
+    intro: "Todo lo de Basic, más:",
+    features: [
+      "Hasta 10 personas que atienden",
+      `Cada persona más: ${usd(5)} + IVA al mes (${usd(5.65)} con IVA)`,
+    ],
+  },
+  premium: {
+    name: "Premium",
+    description: "Luzmai Business con Luzmai Assistant.",
+    price: "Pronto",
+    detail: "Precio por anunciar",
+    intro: "Todo lo de Plus, más:",
+    features: ["Luzmai Assistant", "Varios negocios con una sola cuenta"],
+  },
+  conditionsLabel: "Condiciones",
+  conditions: [
+    "Prueba de 14 días, sin tarjeta.",
+    "No se cobra nada por sí solo.",
+    "Cancele cuando quiera.",
+  ],
+  story: {
+    eyebrow: "Nosotros",
+    title: "Todo buen producto nace de una buena historia.",
+    body: "Luzmai lleva el nombre de Luz María: repostera, comerciante, madre y emprendedora, siempre al servicio de los demás. Esta es la nuestra. Esperamos que la de su negocio también lo sea.",
+    link: "Leer la historia de Luz María",
+    alt: "Manos de una abuela que amasan sobre la mesa de la cocina",
+  },
+};
+
+const sectionClass = "flex flex-col gap-6 border-t border-line pt-6";
+const nameClass = "text-subtitle";
+const propsClass = "text-small text-slate";
+---
+
+<BaseLayout lang={lang} title={copy.title} noindex>
+  <div class="px-gutter">
+    <div class="mx-auto flex max-w-page flex-col gap-16 py-16">
+      <SectionHeader as="h1" eyebrow={copy.eyebrow} title={copy.heading} />
+
+      <section class={sectionClass} aria-labelledby="sg-button">
+        <h2 id="sg-button" class={nameClass}>
+          Button
+        </h2>
+        <div class="grid gap-6 lg:grid-cols-2">
+          <div class="flex flex-col gap-4 rounded-panel border border-line p-8">
+            <div class="flex flex-wrap gap-2">
+              <Button href={links.signIn}>{copy.createAccount}</Button>
+              <Button href={links.plans} variant="secondary">
+                {copy.seePlans}
+              </Button>
+            </div>
+            <p class={propsClass}>variant="primary" | "secondary"</p>
+          </div>
+          <div
+            data-surface="dark"
+            class="flex flex-col gap-4 rounded-panel bg-navy p-8"
+          >
+            <div class="flex flex-wrap gap-2">
+              <Button href={links.signIn} surface="dark">
+                {copy.createAccount}
+              </Button>
+              <Button href={links.plans} variant="secondary" surface="dark">
+                {copy.seePlans}
+              </Button>
+            </div>
+            <p class="text-small text-mist">surface="dark"</p>
+          </div>
+        </div>
+      </section>
+
+      <section class={sectionClass} aria-labelledby="sg-eyebrow">
+        <h2 id="sg-eyebrow" class={nameClass}>
+          Eyebrow
+        </h2>
+        <div class="flex flex-wrap gap-8">
+          <Eyebrow>{copy.productsEyebrow}</Eyebrow>
+          <Eyebrow>{copy.plansEyebrow}</Eyebrow>
+          <Eyebrow>{copy.story.eyebrow}</Eyebrow>
+        </div>
+      </section>
+
+      <section class={sectionClass} aria-labelledby="sg-section-header">
+        <h2 id="sg-section-header" class={nameClass}>
+          SectionHeader
+        </h2>
+        <SectionHeader
+          eyebrow={copy.plansEyebrow}
+          title={copy.plansTitle}
+          lead={copy.plansLead}
+        />
+        <SectionHeader
+          eyebrow={copy.productsEyebrow}
+          title={copy.productsTitle}
+        />
+      </section>
+
+      <section class={sectionClass} aria-labelledby="sg-pill">
+        <h2 id="sg-pill" class={nameClass}>
+          Pill
+        </h2>
+        <div class="flex flex-wrap items-center gap-3">
+          <Pill caps>{copy.soon}</Pill>
+          <Pill tone="ink" caps>
+            {copy.soon}
+          </Pill>
+          <Pill tone="ink">{copy.forTeams}</Pill>
+          <Pill>{copy.confirmed}</Pill>
+          <Pill tone="line">{copy.pending}</Pill>
+        </div>
+        <p class={propsClass}>tone="mint" | "ink" | "line", caps</p>
+      </section>
+
+      <section class={sectionClass} aria-labelledby="sg-check-list">
+        <h2 id="sg-check-list" class={nameClass}>
+          CheckList
+        </h2>
+        <div class="grid gap-6 lg:grid-cols-2">
+          <div class="rounded-panel border border-line p-8">
+            <CheckList items={copy.basic.features} />
+          </div>
+          <div
+            data-surface="dark"
+            class="rounded-panel bg-green p-8 text-paper"
+          >
+            <CheckList items={copy.premium.features} surface="dark" />
+          </div>
+        </div>
+      </section>
+
+      <section class={sectionClass} aria-labelledby="sg-product-card">
+        <h2 id="sg-product-card" class={nameClass}>
+          ProductCard
+        </h2>
+        <div class="grid gap-5 lg:grid-cols-2">
+          <ProductCard
+            href={links.business}
+            tone="navy"
+            name={copy.business.name}
+            statement={copy.business.statement}
+            cta={copy.business.cta}
+            decorative
+          >
+            <span class="flex justify-between border-b border-line px-4 py-3">
+              <span>{copy.business.today}</span>
+              <span class="text-slate-soft">{copy.business.date}</span>
+            </span>
+            {copy.business.rows.map((row, index) => (
+              <span
+                class:list={[
+                  "flex items-center gap-4 px-4 py-3",
+                  {
+                    "border-b border-line":
+                      index < copy.business.rows.length - 1,
+                  },
+                ]}
+              >
+                <span class="w-11 font-medium">{row.time}</span>
+                <span class="flex-1">{row.service}</span>
+                {row.state === "confirmed" ? (
+                  <Pill>{copy.confirmed}</Pill>
+                ) : (
+                  <Pill tone="line">{copy.pending}</Pill>
+                )}
+              </span>
+            ))}
+          </ProductCard>
+          <ProductCard
+            href={links.assistant}
+            tone="rose"
+            name={copy.assistant.name}
+            pill={copy.soon}
+            statement={copy.assistant.statement}
+            cta={copy.assistant.cta}
+          >
+            {copy.assistant.rows.map((row, index) => (
+              <span
+                class:list={[
+                  "flex flex-col gap-0.5 px-4 py-3",
+                  {
+                    "border-b border-line":
+                      index < copy.assistant.rows.length - 1,
+                  },
+                ]}
+              >
+                <span class="font-medium">{row.title}</span>
+                <span class="text-slate">{row.text}</span>
+              </span>
+            ))}
+          </ProductCard>
+        </div>
+      </section>
+
+      <section class={sectionClass} aria-labelledby="sg-plan-card">
+        <h2 id="sg-plan-card" class={nameClass}>
+          PlanCard, PlanFootnotes
+        </h2>
+        <div class="flex flex-col gap-12 rounded-card bg-mist p-6 sm:p-8">
+          <div class="grid gap-6 lg:grid-cols-3">
+            <PlanCard
+              name={copy.basic.name}
+              description={copy.basic.description}
+              price={usd(29)}
+              priceSuffix={copy.perMonth}
+              priceDetail={copy.withTax(32.77)}
+              cta={{ label: copy.tryLuzmai, href: links.signIn }}
+              featuresIntro={copy.basic.intro}
+              features={copy.basic.features}
+            />
+            <PlanCard
+              name={copy.plus.name}
+              tone="featured"
+              pill={{ label: copy.forTeams, tone: "ink" }}
+              description={copy.plus.description}
+              price={usd(49)}
+              priceSuffix={copy.perMonth}
+              priceDetail={copy.withTax(55.37)}
+              cta={{ label: copy.tryLuzmai, href: links.signIn }}
+              featuresIntro={copy.plus.intro}
+              features={copy.plus.features}
+            />
+            <PlanCard
+              name={copy.premium.name}
+              tone="premium"
+              pill={{ label: copy.soon, tone: "mint", caps: true }}
+              description={copy.premium.description}
+              price={copy.premium.price}
+              priceDetail={copy.premium.detail}
+              cta={{ label: copy.assistant.cta, href: links.assistant }}
+              featuresIntro={copy.premium.intro}
+              features={copy.premium.features}
+            />
+          </div>
+          <PlanFootnotes label={copy.conditionsLabel} items={copy.conditions} />
+        </div>
+      </section>
+
+      <section class={sectionClass} aria-labelledby="sg-story-block">
+        <h2 id="sg-story-block" class={nameClass}>
+          StoryBlock
+        </h2>
+        <StoryBlock
+          image={storyImage}
+          alt={copy.story.alt}
+          eyebrow={copy.story.eyebrow}
+          title={copy.story.title}
+          body={copy.story.body}
+          link={{ label: copy.story.link, href: links.about }}
+        />
+      </section>
+    </div>
+  </div>
+</BaseLayout>

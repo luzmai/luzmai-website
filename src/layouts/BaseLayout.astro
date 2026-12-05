@@ -1,0 +1,51 @@
+---
+/*
+ * Every page's frame: the language, the font, the skip link, the header, the page in <main>, and
+ * the footer. The reduced-motion guard is in global.css, which this layout loads.
+ */
+import { Font } from "astro:assets";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { useTranslations, type Lang } from "../i18n/ui";
+import "../styles/global.css";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  /** Keeps the page out of search results. */
+  noindex?: boolean;
+}
+
+const { lang, title, noindex = false } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Font
+      cssVariable="--font-inter-tight"
+      preload={[{ weight: 300 }, { weight: 400 }, { weight: 500 }]}
+    />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-dvh flex-col bg-paper font-sans text-ink antialiased">
+    <a
+      href="#main"
+      class="sr-only z-20 rounded-control bg-ink text-body font-medium text-paper focus:not-sr-only focus:fixed focus:px-4 focus:py-3 focus:top-4 focus:left-4"
+    >
+      {t("skipToContent")}
+    </a>
+    <Header lang={lang} />
+    <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

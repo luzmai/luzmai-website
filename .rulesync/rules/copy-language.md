@@ -19,6 +19,7 @@ alwaysApply: true
 
 - The site addresses the reader as **usted**, never tú or vos ("¿Ya tiene cuenta?", not "¿Ya tienes cuenta?").
 - Buttons and links that act are **verb + noun**, in the infinitive, with no article and no gendered adjective next to a domain noun. The glossary's example: "Crear cita", not "Nueva cita" and not "Cree una cita".
+- A text link that leads somewhere to read, not a button, keeps its natural sentence: "Leer la historia de Luz María" is a link and needs no verb + noun cut.
 - One word for one thing. A booking is "cita" on every page. No synonym swaps for variety.
 
 ## Words

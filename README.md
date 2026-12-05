@@ -48,3 +48,12 @@ Cloudflare Workers Builds deploys `main` to production and every other branch to
 ## Design
 
 The design source is a private Claude Design canvas, linked from the Linear issue LUZWEB-4. Its snapshot, the assets, and the sync procedure are in `design/` (start with `design/README.md`). The design tokens are in `src/styles/tokens.css`.
+
+## Building pages
+
+- `src/layouts/BaseLayout.astro` is every page's frame: `<html lang>`, the Inter Tight font (Astro Fonts API, `astro.config.ts`), the skip link, the header, `<main>`, and the footer. A page passes `lang` and `title`.
+- `src/components/` holds the shared pieces of the Componentes artboard. A page composes them and does not restyle them.
+- The header's and the footer's words are in `src/i18n/ui.ts`. Components take their text as props or slots.
+- Focus has one style, in `src/styles/global.css`: a 2 px navy ring, 2 px out, on the element's corners. A dark section or card carries `data-surface="dark"`, and the ring inside it turns paper.
+- `/styleguide` shows every component and variant, for review against Componentes. It is `noindex`.
+- `compressHTML` is `true`: Astro's default drops the space between two inline elements written on separate lines.

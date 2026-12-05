@@ -1,0 +1,87 @@
+---
+/*
+ * A plan (Componentes, "Tarjeta de plan"): a white card with the one shadow on the mist band. The
+ * featured plan has the 2 px mint border; Premium is the green card. The price always shows its
+ * total with IVA beside it, and the button is always filled.
+ */
+import Button from "./Button.astro";
+import CheckList from "./CheckList.astro";
+import Pill from "./Pill.astro";
+
+interface Props {
+  name: string;
+  tone?: "default" | "featured" | "premium";
+  pill?: { label: string; tone: "mint" | "ink"; caps?: boolean };
+  description: string;
+  price: string;
+  /** Beside the price: "+ IVA al mes". */
+  priceSuffix?: string;
+  /** Under the price: the total with IVA, or what stands in for it. */
+  priceDetail: string;
+  cta: { label: string; href: string };
+  /** The line above the list: "Incluye:", "Todo lo de Basic, más:". */
+  featuresIntro: string;
+  features: string[];
+}
+
+const {
+  name,
+  tone = "default",
+  pill,
+  description,
+  price,
+  priceSuffix,
+  priceDetail,
+  cta,
+  featuresIntro,
+  features,
+} = Astro.props;
+
+const dark = tone === "premium";
+---
+
+<article
+  data-surface={dark ? "dark" : undefined}
+  class:list={[
+    "flex flex-col gap-4 rounded-card p-8",
+    dark ? "bg-green text-paper" : "bg-paper text-ink shadow-card",
+    { "inset-ring-2 inset-ring-mint": tone === "featured" },
+  ]}
+>
+  <div class="flex min-h-9 flex-wrap items-center justify-between gap-3">
+    <h3 class="text-subtitle">{name}</h3>
+    {pill && (
+      <Pill tone={pill.tone} caps={pill.caps}>
+        {pill.label}
+      </Pill>
+    )}
+  </div>
+  <p class:list={["min-h-12 text-body", dark ? "text-mist" : "text-slate"]}>
+    {description}
+  </p>
+  <div class="flex flex-col gap-1">
+    <p class="flex flex-wrap items-baseline gap-x-2">
+      <span class="text-title leading-none">{price}</span>
+      {priceSuffix && (
+        <span class:list={["text-body", dark ? "text-mist" : "text-slate"]}>
+          {priceSuffix}
+        </span>
+      )}
+    </p>
+    <p class:list={["text-body", dark ? "text-mist" : "text-slate"]}>
+      {priceDetail}
+    </p>
+  </div>
+  <Button href={cta.href} surface={dark ? "dark" : "light"} wide>
+    {cta.label}
+  </Button>
+  <p
+    class:list={[
+      "mt-2 border-t pt-4 text-small font-medium",
+      dark ? "border-paper/20" : "border-line",
+    ]}
+  >
+    {featuresIntro}
+  </p>
+  <CheckList items={features} surface={dark ? "dark" : "light"} />
+</article>

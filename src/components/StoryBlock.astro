@@ -1,0 +1,52 @@
+---
+/*
+ * Two panels on the mist band: a photo on one side, the story's label, title, text and link on
+ * the other. Side by side on a wide screen; the photo above the text on a phone.
+ */
+import type { ImageMetadata } from "astro";
+import { Picture } from "astro:assets";
+import Eyebrow from "./Eyebrow.astro";
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  eyebrow: string;
+  title: string;
+  body: string;
+  link: { label: string; href: string };
+}
+
+const { image, alt, eyebrow, title, body, link } = Astro.props;
+---
+
+<div class="grid overflow-hidden rounded-media bg-mist md:grid-cols-2">
+  <div class="relative aspect-4/3 md:aspect-auto md:min-h-150">
+    <Picture
+      src={image}
+      alt={alt}
+      formats={["avif", "webp"]}
+      widths={[480, 720, 960, 1200]}
+      width={1200}
+      sizes="(min-width: 768px) 50vw, 100vw"
+      loading="lazy"
+      class="absolute inset-0 size-full object-cover"
+    />
+  </div>
+  <div class="flex flex-col justify-center gap-6 p-8 md:px-16 md:py-20">
+    <Eyebrow>{eyebrow}</Eyebrow>
+    <h2 class="text-title text-ink">{title}</h2>
+    <p class="text-lead text-slate">{body}</p>
+    <a
+      href={link.href}
+      class="group mt-2 inline-flex min-h-12 items-center gap-3 self-start rounded-control text-body font-medium text-ink hover:text-slate"
+    >
+      {link.label}
+      <span
+        aria-hidden="true"
+        class="flex size-10 flex-none items-center justify-center rounded-full bg-ink text-paper transition-transform group-hover:translate-x-1"
+      >
+        →
+      </span>
+    </a>
+  </div>
+</div>

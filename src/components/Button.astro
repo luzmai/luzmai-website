@@ -1,0 +1,42 @@
+---
+/*
+ * The button of Componentes, "Botones": filled (the one primary of a group) or with a border (the
+ * secondary beside it). On a dark surface (navy, green) the filled one turns white with ink text.
+ */
+interface Props {
+  href: string;
+  variant?: "primary" | "secondary";
+  surface?: "light" | "dark";
+  /** Fills the width of its container, as the button of a plan card does. */
+  wide?: boolean;
+}
+
+const {
+  href,
+  variant = "primary",
+  surface = "light",
+  wide = false,
+} = Astro.props;
+
+const styles = {
+  light: {
+    primary: "bg-ink text-paper hover:bg-navy",
+    secondary: "border border-slate-soft text-ink hover:bg-mist",
+  },
+  dark: {
+    primary: "bg-paper text-ink hover:bg-mist",
+    secondary: "border border-line text-paper hover:bg-paper hover:text-ink",
+  },
+};
+---
+
+<a
+  href={href}
+  class:list={[
+    "inline-flex min-h-12 items-center justify-center rounded-control px-6 text-center text-body font-medium transition-colors",
+    styles[surface][variant],
+    { "w-full": wide },
+  ]}
+>
+  <slot />
+</a>

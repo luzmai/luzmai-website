@@ -1,0 +1,27 @@
+---
+/*
+ * The row under the plan cards: the conditions that hold for every plan, one under each card, in
+ * the cards' columns and indented to their text.
+ */
+import CheckMark from "./CheckMark.astro";
+
+interface Props {
+  /** The list's name for a screen reader: "Condiciones". */
+  label: string;
+  items: string[];
+}
+
+const { label, items } = Astro.props;
+---
+
+<ul
+  aria-label={label}
+  class="grid gap-x-6 gap-y-3 text-small text-slate lg:grid-cols-3"
+>
+  {items.map((item) => (
+    <li class="flex items-center gap-2 px-8">
+      <CheckMark size="sm" />
+      <span>{item}</span>
+    </li>
+  ))}
+</ul>

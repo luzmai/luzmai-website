@@ -4,3 +4,29 @@
 @source not "../../design";
 @source not "../../docs";
 @source not "../../README.md";
+
+@layer base {
+  /* The one focus ring: navy, 2 px out, following the element's corners. Inside a dark surface
+     (data-surface="dark": the footer, a navy or green card) it turns paper. The ring is drawn
+     outside the element, so a dark card that is itself the link keeps the navy ring on the page. */
+  :focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 2px;
+  }
+  [data-surface="dark"] :focus-visible {
+    outline-color: var(--color-paper);
+  }
+}
+
+/* The site-wide guard: with reduced motion, nothing moves. Components also stop their own motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

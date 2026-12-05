@@ -1,0 +1,82 @@
+---
+/*
+ * A product, as one link: its name, what it is, an illustration on a white panel (the default
+ * slot), and the call to open its page. Luzmai Business is navy; Luzmai Assistant is rose.
+ */
+import Pill from "./Pill.astro";
+
+interface Props {
+  href: string;
+  tone: "navy" | "rose";
+  name: string;
+  /** A pill beside the name: "Próximamente". */
+  pill?: string;
+  statement: string;
+  cta: string;
+  /** Hides the illustration from assistive technology when it only pictures the product. */
+  decorative?: boolean;
+}
+
+const {
+  href,
+  tone,
+  name,
+  pill,
+  statement,
+  cta,
+  decorative = false,
+} = Astro.props;
+
+const navy = tone === "navy";
+// The link is named by its call, which already holds the product's name, and its pill; the
+// statement describes it. Without this, a screen reader reads the whole card as the link's name.
+const id = `product-${href.replace(/\W+/g, "")}`;
+const labelledBy = pill ? `${id}-cta ${id}-pill` : `${id}-cta`;
+---
+
+<a
+  href={href}
+  data-surface={navy ? "dark" : undefined}
+  aria-labelledby={labelledBy}
+  aria-describedby={`${id}-statement`}
+  class:list={[
+    "group flex min-h-130 flex-col justify-between gap-8 overflow-hidden rounded-media p-8 sm:p-10",
+    navy ? "bg-navy text-paper" : "bg-rose text-ink",
+  ]}
+>
+  <span class="flex flex-col gap-4">
+    <span class="flex flex-wrap items-center gap-3">
+      <span class:list={["text-label uppercase", { "text-mint": navy }]}>
+        {name}
+      </span>
+      {pill && (
+        <span id={`${id}-pill`} class="flex">
+          <Pill tone="ink" caps>
+            {pill}
+          </Pill>
+        </span>
+      )}
+    </span>
+    <span id={`${id}-statement`} class="text-statement">
+      {statement}
+    </span>
+  </span>
+  <span
+    class="flex flex-col overflow-hidden rounded-panel bg-paper text-small text-ink"
+    aria-hidden={decorative ? "true" : undefined}
+  >
+    <slot />
+  </span>
+  <span class="flex items-center justify-between gap-4 text-body font-medium">
+    <span id={`${id}-cta`}>{cta}</span>
+    <span
+      aria-hidden="true"
+      class:list={[
+        "flex size-12 flex-none items-center justify-center rounded-full transition-transform group-hover:translate-x-1",
+        navy ? "bg-paper text-ink" : "bg-ink text-paper",
+      ]}
+    >
+      →
+    </span>
+  </span>
+</a>
