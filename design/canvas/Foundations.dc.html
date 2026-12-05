@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Fundamentos del sitio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FDFEFE;font-family:'Inter Tight',Inter,system-ui,sans-serif;font-feature-settings:"tnum" on;-webkit-font-smoothing:antialiased}
+</style>
+</helmet>
+<div style="width: 100%; color: #12161C">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 72px">
+
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<p style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #50617A">Sistema de diseño · Fundamentos</p>
+<h1 style="margin: 0; font-size: 56px; line-height: 1.03; font-weight: 300; letter-spacing: -0.025em">Colores, tipo y espacio de luzmai.com</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; font-weight: 300; color: #50617A">Lo que todo componente del sitio usa. Un color nuevo, un tamaño nuevo o una sombra no se agregan en una pantalla: se agregan aquí primero.</p>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: 32px; font-weight: 300; letter-spacing: -0.02em">Color</h2>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #E4F1FA">
+<sc-for list="{{ colors }}" as="c" hint-placeholder-count="9">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 16px 0; border-bottom: 1px solid #E4F1FA">
+<span style="width: 72px; height: 48px; border-radius: 4px; border: 1px solid #E4F1FA; background: {{ c.hex }}"></span>
+<span style="width: 170px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px">{{ c.name }}</span><span style="font-size: 14px; color: #50617A">{{ c.hex }} · {{ c.token }}</span></span>
+<span style="flex: 1 1 360px; font-size: 15px; line-height: 1.45">{{ c.role }}</span>
+<span style="width: 260px; font-size: 14px; line-height: 1.45; color: #50617A">{{ c.contrast }}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: 32px; font-weight: 300; letter-spacing: -0.02em">Tipografía</h2>
+<p style="margin: 0; max-width: 760px; font-size: 16px; line-height: 1.5; color: #50617A">Inter Tight, una sola familia, pesos 300, 400 y 500. El titular grande va en 300 con el espaciado cerrado; el texto corrido en 400. Números tabulares en todo el sitio, para que los precios se alineen. Sustituye a Söhne, que tiene licencia comercial.</p>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #E4F1FA">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 24px; padding: 20px 0; border-bottom: 1px solid #E4F1FA"><span style="width: 220px; font-size: 14px; color: #50617A">Display · 64/1.03 · 300 · −2,5 %</span><span style="flex: 1; font-size: 64px; line-height: 1.03; font-weight: 300; letter-spacing: -0.025em">Su agenda</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 24px; padding: 20px 0; border-bottom: 1px solid #E4F1FA"><span style="width: 220px; font-size: 14px; color: #50617A">Título · 48/1.05 · 300 · −2 %</span><span style="flex: 1; font-size: 48px; line-height: 1.05; font-weight: 300; letter-spacing: -0.02em">Precios claros</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 24px; padding: 20px 0; border-bottom: 1px solid #E4F1FA"><span style="width: 220px; font-size: 14px; color: #50617A">Subtítulo · 26/1.12 · 400</span><span style="flex: 1; font-size: 26px; line-height: 1.12">Luzmai Business</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 24px; padding: 20px 0; border-bottom: 1px solid #E4F1FA"><span style="width: 220px; font-size: 14px; color: #50617A">Entrada · 20/1.45 · 300</span><span style="flex: 1; font-size: 20px; line-height: 1.45; font-weight: 300; color: #50617A">Una herramienta en línea de agenda y reserva de citas.</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 24px; padding: 20px 0; border-bottom: 1px solid #E4F1FA"><span style="width: 220px; font-size: 14px; color: #50617A">Cuerpo · 16/1.5 · 400</span><span style="flex: 1; font-size: 16px; line-height: 1.5">Cada negocio está separado de los demás en la base de datos.</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 24px; padding: 20px 0; border-bottom: 1px solid #E4F1FA"><span style="width: 220px; font-size: 14px; color: #50617A">Pequeño · 14/1.45 · 400</span><span style="flex: 1; font-size: 14px; line-height: 1.45; color: #50617A">Prueba de 14 días, sin tarjeta.</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 24px; padding: 20px 0; border-bottom: 1px solid #E4F1FA"><span style="width: 220px; font-size: 14px; color: #50617A">Etiqueta · 13 · 500 · mayúsculas · +8 %</span><span style="flex: 1; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #50617A">Precios</span></div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: 32px; font-weight: 300; letter-spacing: -0.02em">Espacio, forma y reglas</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 0 40px">
+<sc-for list="{{ rules }}" as="r" hint-placeholder-count="8">
+<div style="flex: 1 1 340px; min-width: 0; padding: 20px 0; border-top: 1px solid #E4F1FA; display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 400">{{ r.title }}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #50617A">{{ r.text }}</p>
+</div>
+</sc-for>
+</div>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2750}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      colors: [
+        { name: 'Tinta', hex: '#12161C', token: '--ink', role: 'Titulares, texto, botón principal. El negro de Luzmai.', contrast: '18,1:1 sobre blanco' },
+        { name: 'Rosa Luzmai', hex: '#DC7586', token: '--rose', role: 'El logo, los íconos, una línea de acento, texto grande sobre azul. Nunca texto pequeño sobre claro: una etiqueta o un número pequeño van en Gris.', contrast: '3,0:1 sobre blanco (solo gráficos y texto de 24 px o más) · 5,2:1 sobre azul' },
+        { name: 'Azul Luzmai', hex: '#0E2634', token: '--navy', role: 'Banda oscura y pie. Fondo, no texto.', contrast: 'Blanco encima: 15,7:1' },
+        { name: 'Verde Luzmai', hex: '#425048', token: '--green', role: 'La tarjeta del plan Premium. Fondo, no texto. El rosa no va encima.', contrast: 'Blanco encima: 8,4:1 · menta 5,2:1 · rosa 2,8:1: no' },
+        { name: 'Menta', hex: '#75DCCB', token: '--mint', role: 'Solo acentos: íconos, marcas de verificación, insignias, el borde del plan destacado. Nunca fondo de una sección.', contrast: 'Tinta encima: 11,1:1 · 9,6:1 sobre azul · 5,2:1 sobre verde' },
+        { name: 'Gris', hex: '#50617A', token: '--slate', role: 'Segundo renglón del titular, texto secundario, etiquetas.', contrast: '6,3:1 sobre blanco · 5,9:1 sobre gris claro' },
+        { name: 'Gris alterno', hex: '#64748D', token: '--slate-soft', role: 'Notas y bordes de botón secundario, solo sobre blanco.', contrast: '4,7:1 sobre blanco · 4,46:1 sobre gris claro: no' },
+        { name: 'Gris claro', hex: '#F2F9FD', token: '--mist', role: 'Banda de planes y de la historia, panel junto a una foto, fondo al pasar el puntero.', contrast: 'Fondo, no texto' },
+        { name: 'Línea', hex: '#E4F1FA', token: '--line', role: 'Líneas de 1 px y divisores. El gris claro desaparece sobre blanco: la línea no.', contrast: 'Línea, no texto' },
+        { name: 'Blanco', hex: '#FDFEFE', token: '--paper', role: 'Fondo de la página y de las tarjetas.', contrast: 'Fondo' }
+      ],
+      rules: [
+        { title: 'Base de 8 px', text: 'Todo espacio es múltiplo de 8: 8, 16, 24, 32, 48, 64, 96. Entre secciones, 96 px.' },
+        { title: 'Contenedor de 1200 px', text: 'Centrado, con 32 px a cada lado. Texto corrido a 760 px de ancho como máximo.' },
+        { title: 'Esquinas según el tamaño', text: 'Botones y campos 12 px. Tarjetas de plan 24 px. Fotos, videos y tarjetas de producto 32 px. Redondo completo: un estado, un punto o un control del carrusel.' },
+        { title: 'Una sola sombra', text: 'Solo la tarjeta blanca sobre gris claro lleva sombra, y siempre la misma: pegada al borde de abajo, sin expansión: azul al 14 % (2 px de caída, 5 px de difuminado) y tinta al 16 % (1 px, 3 px). Lo demás toma profundidad del fondo. El plan destacado se marca con un borde menta de 2 px.' },
+        { title: 'Líneas finas', text: 'Las secciones se separan con 1 px de color Línea y espacio, no con cajas.' },
+        { title: 'Los tres puntos', text: 'Los puntos del logo son los de un chat que escribe. Se repiten en la etiqueta de cada sección (rosa al 50 %, 75 % y 100 %), señalan cuál de tres opciones se describe y, en Luzmai Assistant, son el escribiendo… del chat. Al cargar la página, el logo sube y aparece, y sus puntos llegan uno tras otro. Sin animación si la persona pidió menos movimiento.' },
+        { title: 'Solo colores de la paleta', text: 'Ningún color fuera de esta tabla. Una transparencia es un color de la paleta con opacidad: la sombra (tinta y azul), una línea sobre fondo oscuro (blanco al 16 % o 20 %), el botón sobre una foto (azul al 72 %). El botón en tinta pasa a azul al pasar el puntero.' },
+        { title: 'Alineado a la izquierda', text: 'Titulares y párrafos a la izquierda. La excepción es la portada de Inicio: el titular va a la derecha, hacia el video, y vuelve a la izquierda en un teléfono.' },
+        { title: 'Un botón lleno por grupo', text: 'El principal en tinta; a su lado, el secundario con borde. Nunca dos llenos juntos.' },
+        { title: 'Objetivo táctil de 44 px', text: 'Todo botón y enlace de navegación mide al menos 44 px de alto.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
