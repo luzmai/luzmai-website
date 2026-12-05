@@ -7,18 +7,21 @@
  */
 import business from "../../i18n/pages/business";
 import { langFromPath } from "../../i18n/routing";
-import { localizedLinks, useTranslations } from "../../i18n/ui";
+import { localizedLinks, plansAnchor, useTranslations } from "../../i18n/ui";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Button from "../Button.astro";
 import Eyebrow from "../Eyebrow.astro";
 import SectionHeader from "../SectionHeader.astro";
 import AgendaExample from "../business/AgendaExample.astro";
 import Plans from "../sections/Plans.astro";
+import { softwareApplication } from "../../seo/structured-data";
 
 const lang = langFromPath(Astro.url.pathname);
 const copy = business[lang];
 const t = useTranslations(lang);
 const links = localizedLinks(lang);
+const site = Astro.site;
+if (!site) throw new Error("astro.config.ts has no `site`");
 
 // The artboard's 24 px stroke icons, in the order of the features: catalog, scheduling, bookings,
 // customers, reminders, team.
@@ -40,7 +43,18 @@ const operationDots = ["bg-mint/50", "bg-mint/75", "bg-mint"];
 const number = (index: number) => String(index + 1).padStart(2, "0");
 ---
 
-<BaseLayout title={copy.title}>
+<BaseLayout
+  title={copy.meta.title}
+  description={copy.meta.description}
+  image="business"
+  structuredData={[
+    softwareApplication(site, lang, {
+      url: new URL(links.business, site).href,
+      description: copy.meta.description,
+      plansAnchor: plansAnchor[lang],
+    }),
+  ]}
+>
   <section class="px-gutter">
     <div class="mx-auto grid max-w-page items-center gap-12 pt-8 pb-section lg:grid-cols-11 lg:gap-20 lg:pb-40">
       <div class="flex min-w-0 flex-col items-start gap-6 lg:col-span-5">

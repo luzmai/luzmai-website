@@ -1,0 +1,34 @@
+---
+/*
+ * The 404 page, in the language of its URL: src/pages/404.astro and src/pages/en/404.astro both
+ * render it. There is no artboard: it is the site's calm frame around one message, built from the
+ * tokens and the shared button. The logo's three dots (50, 75 and 100 % rose), a title, one line,
+ * and the way home, centred. Out of search: no canonical, no alternates, no language switch, since
+ * a missing page has no other language.
+ */
+import notFound from "../../i18n/pages/not-found";
+import { langFromPath } from "../../i18n/routing";
+import { localizedLinks } from "../../i18n/ui";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../Button.astro";
+
+const lang = langFromPath(Astro.url.pathname);
+const copy = notFound[lang];
+const links = localizedLinks(lang);
+const dots = ["bg-rose/50", "bg-rose/75", "bg-rose"];
+---
+
+<BaseLayout title={copy.meta.title} noindex>
+  <section class="px-gutter">
+    <div class="mx-auto flex max-w-text flex-col items-center gap-6 py-section text-center lg:py-40">
+      <span aria-hidden="true" class="flex items-center gap-3">
+        {dots.map((dot) => (
+          <span class:list={["block size-4 rounded-full", dot]} />
+        ))}
+      </span>
+      <h1 class="text-display text-ink">{copy.title}</h1>
+      <p class="text-lead text-slate">{copy.body}</p>
+      <Button href={links.home}>{copy.cta}</Button>
+    </div>
+  </section>
+</BaseLayout>

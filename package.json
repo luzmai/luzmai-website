@@ -24,11 +24,12 @@
     "sync:openspec": "bash scripts/sync-openspec.sh",
     "sync:stack-skills": "node scripts/sync-stack-skills.mjs",
     "check:reference": "bash scripts/check-reference-leak.sh",
-    "check:built": "node scripts/check-built-i18n.mjs && node scripts/check-built-analytics.mjs",
+    "check:built": "node scripts/check-built-i18n.mjs && node scripts/check-built-analytics.mjs && vitest run --config vitest.built.config.ts",
     "sync:agents": "pnpm -s sync:rules && pnpm -s sync:openspec && pnpm -s sync:stack-skills"
   },
   "packageManager": "pnpm@12.26.0",
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
     "tailwindcss": "^4.3.5"
@@ -44,6 +45,8 @@
     "prettier": "^3.10.2",
     "prettier-plugin-astro": "^1.1.2",
     "rulesync": "^43.20.0",
+    "satori": "^0.64.3",
+    "schema-dts": "^2.1.0",
     "sharp": "^0.35.6",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.74.0",

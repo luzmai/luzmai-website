@@ -1,0 +1,134 @@
+---
+/*
+ * Every head tag search engines and social networks read, in one place (.rulesync/rules/seo.md):
+ * the title, the description, robots, the canonical URL, hreflang, the theme color and the
+ * manifest, Open Graph and the X card, and the JSON-LD. A page passes its words; it writes none of
+ * these tags itself.
+ *
+ * Three kinds of page:
+ * - An indexable page is its own canonical, names its Spanish and English versions and x-default
+ *   (Spanish), and is in the sitemap (astro.config.ts).
+ * - An alias (/home, listed in src/seo/aliases.ts) serves another page under a second URL. Its
+ *   canonical is that page, and it has no hreflang of its own: the alternates belong to the
+ *   canonical URL. No other page can have a canonical other than itself.
+ * - A noindex page (the styleguide, the 404s) has no canonical and no alternates.
+ *
+ * An indexable page must pass its description and its Open Graph image; only a noindex page may
+ * leave them out. scripts/check-built-i18n.mjs checks the built tags.
+ */
+import type { Thing } from "schema-dts";
+import {
+  defaultLang,
+  langFromPath,
+  langs,
+  localizePath,
+  pagePath,
+  type Lang,
+} from "../i18n/routing";
+import { ui } from "../i18n/ui";
+import { aliases } from "../seo/aliases";
+import { tokenColor } from "../seo/colors";
+import { ogCard, ogImagePath, ogImageSize, type OgPage } from "../seo/og";
+import { graph, organization } from "../seo/structured-data";
+
+interface Common {
+  title: string;
+  /** JSON-LD for this page, after the Organization every page carries. */
+  structuredData?: Thing[];
+}
+
+interface Indexable extends Common {
+  noindex?: false;
+  description: string;
+  /** The page's Open Graph image. */
+  image: OgPage;
+}
+
+interface OutOfSearch extends Common {
+  /** Keeps the page out of search results. */
+  noindex: true;
+  description?: undefined;
+  image?: undefined;
+}
+
+type Props = Indexable | OutOfSearch;
+
+const {
+  title,
+  description,
+  image,
+  structuredData = [],
+  noindex = false,
+} = Astro.props;
+const site = Astro.site;
+if (!site) throw new Error("astro.config.ts has no `site`");
+
+const path = pagePath(Astro.url.pathname);
+const lang = langFromPath(path);
+const canonicalPath = noindex ? undefined : (aliases[path] ?? path);
+const isAlias = canonicalPath !== undefined && canonicalPath !== path;
+const absolute = (target: string) => new URL(target, site).href;
+const canonicalUrl = canonicalPath && absolute(canonicalPath);
+
+const alternates =
+  canonicalPath && !isAlias
+    ? [
+        ...langs.map((each) => ({
+          hreflang: each,
+          href: absolute(localizePath(path, each)),
+        })),
+        {
+          hreflang: "x-default",
+          href: absolute(localizePath(path, defaultLang)),
+        },
+      ]
+    : [];
+
+// Open Graph names a locale with a region. Spanish is Costa Rica's, as src/i18n/format.ts formats it.
+const ogLocales: Record<Lang, string> = { es: "es_CR", en: "en_US" };
+const otherLangs = langs.filter((each) => each !== lang);
+const card = image && {
+  url: absolute(ogImagePath(image, lang)),
+  alt: `${ui[lang].logoName} — ${ogCard(image, lang).headline}`,
+};
+
+// `<` is escaped so no string can close the script element.
+const jsonLd = JSON.stringify(
+  graph([organization(site), ...structuredData]),
+).replaceAll("<", "\\u003c");
+---
+
+<title>{title}</title>
+{description && <meta name="description" content={description} />}
+{noindex && <meta name="robots" content="noindex" />}
+{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+{alternates.map(({ hreflang, href }) => (
+  <link rel="alternate" hreflang={hreflang} href={href} />
+))}
+<meta name="theme-color" content={tokenColor("paper")} />
+<link rel="manifest" href="/site.webmanifest" />
+{card && canonicalUrl && (
+  <>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={ui[lang].logoName} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={ogLocales[lang]} />
+    {alternates.length > 0 &&
+      otherLangs.map((each) => (
+        <meta property="og:locale:alternate" content={ogLocales[each]} />
+      ))}
+    <meta property="og:image" content={card.url} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String(ogImageSize.width)} />
+    <meta property="og:image:height" content={String(ogImageSize.height)} />
+    <meta property="og:image:alt" content={card.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    {description && <meta name="twitter:description" content={description} />}
+    <meta name="twitter:image" content={card.url} />
+    <meta name="twitter:image:alt" content={card.alt} />
+  </>
+)}
+<script is:inline type="application/ld+json" set:html={jsonLd} />

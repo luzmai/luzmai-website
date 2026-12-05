@@ -5,7 +5,9 @@
  * tests/i18n-dictionaries.test.ts reads every file in this folder and checks that both languages
  * hold the same keys, the same list lengths, and no empty string.
  *
- * A page reads its language's half: `home[lang].title`.
+ * A page reads its language's half: `home[lang].hero.title`. `meta` is the page's <title> and meta
+ * description (src/components/Seo.astro): written only from the page's own approved sentences,
+ * within docs/claims-and-words.md, and 120 to 160 characters (tests/seo-meta.test.ts).
  *
  * Do not write `as const` on `es`: `en: typeof es` would then demand the Spanish strings
  * themselves. An indexable page ships in Spanish and English in the same pull request;
@@ -18,7 +20,11 @@
 import type { Lang } from "../routing";
 
 const es = {
-  title: "Luzmai",
+  meta: {
+    title: "Luzmai — Que su negocio le devuelva tiempo",
+    description:
+      "Su agenda en línea, conectada a su herramienta de chat. Sin límite mensual de citas. Las cuentas de su equipo no tienen costo. Prueba de 14 días, sin tarjeta.",
+  },
   hero: {
     title: "Que su negocio le devuelva tiempo",
     lead: "Su agenda en línea, conectada a su herramienta de chat.",
@@ -72,7 +78,11 @@ const es = {
 };
 
 const en: typeof es = {
-  title: "Luzmai",
+  meta: {
+    title: "Luzmai — Let your business give you back your time",
+    description:
+      "Your online schedule, connected to your chat tool. No monthly limit on bookings. Your team's accounts cost nothing. 14-day trial, no card needed.",
+  },
   hero: {
     title: "Let your business give you back your time",
     lead: "Your online schedule, connected to your chat tool.",
@@ -119,7 +129,7 @@ const en: typeof es = {
   },
   story: {
     title: "Every good product starts with a good story.",
-    body: "Luzmai is named after Luz María: baker, shopkeeper, mother, and entrepreneur, always serving others. This is ours. We hope your business's story is one too.",
+    body: "Luzmai is named after Luz María: baker, merchant, mother, and entrepreneur, always serving others. This is ours. We hope your business's story is one too.",
     link: "Read Luz María's story",
     alt: "A grandmother's hands kneading dough on the kitchen table",
   },

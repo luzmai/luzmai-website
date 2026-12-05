@@ -100,6 +100,7 @@ Cloudflare Web Analytics is the site's only measurement. No other tracker, pixel
 - **Not automatic setup.** The luzmai.com site in Web Analytics was created with automatic setup, which injects the beacon into every proxied HTML response of the zone (today, the old site on luzmai.com). On this site it would load a second beacon, and before the CSP allowed it, a blocked one. The cutover switches it to manual ([Web Analytics at the cutover](#web-analytics-at-the-cutover)).
 - **Why the flag waits.** While the site is in automatic setup, `https://cloudflareinsights.com/cdn-cgi/rum` answers the manual snippet's report with 404 and no CORS header (checked 2026-12-05, from a local production build served as luzmai.com). The browser would log that as a console error on every page, nothing would be counted, and Lighthouse Best Practices would be 96, not 100 (with that one request blocked, it is 100). The site stays in automatic setup until the cutover because it still counts the old site on luzmai.com.
 - **Visitors in the EU.** The site was set to "Enable, excluding visitor data in the EU", which only stops the automatic injection for those visitors. The manual snippet is in the page, so it loads for every visitor, in the EU too.
+- **404 pages and `/styleguide`.** They load the beacon too, as every page does; `check:built` requires it only on indexable pages. That is wanted: the 404 pages' hits in Web Analytics show which addresses people still request.
 
 ## Rollback
 
@@ -159,12 +160,23 @@ Right after step 4, once the Custom Domain serves the Worker, in this order. Unt
 3. Verify: on `https://luzmai.com`, the browser's network panel shows the `POST` to `cloudflareinsights.com/cdn-cgi/rum` answering 2xx and the console is clean; `curl -s https://luzmai.com/ | grep -c beacon.min.js` is `1`; visits appear in the Web Analytics dashboard.
 4. If manual setup still refuses the report: revert the flag's pull request, or roll the Worker back to the version before it ([Rollback](#rollback)), and open an issue. The site stays out of measurement rather than ship a console error on every page.
 
+### Search Console at the cutover
+
+After step 8, once `https://luzmai.com` serves the Worker. Search Console is verified by a DNS record, never by a meta tag or an HTML file (`.rulesync/rules/seo.md`): a record survives every deploy and covers every host of the domain.
+
+1. **Property.** Search Console > Add property > **Domain** > `luzmai.com`. If a Domain property already exists and verifies (its `google-site-verification=…` TXT record on the apex is still in the zone; step 8 checks it), keep it and skip to step 2. Otherwise copy the TXT value Search Console shows, add it on the apex of the luzmai.com zone (`TXT @ "google-site-verification=…"`, DNS only, TTL auto), wait until `dig +short TXT luzmai.com` shows it, then **Verify**. Leave the record in place: removing it unverifies the property.
+2. **Sitemap.** Sitemaps > add `https://luzmai.com/sitemap-index.xml` > Submit. Its status reads Success and it lists 8 URLs: the four pages in Spanish and English. `robots.txt` names the same index, so other search engines find it without a submission.
+3. **Inspect.** URL Inspection on `https://luzmai.com/` and `https://luzmai.com/en`: indexing allowed, and the user-declared canonical is the URL itself. On `https://luzmai.com/home` the user-declared canonical is `https://luzmai.com/`.
+4. **Verify.** `curl -s https://luzmai.com/robots.txt`; `curl -sI https://luzmai.com/nope` and `curl -sI https://luzmai.com/en/nope` answer 404 (the Spanish and the English 404 page); the sitemap index and `https://luzmai.com/og/home-es.png` answer 200.
+5. **A week later.** Pages > Not found (404): an address of the Azure site that Google still requests and that had traffic gets a 301 to its new page (a zone redirect rule or `public/_redirects`), since a published URL never changes without one.
+6. **Expected warning.** Enhancements may flag the Software App (`/business`, `/en/business`) for a missing `aggregateRating` or `review`. That is expected: the site has no ratings to state, and the warning does not stop indexing.
+
 ## To test
 
 These are not stated in the documentation, or are inferred. Test each before relying on it.
 
 1. Safari plays the hero videos from the workers.dev URL. Static assets answer a `Range` request with 200 and the whole file, not 206. If playback fails: a small Worker on the video path (`run_worker_first` plus an `ASSETS` binding) that answers 206, or serve video from R2.
-2. `/en/unknown` returns an English 404 page, if one exists (nearest `404.html` lookup).
+2. `/en/unknown` returns the English 404 page (nearest `404.html` lookup). Checked locally with `wrangler dev` on 2026-12-05; check it again on the workers.dev URL.
 3. The Route bridge serves an assets-only Worker on every path.
 4. Redirect rules fire before the Worker on its Custom Domain (`curl -sI https://luzmai.com/terms`).
 5. Security headers appear once on luzmai.com.

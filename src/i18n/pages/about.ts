@@ -1,13 +1,18 @@
 /*
  * The about page's copy. Spanish is the Nosotros artboard's, word for word
- * (design/canvas/Nosotros.dc.html, the chapters from its data block); the title takes the
- * artboard's own <title>, page name first. The pause and play labels are the issue's and
+ * (design/canvas/Nosotros.dc.html, the chapters from its data block); the meta title takes the
+ * artboard's own <title>, page name first, and the meta description is the heading and the
+ * founder's line, shortened. The pause and play labels are the issue's and
  * docs/media.md's. The shape is home.ts's: `en` is typed as `typeof es`.
  */
 import type { Lang } from "../routing";
 
 const es = {
-  title: "Nosotros — Luzmai",
+  meta: {
+    title: "Nosotros — Luzmai",
+    description:
+      "Todo buen producto nace de una buena historia. Luzmai lleva el nombre de Luz María: repostera, comerciante, madre y emprendedora.",
+  },
   eyebrow: "Nosotros",
   heading: "Todo buen producto nace de una buena historia.",
   lead: "Esta es la nuestra. Esperamos que la de su negocio también lo sea.",
@@ -53,7 +58,11 @@ const es = {
 };
 
 const en: typeof es = {
-  title: "About us — Luzmai",
+  meta: {
+    title: "About us — Luzmai",
+    description:
+      "Every good product is born from a good story. Luzmai is named after Luz María: baker, merchant, mother, and entrepreneur.",
+  },
   eyebrow: "About us",
   heading: "Every good product is born from a good story.",
   lead: "This is ours. We hope your business's story is a good one too.",

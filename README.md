@@ -18,10 +18,10 @@ pnpm dev            # http://localhost:4321
 
 ```bash
 pnpm build          # writes dist/
-pnpm check:built    # after the build: <html lang>, hreflang and the language switch; the analytics beacon
+pnpm check:built    # after the build: <html lang>, canonical, hreflang and the language switch; the analytics beacon; tests/built (sitemap, JSON-LD, Open Graph images)
 pnpm check          # astro check (types and .astro diagnostics)
 pnpm lint           # Prettier check, then ESLint for .astro and .ts
-pnpm test           # Vitest: the design tokens agree with the design; the language helpers and dictionaries
+pnpm test           # Vitest: the design tokens agree with the design; the language helpers and dictionaries; the pages' titles and descriptions
 pnpm format         # Prettier write
 ```
 

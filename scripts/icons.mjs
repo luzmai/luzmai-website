@@ -1,6 +1,9 @@
 // Builds the raster icons from public/favicon.svg: `pnpm icons`, then commit the outputs.
 // favicon.ico: one 32×32 PNG in an ICO container, transparent.
-// apple-touch-icon.png: 180×180, the mark centred on paper #FDFEFE with about 14 % padding.
+// apple-touch-icon.png (180×180), icon-192.png and icon-512.png (the web app manifest's): the
+// mark centred on paper #FDFEFE with about 14 % padding.
+// logo.png: the whole logo in rose from design/assets/logo-rose.svg, 600 px wide, transparent;
+// the Organization's logo in the site's JSON-LD.
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -37,12 +40,26 @@ await writeFile(
   Buffer.concat([header, png32]),
 );
 
-const touch = 180;
-const inner = Math.round(touch * (1 - 2 * 0.14));
-await sharp({
-  create: { width: touch, height: touch, channels: 3, background: paper },
-})
-  .composite([{ input: await mark(inner), gravity: "centre" }])
-  .removeAlpha()
+async function onPaper(size, name) {
+  const inner = Math.round(size * (1 - 2 * 0.14));
+  await sharp({
+    create: { width: size, height: size, channels: 3, background: paper },
+  })
+    .composite([{ input: await mark(inner), gravity: "centre" }])
+    .removeAlpha()
+    .png()
+    .toFile(fileURLToPath(new URL(name, publicDir)));
+}
+
+await onPaper(180, "apple-touch-icon.png");
+await onPaper(192, "icon-192.png");
+await onPaper(512, "icon-512.png");
+
+// The logo's viewBox is 112 units wide: rasterize at twice 600 px, then downscale.
+const logo = await readFile(
+  new URL("../design/assets/logo-rose.svg", import.meta.url),
+);
+await sharp(logo, { density: Math.ceil(((72 * 600) / 112) * 2) })
+  .resize({ width: 600 })
   .png()
-  .toFile(fileURLToPath(new URL("apple-touch-icon.png", publicDir)));
+  .toFile(fileURLToPath(new URL("logo.png", publicDir)));

@@ -1,10 +1,19 @@
+import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
 import { analyticsEnabled, beaconOrigin, reportOrigin } from "./src/analytics";
+import { aliases } from "./src/seo/aliases";
 import { defaultLang, langs } from "./src/i18n/routing";
 
+const site = "https://luzmai.com";
+const notInSitemap = new Set(
+  ["/styleguide", ...Object.keys(aliases)].map(
+    (path) => new URL(path, site).href,
+  ),
+);
+
 export default defineConfig({
-  site: "https://luzmai.com",
+  site,
   output: "static",
   trailingSlash: "never",
   build: {
@@ -35,6 +44,11 @@ export default defineConfig({
       subsets: ["latin"],
       fallbacks: ["sans-serif"],
       display: "swap",
+      // Browsers take the WOFF2. The WOFF is for the Open Graph images: satori reads WOFF and not
+      // WOFF2 (src/pages/og/[image].png.ts). @font-face lists the WOFF after the WOFF2, and only
+      // the WOFF2 is preloaded, so a browser never fetches the WOFF: every browser the site
+      // supports reads WOFF2, and it takes the first format it can.
+      formats: ["woff2", "woff"],
     },
   ],
   // Astro hashes its own scripts and styles into a per-page <meta> CSP. A meta CSP cannot carry
@@ -65,6 +79,28 @@ export default defineConfig({
   markdown: {
     syntaxHighlight: false,
   },
+  // The 8 indexable pages, each with its Spanish and English versions and x-default (Spanish), as
+  // their hreflang tags name them. Out: the styleguide (noindex) and the aliases (/home,
+  // src/seo/aliases.ts). The 404 pages are left out by the integration itself.
+  integrations: [
+    sitemap({
+      filter: (page) => !notInSitemap.has(page),
+      i18n: {
+        defaultLocale: defaultLang,
+        locales: Object.fromEntries(langs.map((lang) => [lang, lang])),
+      },
+      serialize: (item) => {
+        const links = item.links ?? [];
+        const spanish = links.find((link) => link.lang === defaultLang);
+        if (!spanish) return item;
+        return {
+          ...item,
+          links: [...links, { lang: "x-default", url: spanish.url }],
+        };
+      },
+      namespaces: { news: false, image: false, video: false },
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

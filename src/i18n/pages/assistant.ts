@@ -1,7 +1,8 @@
 /*
  * The assistant page's copy. Spanish is the Assistant artboard's, word for word
  * (design/canvas/Assistant.dc.html, the cards, the manners and the later items from its data
- * block); the title is the artboard's own <title>. "Próximamente" is the header's `soon` key in
+ * block). The meta title is the product's name and the header's summary of it (src/i18n/ui.ts); the
+ * meta description is the heading and the lead, shortened, with the header's "Próximamente". "Próximamente" is the header's `soon` key in
  * src/i18n/ui.ts. The shape is home.ts's: `en` is typed as `typeof es`.
  *
  * The English says what Luzmai Assistant will do, never that it is available now: the product is
@@ -11,7 +12,11 @@
 import type { Lang } from "../routing";
 
 const es = {
-  title: "Luzmai Assistant",
+  meta: {
+    title: "Luzmai Assistant — Asistente con inteligencia artificial",
+    description:
+      "Un asistente con inteligencia artificial que conoce su negocio. Atiende a sus clientes, le responde a usted y acompaña a su equipo. Próximamente.",
+  },
   eyebrow: "Luzmai Assistant",
   heading: "Un asistente con inteligencia artificial que conoce su negocio.",
   lead: "Trabaja con la misma agenda, los mismos servicios y los mismos clientes de Luzmai Business. Atiende a sus clientes, le responde a usted y acompaña a su equipo.",
@@ -96,7 +101,11 @@ const es = {
 };
 
 const en: typeof es = {
-  title: "Luzmai Assistant",
+  meta: {
+    title: "Luzmai Assistant — AI assistant",
+    description:
+      "An AI assistant that will know your business. It will attend to your customers, answer you, and support your team. Coming soon.",
+  },
   eyebrow: "Luzmai Assistant",
   heading: "An AI assistant that will know your business.",
   lead: "It will work with the same schedule, the same services, and the same customers as Luzmai Business. It will attend to your customers, answer you, and support your team.",
