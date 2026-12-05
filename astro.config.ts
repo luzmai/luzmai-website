@@ -1,5 +1,6 @@
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
+import { analyticsEnabled, beaconOrigin, reportOrigin } from "./src/analytics";
 import { defaultLang, langs } from "./src/i18n/routing";
 
 export default defineConfig({
@@ -38,6 +39,8 @@ export default defineConfig({
   ],
   // Astro hashes its own scripts and styles into a per-page <meta> CSP. A meta CSP cannot carry
   // frame-ancestors, so public/_headers sends that one as a header (docs/deploy.md, Headers).
+  // A build with the Web Analytics beacon also allows it and its report (src/analytics.ts).
+  // `resources` replaces Astro's default script source, so 'self' is listed again.
   security: {
     csp: {
       directives: [
@@ -45,12 +48,17 @@ export default defineConfig({
         "img-src 'self' data:",
         "font-src 'self'",
         "media-src 'self'",
-        "connect-src 'self'",
+        analyticsEnabled
+          ? `connect-src 'self' ${reportOrigin}`
+          : "connect-src 'self'",
         "base-uri 'self'",
         "form-action 'self'",
         "object-src 'none'",
         "upgrade-insecure-requests",
       ],
+      scriptDirective: analyticsEnabled
+        ? { resources: ["'self'", beaconOrigin] }
+        : undefined,
     },
   },
   // Shiki's inline styles break that CSP, and the site has no code blocks to highlight.
