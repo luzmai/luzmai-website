@@ -50,6 +50,7 @@ body{margin:0;background:#FDFEFE;font-family:'Inter Tight',Inter,system-ui,sans-
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 24px; padding: 20px 0; border-bottom: 1px solid #E4F1FA"><span style="width: 220px; font-size: 14px; color: #50617A">Cuerpo · 16/1.5 · 400</span><span style="flex: 1; font-size: 16px; line-height: 1.5">Cada negocio está separado de los demás en la base de datos.</span></div>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 24px; padding: 20px 0; border-bottom: 1px solid #E4F1FA"><span style="width: 220px; font-size: 14px; color: #50617A">Pequeño · 14/1.45 · 400</span><span style="flex: 1; font-size: 14px; line-height: 1.45; color: #50617A">Prueba de 14 días, sin tarjeta.</span></div>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 24px; padding: 20px 0; border-bottom: 1px solid #E4F1FA"><span style="width: 220px; font-size: 14px; color: #50617A">Etiqueta · 13 · 500 · mayúsculas · +8 %</span><span style="flex: 1; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #50617A">Precios</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 24px; padding: 20px 0; border-bottom: 1px solid #E4F1FA"><span style="width: 220px; font-size: 14px; color: #50617A">Etiqueta pequeña · 11 · 500 · mayúsculas · +8 %</span><span style="flex: 1; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #50617A">Próximamente</span></div>
 </div>
 </section>
 
@@ -85,7 +86,7 @@ class Component extends DCLogic {
       ],
       rules: [
         { title: 'Tamaños que se ajustan', text: 'Display grande, display, título y declaración bajan con el ancho de la pantalla, del tamaño menor en un teléfono al mayor en una pantalla ancha. El resto del texto no cambia de tamaño.' },
-        { title: 'Base de 8 px', text: 'Todo espacio es múltiplo de 8: 8, 16, 24, 32, 48, 64, 96. Entre secciones, 96 px. Dentro de una pieza pequeña (los tres puntos, un ícono junto a su texto, una etiqueta) se usa también la mitad: 4 y 12.' },
+        { title: 'Base de 8 px', text: 'Todo espacio es múltiplo de 8: 8, 16, 24, 32, 48, 64, 96. Entre secciones, 96 px en un teléfono y 128 px en pantalla ancha, igual en todas las páginas. Dentro de una pieza pequeña (los tres puntos, un ícono junto a su texto, una etiqueta) se usa también la mitad: 4 y 12.' },
         { title: 'Contenedor de 1200 px', text: 'Centrado, con 32 px a cada lado. Texto corrido a 760 px de ancho como máximo.' },
         { title: 'Esquinas según el tamaño', text: 'Botones, campos y opciones de un menú 12 px. Un panel dentro de una tarjeta 16 px. Burbuja de chat 18 px, con la esquina de quien habla en 4 px. Tarjetas de plan y el panel de un menú 24 px. Fotos, videos y tarjetas de producto 32 px. Redondo completo: un estado, un punto o un control del carrusel. Ningún otro valor.' },
         { title: 'Una sola sombra', text: 'Solo la tarjeta blanca sobre gris claro lleva sombra, y siempre la misma: pegada al borde de abajo, contraída 1 px: azul al 14 % (2 px de caída, 5 px de difuminado) y tinta al 16 % (1 px, 3 px). Lo demás toma profundidad del fondo. El plan destacado se marca con un borde menta de 2 px.' },
