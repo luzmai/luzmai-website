@@ -5,7 +5,7 @@ globs: ["src/**/*.astro", "src/**/*.css", "src/**/*.ts", "design/**"]
 
 # UI theme
 
-**Canonical:** the design canvas's Fundamentos, Componentes, and Logo artboards, through their snapshot in `design/` and the procedure in `design/README.md` and `design/SYNC.md` If this file disagrees with them, they win.
+**Canonical:** the design canvas's Fundamentos, Componentes, and Logo artboards, through their snapshot in `design/` and the procedure in `design/README.md` and `design/SYNC.md`. If this file disagrees with them, they win.
 
 ## Tokens
 

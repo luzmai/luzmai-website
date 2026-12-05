@@ -9,19 +9,19 @@ claudecode:
     - Bash(gh pr view:*)
     - Bash(gh pr diff:*)
     - Bash(gh pr list:*)
-    - Bash(gh pr review * --comment --body-file .agent-out/*)
-    - Bash(pnpm -s check:reference --file .agent-out/*)
+    - Bash(gh pr review * --comment --body-file .agent-out/review.md)
+    - Bash(pnpm -s check:reference --file .agent-out/review.md)
     - Bash(gh issue view:*)
     - Bash(gh search:*)
-    - Bash(git fetch origin pull/*)
+    - Bash(git fetch origin pull/*/head)
     - Bash(git log:*)
     - Bash(git blame:*)
     - Bash(git show:*)
     - Bash(git diff:*)
     - Bash(git ls-files:*)
-    - Bash(git grep:*)
     - Read
-    - Write
+    - Grep
+    - Edit(./.agent-out/**)
     - TodoWrite
 ---
 
@@ -90,7 +90,7 @@ Make a todo list first.
 7. **Eligibility again.** Repeat step 1 before posting.
 8. **Output.**
    - Without `--comment`, print the review body to the terminal and stop.
-   - With `--comment`, write the body to `.agent-out/review-<number>.md` with `Write`, run `pnpm -s check:reference --file .agent-out/review-<number>.md`, and fix any hit. Then submit `gh pr review <number> --comment --body-file .agent-out/review-<number>.md`.
+   - With `--comment`, write the body to `.agent-out/review.md` (the only file this skill may write), run `pnpm -s check:reference --file .agent-out/review.md`, and fix any hit. Then submit `gh pr review <number> --comment --body-file .agent-out/review.md`. Run both from the repository root, with exactly that path.
    - The only review command allowed is the comment form above. Never use `--approve` or `--request-changes`. Never use `gh pr comment`, `gh api`, or `gh pr merge`.
    - Posting from the author's own account is fine. GitHub accepts a commented review from the author.
 
@@ -108,8 +108,8 @@ Do not report any of these:
 
 ## Shell
 
-- Read files with `Read`. List them with `git ls-files <pattern>` and search them with `git grep <pattern>`. Do not use `ls`, `find`, `cat`, `sed` or `grep` in the shell.
-- Use the shell only for the `gh` commands above, and for `git log`, `git blame`, `git show`, `git diff`, `git ls-files`, `git grep` and `git fetch origin pull/<number>/head`.
+- Read files with `Read` and search them with `Grep`. List them with `git ls-files <pattern>`. Do not use `ls`, `find`, `cat`, `sed` or `grep` in the shell.
+- Use the shell only for the `gh` commands above, and for `git log`, `git blame`, `git show`, `git diff`, `git ls-files` and `git fetch origin pull/<number>/head` (no destination ref).
 - Quote a path in single quotes when it has `(`, `)`, `[` or `]`.
 - Run each shell command on its own, from the current directory. No `cd` prefix, no `&&`, `;` or `|`, no `$(…)`, no redirect to a file. Permission is granted by command prefix. A chained command is refused, and a refused call leaves gaps in the review without saying so.
 
