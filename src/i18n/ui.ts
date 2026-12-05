@@ -1,6 +1,6 @@
 /*
  * The words of the header and the footer, by language. Spanish is the source; `en` is typed as
- * `Dictionary`, so a missing key and an extra key both fail the build, and
+ * `Dictionary`, so a missing key and an extra key both fail `pnpm check` (CI), and
  * tests/i18n-dictionaries.test.ts checks the same at run time. Every Spanish string is the design
  * canvas's, word for word, except the two marked: those are the admin's own words (luzmai-core,
  * messages/es.json, `shell`), because the canvas has none. English takes the admin's English
@@ -48,7 +48,7 @@ const en: Dictionary = {
   business: "Luzmai Business",
   businessSummary: "Online scheduling and booking",
   assistant: "Luzmai Assistant",
-  assistantSummary: "Artificial intelligence assistant",
+  assistantSummary: "AI assistant",
   soon: "Soon",
   plans: "Plans",
   about: "About us",

@@ -6,16 +6,22 @@
  * - names itself, its other language, and x-default (Spanish) in hreflang, with absolute URLs on
  *   https://luzmai.com and no trailing slash;
  * - is named back by its other language, with the same three links (reciprocal);
- * - has a language switch that links to the other language's page.
+ * - has a language switch (`data-lang-switch`) that links to the other language's page. Other
+ *   links may carry hreflang too (a legal text only in Spanish); they are not the switch.
  *
  * A noindex page (the styleguide, the 404s) has no alternates and no switch. No dependency: the
  * tags are Astro's own output, so a regular expression reads them.
+ *
+ * Usage: node scripts/check-built-i18n.mjs [dir], where dir defaults to dist/.
  */
 import { readdirSync, readFileSync } from "node:fs";
-import { join, relative, sep } from "node:path";
+import { join, relative, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const site = "https://luzmai.com";
-const dist = new URL("../dist/", import.meta.url).pathname;
+const dist = process.argv[2]
+  ? resolve(process.argv[2])
+  : fileURLToPath(new URL("../dist/", import.meta.url));
 
 const htmlFiles = (dir) =>
   readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -51,7 +57,7 @@ const pages = new Map(
         .filter((link) => link.hreflang)
         .map((link) => [link.hreflang, link.href]),
     );
-    const switches = [...html.matchAll(/<a\s[^>]*hreflang="[^"]*"[^>]*>/g)].map(
+    const switches = [...html.matchAll(/<a\s[^>]*data-lang-switch[^>]*>/g)].map(
       ([tag]) => attributes(tag),
     );
     return [

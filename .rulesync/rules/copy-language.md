@@ -10,8 +10,8 @@ alwaysApply: true
 ## Languages
 
 - Spanish is the default and the source, at the root. English is the translation, under `/en/`.
-- A page, a section, or a string added in one language is added in the other in the same pull request. One language alone does not ship.
-- Copy lives in one dictionary per language, or in content files, never inline in a component. The page that sets this up is the English version issue (LUZWEB-11); until then a page keeps its strings in one place the dictionary can take over.
+- A page, a section, or a string added in one language is added in the other in the same pull request. One language alone does not ship. For an indexable page this is enforced: `pnpm check:built` (CI, after the build) fails a page whose other language was not built, or whose `hreflang` links are not reciprocal. A page out of search (`noindex`, such as `/styleguide`) may stay Spanish only.
+- Copy lives in dictionaries, never inline in a component. The header and the footer read `src/i18n/ui.ts`. A page's copy is one file, `src/i18n/pages/<page>.ts`, holding `es` and `en: typeof es` (no `as const` on `es`); `src/i18n/pages/home.ts` is the pattern.
 - Dates, prices, and numbers use `Intl` with the page's locale.
 - `<html lang>` is `es` on Spanish pages and `en` on English pages.
 
