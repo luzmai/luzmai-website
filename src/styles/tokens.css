@@ -17,6 +17,13 @@
   --color-line: #e4f1fa;
   --color-paper: #fdfefe;
 
+  /* Tokens are the only scale: Tailwind's default type sizes, radii, and shadows are removed. */
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+
   /* One family, weights 300, 400 and 500; tabular numbers everywhere. */
   --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
   --default-font-feature-settings: "tnum";

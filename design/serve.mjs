@@ -1,4 +1,4 @@
-// Serves design/ so the artboards open in a browser: http://localhost:4400/canvas/Home.dc.html
+// Serves design/ so the artboards open in a browser: http://127.0.0.1:4400/canvas/Home.dc.html
 // The artboards load images from /_blob/<id>; design/_blob/ maps each id to its file in
 // design/assets/ with a symlink, and the content type comes from that file's extension
 // (an <img> does not render an SVG served without image/svg+xml).
@@ -19,9 +19,15 @@ const types = {
 };
 
 createServer(async (request, response) => {
-  const path = decodeURIComponent(
-    new URL(request.url ?? "/", "http://localhost").pathname,
-  );
+  let path;
+  try {
+    path = decodeURIComponent(
+      new URL(request.url ?? "/", "http://localhost").pathname,
+    );
+  } catch {
+    response.writeHead(400).end();
+    return;
+  }
   try {
     const file = await realpath(join(root, path));
     if (!file.startsWith(root)) throw new Error("outside");
@@ -35,6 +41,6 @@ createServer(async (request, response) => {
   } catch {
     response.writeHead(404).end();
   }
-}).listen(port, () => {
-  console.log(`Artboards: http://localhost:${port}/canvas/Home.dc.html`);
+}).listen(port, "127.0.0.1", () => {
+  console.log(`Artboards: http://127.0.0.1:${port}/canvas/Home.dc.html`);
 });

@@ -38,7 +38,7 @@ When Fundamentos and a page artboard disagree, Fundamentos wins. `pnpm test` fai
 ## Open the artboards locally
 
 ```bash
-pnpm design         # http://localhost:4400/canvas/Home.dc.html  (PORT=4404 pnpm design for another port)
+pnpm design         # http://127.0.0.1:4400/canvas/Home.dc.html  (PORT=4404 pnpm design for another port)
 ```
 
 Then open any artboard under `/canvas/`. What you see and what you do not:
