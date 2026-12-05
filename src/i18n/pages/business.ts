@@ -13,7 +13,11 @@
 import type { Lang } from "../routing";
 
 const es = {
-  title: "Luzmai Business",
+  meta: {
+    title: "Luzmai Business — Agenda en línea y reserva de citas",
+    description:
+      "Agenda en línea y reserva de citas para negocios que atienden con cita, conectada a la herramienta de chat que ya usa. Prueba de 14 días, sin tarjeta.",
+  },
   hero: {
     title: "Su agenda, sus clientes y su equipo, en orden.",
     lead: "Agenda en línea y reserva de citas para negocios que atienden con cita. Sus servicios, sus clientes y su equipo en un solo lugar, conectados a la herramienta de chat que ya usa.",
@@ -134,7 +138,11 @@ const es = {
 };
 
 const en: typeof es = {
-  title: "Luzmai Business",
+  meta: {
+    title: "Luzmai Business — Online scheduling and booking",
+    description:
+      "Online scheduling and booking for appointment-led businesses, connected to the chat tool you already use. 14-day trial, no card needed.",
+  },
   hero: {
     title: "Your schedule, your customers, and your team, in order.",
     lead: "Online scheduling and booking for appointment-led businesses. Your services, your customers, and your team in one place, connected to the chat tool you already use.",

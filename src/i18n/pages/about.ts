@@ -7,7 +7,11 @@
 import type { Lang } from "../routing";
 
 const es = {
-  title: "Nosotros — Luzmai",
+  meta: {
+    title: "Nosotros — Luzmai",
+    description:
+      "Todo buen producto nace de una buena historia. Luzmai lleva el nombre de Luz María: repostera, comerciante, madre y emprendedora.",
+  },
   eyebrow: "Nosotros",
   heading: "Todo buen producto nace de una buena historia.",
   lead: "Esta es la nuestra. Esperamos que la de su negocio también lo sea.",
@@ -53,7 +57,11 @@ const es = {
 };
 
 const en: typeof es = {
-  title: "About us — Luzmai",
+  meta: {
+    title: "About us — Luzmai",
+    description:
+      "Every good product is born from a good story. Luzmai is named after Luz María: baker, shopkeeper, mother, and entrepreneur.",
+  },
   eyebrow: "About us",
   heading: "Every good product is born from a good story.",
   lead: "This is ours. We hope your business's story is a good one too.",

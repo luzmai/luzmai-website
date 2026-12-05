@@ -1,3 +1,4 @@
+import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
 import { defaultLang, langs } from "./src/i18n/routing";
@@ -34,6 +35,7 @@ export default defineConfig({
       subsets: ["latin"],
       fallbacks: ["sans-serif"],
       display: "swap",
+      formats: ["woff2", "woff"],
     },
   ],
   // Astro hashes its own scripts and styles into a per-page <meta> CSP. A meta CSP cannot carry
@@ -57,6 +59,7 @@ export default defineConfig({
   markdown: {
     syntaxHighlight: false,
   },
+  integrations: [sitemap({ i18n: { defaultLocale: defaultLang, locales: { es: "es", en: "en" } } })],
   vite: {
     plugins: [tailwindcss()],
   },
