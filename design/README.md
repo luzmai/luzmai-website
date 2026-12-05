@@ -13,15 +13,16 @@ The approved design of luzmai.com is a Claude Design canvas. It is private; the 
 
 ## Artboards
 
-| Artboard              | Canvas page       | Canvas title         | What it is                                                        | Built as                |
-| --------------------- | ----------------- | -------------------- | ----------------------------------------------------------------- | ----------------------- |
-| `Home.dc.html`        | Inicio            | luzmai.com — inicio  | The home page                                                     | `/`                     |
-| `Nosotros.dc.html`    | Inicio            | luzmai.com/nosotros  | The story of Luz María and why Luzmai exists                      | `/about`                |
-| `Main.dc.html`        | Business          | luzmai.com/business  | Luzmai Business, the product page                                 | `/business`             |
-| `Assistant.dc.html`   | Assistant         | luzmai.com/assistant | Luzmai Assistant, the coming-soon page                            | `/assistant`            |
-| `Foundations.dc.html` | Sistema de diseño | Fundamentos          | Color, type, space, corners, the one shadow, and the rules        | `src/styles/tokens.css` |
-| `Components.dc.html`  | Sistema de diseño | Componentes          | The repeated pieces: buttons, navigation, cards, carousel, footer | The site's components   |
-| `Logo.dc.html`        | Sistema de diseño | Logo                 | Versions, sizes, clear space, misuse, the approved icon           | `assets/logo-*.svg`     |
+| Artboard              | Canvas page       | Canvas title                      | What it is                                                            | Built as                |
+| --------------------- | ----------------- | --------------------------------- | --------------------------------------------------------------------- | ----------------------- |
+| `Home.dc.html`        | Inicio            | luzmai.com — inicio               | The home page                                                         | `/`                     |
+| `Nosotros.dc.html`    | Inicio            | luzmai.com/nosotros               | The story of Luz María and why Luzmai exists                          | `/about`                |
+| `Main.dc.html`        | Business          | luzmai.com/business               | Luzmai Business, the product page                                     | `/business`             |
+| `Assistant.dc.html`   | Assistant         | luzmai.com/assistant              | Luzmai Assistant, the coming-soon page                                | `/assistant`            |
+| `NotFound.dc.html`    | Inicio            | luzmai.com — página no encontrada | The page for an address that does not exist, drawn from the built one | `/404`, `/en/404`       |
+| `Foundations.dc.html` | Sistema de diseño | Fundamentos                       | Color, type, space, corners, the one shadow, and the rules            | `src/styles/tokens.css` |
+| `Components.dc.html`  | Sistema de diseño | Componentes                       | The repeated pieces: buttons, navigation, cards, carousel, footer     | The site's components   |
+| `Logo.dc.html`        | Sistema de diseño | Logo                              | Versions, sizes, clear space, misuse, the approved icon               | `assets/logo-*.svg`     |
 
 The canvas names the about page "Nosotros"; the site's route is English, `/about`. Routes, code, and file names stay English.
 

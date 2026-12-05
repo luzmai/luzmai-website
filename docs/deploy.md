@@ -100,6 +100,7 @@ Cloudflare Web Analytics is the site's only measurement. No other tracker, pixel
 - **Not automatic setup.** The luzmai.com site in Web Analytics was created with automatic setup, which injects the beacon into every proxied HTML response of the zone (today, the old site on luzmai.com). On this site it would load a second beacon, and before the CSP allowed it, a blocked one. The cutover switches it to manual ([Web Analytics at the cutover](#web-analytics-at-the-cutover)).
 - **Why the flag waits.** While the site is in automatic setup, `https://cloudflareinsights.com/cdn-cgi/rum` answers the manual snippet's report with 404 and no CORS header (checked 2026-12-05, from a local production build served as luzmai.com). The browser would log that as a console error on every page, nothing would be counted, and Lighthouse Best Practices would be 96, not 100 (with that one request blocked, it is 100). The site stays in automatic setup until the cutover because it still counts the old site on luzmai.com.
 - **Visitors in the EU.** The site was set to "Enable, excluding visitor data in the EU", which only stops the automatic injection for those visitors. The manual snippet is in the page, so it loads for every visitor, in the EU too.
+- **404 pages and `/styleguide`.** They load the beacon too, as every page does; `check:built` requires it only on indexable pages. That is wanted: the 404 pages' hits in Web Analytics show which addresses people still request.
 
 ## Rollback
 
@@ -168,6 +169,7 @@ After step 8, once `https://luzmai.com` serves the Worker. Search Console is ver
 3. **Inspect.** URL Inspection on `https://luzmai.com/` and `https://luzmai.com/en`: indexing allowed, and the user-declared canonical is the URL itself. On `https://luzmai.com/home` the user-declared canonical is `https://luzmai.com/`.
 4. **Verify.** `curl -s https://luzmai.com/robots.txt`; `curl -sI https://luzmai.com/nope` and `curl -sI https://luzmai.com/en/nope` answer 404 (the Spanish and the English 404 page); the sitemap index and `https://luzmai.com/og/home-es.png` answer 200.
 5. **A week later.** Pages > Not found (404): an address of the Azure site that Google still requests and that had traffic gets a 301 to its new page (a zone redirect rule or `public/_redirects`), since a published URL never changes without one.
+6. **Expected warning.** Enhancements may flag the Software App (`/business`, `/en/business`) for a missing `aggregateRating` or `review`. That is expected: the site has no ratings to state, and the warning does not stop indexing.
 
 ## To test
 

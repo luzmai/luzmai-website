@@ -5,7 +5,7 @@
  *
  * The language is the URL's. The head tags for search and sharing are src/components/Seo.astro's.
  * The header and the footer link to the same page in the other language; an alias (/home) links to
- * its canonical page's other language. A page out of search (the styleguide, the 404s) has no
+ * its canonical page's other language (src/seo/aliases.ts). A page out of search (the styleguide, the 404s) has no
  * language switch.
  */
 import type { ComponentProps } from "astro/types";
@@ -22,15 +22,17 @@ import {
   pagePath,
 } from "../i18n/routing";
 import { useTranslations } from "../i18n/ui";
+import { aliases } from "../seo/aliases";
 import "../styles/global.css";
 
 type Props = ComponentProps<typeof Seo>;
 
-const { noindex = false, canonical } = Astro.props;
+const { noindex = false } = Astro.props;
 const lang = langFromPath(Astro.url.pathname);
 const t = useTranslations(lang);
 
-const page = canonical ?? pagePath(Astro.url.pathname);
+const path = pagePath(Astro.url.pathname);
+const page = aliases[path] ?? path;
 const otherLang = langs.find((each) => each !== lang) ?? defaultLang;
 const alternate = noindex
   ? undefined

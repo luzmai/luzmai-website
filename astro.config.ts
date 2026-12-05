@@ -2,11 +2,14 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
 import { analyticsEnabled, beaconOrigin, reportOrigin } from "./src/analytics";
+import { aliases } from "./src/seo/aliases";
 import { defaultLang, langs } from "./src/i18n/routing";
 
 const site = "https://luzmai.com";
 const notInSitemap = new Set(
-  ["/styleguide", "/home"].map((path) => new URL(path, site).href),
+  ["/styleguide", ...Object.keys(aliases)].map(
+    (path) => new URL(path, site).href,
+  ),
 );
 
 export default defineConfig({
@@ -42,7 +45,9 @@ export default defineConfig({
       fallbacks: ["sans-serif"],
       display: "swap",
       // Browsers take the WOFF2. The WOFF is for the Open Graph images: satori reads WOFF and not
-      // WOFF2 (src/pages/og/[image].png.ts).
+      // WOFF2 (src/pages/og/[image].png.ts). @font-face lists the WOFF after the WOFF2, and only
+      // the WOFF2 is preloaded, so a browser never fetches the WOFF: every browser the site
+      // supports reads WOFF2, and it takes the first format it can.
       formats: ["woff2", "woff"],
     },
   ],
@@ -75,8 +80,8 @@ export default defineConfig({
     syntaxHighlight: false,
   },
   // The 8 indexable pages, each with its Spanish and English versions and x-default (Spanish), as
-  // their hreflang tags name them. Out: the styleguide (noindex) and /home, an alias of the home
-  // page. The 404 pages are left out by the integration itself.
+  // their hreflang tags name them. Out: the styleguide (noindex) and the aliases (/home,
+  // src/seo/aliases.ts). The 404 pages are left out by the integration itself.
   integrations: [
     sitemap({
       filter: (page) => !notInSitemap.has(page),
