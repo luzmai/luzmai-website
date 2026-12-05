@@ -78,7 +78,6 @@ const motion = "(prefers-reduced-motion: no-preference)";
   {pauseLabel && playLabel && (
     <button
       type="button"
-      aria-pressed="false"
       aria-label={pauseLabel}
       data-pause-label={pauseLabel}
       data-play-label={playLabel}
@@ -90,7 +89,7 @@ const motion = "(prefers-reduced-motion: no-preference)";
         height="14"
         viewBox="0 0 14 14"
         fill="currentColor"
-        class="group-aria-pressed:hidden"
+        class="group-data-paused:hidden"
       >
         <rect x="2" y="1" width="3.5" height="12" rx="1" />
         <rect x="8.5" y="1" width="3.5" height="12" rx="1" />
@@ -101,7 +100,7 @@ const motion = "(prefers-reduced-motion: no-preference)";
         height="14"
         viewBox="0 0 14 14"
         fill="currentColor"
-        class="hidden group-aria-pressed:block"
+        class="hidden group-data-paused:block"
       >
         <path d="M3.5 1.5v11L12.5 7z" />
       </svg>
@@ -120,7 +119,7 @@ const motion = "(prefers-reduced-motion: no-preference)";
     else pausedByPerson.delete(video);
     const button = video.parentElement?.querySelector("button");
     if (!button) return;
-    button.setAttribute("aria-pressed", String(paused));
+    button.toggleAttribute("data-paused", paused);
     const label = paused ? button.dataset.playLabel : button.dataset.pauseLabel;
     if (label) button.setAttribute("aria-label", label);
   }
