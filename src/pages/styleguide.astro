@@ -4,7 +4,7 @@
  * for search engines and not in any sitemap. Section names are the components' file names; the
  * copy is the design's, from the Inicio and Componentes artboards.
  */
-import storyImage from "../../design/assets/story-hands-dough.jpg";
+import storyImage from "../assets/media/story-hands-dough.jpg";
 import Button from "../components/Button.astro";
 import CheckList from "../components/CheckList.astro";
 import Eyebrow from "../components/Eyebrow.astro";
@@ -103,11 +103,10 @@ const copy = {
     features: ["Luzmai Assistant", "Varios negocios con una sola cuenta"],
   },
   conditionsLabel: "Condiciones",
-  // The canvas has a third condition, on refunds; docs/claims-and-words.md rule 7 keeps any refund
-  // rule off the site, so it is not shown.
   conditions: [
     "Prueba de 14 días, sin tarjeta.",
     "No se cobra nada por sí solo.",
+    "Cancele cuando quiera.",
   ],
   story: {
     eyebrow: "Nosotros",
@@ -142,7 +141,10 @@ const propsClass = "text-small text-slate";
             </div>
             <p class={propsClass}>variant="primary" | "secondary"</p>
           </div>
-          <div class="flex flex-col gap-4 rounded-panel bg-navy p-8">
+          <div
+            data-surface="dark"
+            class="flex flex-col gap-4 rounded-panel bg-navy p-8"
+          >
             <div class="flex flex-wrap gap-2">
               <Button href={links.signIn} surface="dark">
                 {copy.createAccount}
@@ -206,7 +208,10 @@ const propsClass = "text-small text-slate";
           <div class="rounded-panel border border-line p-8">
             <CheckList items={copy.basic.features} />
           </div>
-          <div class="rounded-panel bg-green p-8 text-paper">
+          <div
+            data-surface="dark"
+            class="rounded-panel bg-green p-8 text-paper"
+          >
             <CheckList items={copy.premium.features} surface="dark" />
           </div>
         </div>

@@ -6,11 +6,15 @@
 @source not "../../README.md";
 
 @layer base {
-  /* The ring takes the text color, so it holds the text's contrast on every surface. A
-     component whose text sits on its own fill (a filled button) sets the ring color itself. */
+  /* The one focus ring: navy, 2 px out, following the element's corners. Inside a dark surface
+     (data-surface="dark": the footer, a navy or green card) it turns paper. The ring is drawn
+     outside the element, so a dark card that is itself the link keeps the navy ring on the page. */
   :focus-visible {
-    outline: 2px solid currentColor;
+    outline: 2px solid var(--color-navy);
     outline-offset: 2px;
+  }
+  [data-surface="dark"] :focus-visible {
+    outline-color: var(--color-paper);
   }
 }
 

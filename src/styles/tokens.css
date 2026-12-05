@@ -29,14 +29,28 @@
   --font-sans: var(--font-inter-tight, ui-sans-serif, system-ui, sans-serif);
   --default-font-feature-settings: "tnum";
 
-  --text-display: 4rem;
+  /* Four sizes follow the screen's width, from the phone's size to the largest at 1200 px;
+     the rest of the scale is fixed. */
+  /* Only the opening of /about. */
+  --text-display-xl: clamp(2.75rem, 6vw, 5.25rem);
+  --text-display-xl--line-height: 1.03;
+  --text-display-xl--letter-spacing: -0.025em;
+  --text-display-xl--font-weight: 300;
+  /* Hero headlines and the quote of /about. */
+  --text-display: clamp(2.5rem, 4.4vw, 4rem);
   --text-display--line-height: 1.03;
   --text-display--letter-spacing: -0.025em;
   --text-display--font-weight: 300;
-  --text-title: 3rem;
+  /* Section titles, the story title, and a plan's price. */
+  --text-title: clamp(2.125rem, 4vw, 3.25rem);
   --text-title--line-height: 1.05;
   --text-title--letter-spacing: -0.02em;
   --text-title--font-weight: 300;
+  /* What a product card says, and the story text of /about. */
+  --text-statement: clamp(1.625rem, 2.8vw, 2.375rem);
+  --text-statement--line-height: 1.15;
+  --text-statement--letter-spacing: -0.01em;
+  --text-statement--font-weight: 300;
   --text-subtitle: 1.625rem;
   --text-subtitle--line-height: 1.12;
   --text-subtitle--font-weight: 400;

@@ -26,10 +26,11 @@ const columns = [
   ],
 ];
 
-const linkClass = "inline-flex min-h-11 items-center hover:text-paper";
+const linkClass =
+  "-mx-2 inline-flex min-h-11 items-center rounded-control px-2 hover:text-paper";
 ---
 
-<footer class="bg-navy px-gutter text-small text-mist">
+<footer data-surface="dark" class="bg-navy px-gutter text-small text-mist">
   <div class="mx-auto flex max-w-page flex-col gap-10 pt-20 pb-36 md:flex-row md:flex-wrap md:justify-between md:gap-8">
     <div class="flex flex-col gap-4">
       <Logo size="sm" label={t("logoName")} />

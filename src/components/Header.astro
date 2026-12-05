@@ -18,7 +18,7 @@ const path = Astro.url.pathname;
 const current = (href: string) => (path === href ? "page" : undefined);
 
 const linkClass =
-  "inline-flex min-h-12 w-full items-center text-ink hover:text-slate md:w-auto";
+  "-mx-2 inline-flex min-h-12 w-full items-center rounded-control px-2 text-ink hover:text-slate md:w-auto";
 ---
 
 <header class="relative z-10 px-gutter" data-site-header>
@@ -29,7 +29,7 @@ const linkClass =
     <a
       href={links.home}
       aria-label={t("logoHome")}
-      class="inline-flex min-h-11 items-center"
+      class="inline-flex min-h-11 items-center rounded-control"
     >
       <Logo animated />
     </a>
@@ -74,7 +74,7 @@ const linkClass =
           type="button"
           aria-expanded="false"
           aria-controls="products-menu"
-          class="group inline-flex min-h-12 w-full items-center gap-2 text-ink hover:text-slate md:w-auto"
+          class="group -mx-2 inline-flex min-h-12 w-full items-center gap-2 rounded-control px-2 text-ink hover:text-slate md:w-auto"
         >
           {t("products")}
           <svg

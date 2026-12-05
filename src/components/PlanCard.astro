@@ -41,6 +41,7 @@ const dark = tone === "premium";
 ---
 
 <article
+  data-surface={dark ? "dark" : undefined}
   class:list={[
     "flex flex-col gap-4 rounded-card p-8",
     dark ? "bg-green text-paper" : "bg-paper text-ink shadow-card",

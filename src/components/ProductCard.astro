@@ -32,8 +32,9 @@ const navy = tone === "navy";
 
 <a
   href={href}
+  data-surface={navy ? "dark" : undefined}
   class:list={[
-    "group flex min-h-130 flex-col justify-between gap-8 overflow-hidden rounded-media p-8 focus-visible:outline-ink sm:p-10",
+    "group flex min-h-130 flex-col justify-between gap-8 overflow-hidden rounded-media p-8 sm:p-10",
     navy ? "bg-navy text-paper" : "bg-rose text-ink",
   ]}
 >
@@ -48,7 +49,7 @@ const navy = tone === "navy";
         </Pill>
       )}
     </span>
-    <span class="text-subtitle font-light">{statement}</span>
+    <span class="text-statement">{statement}</span>
   </span>
   <span
     class="flex flex-col overflow-hidden rounded-panel bg-paper text-small text-ink"
