@@ -91,7 +91,7 @@ const assistant = copy.products.assistant;
   image="home"
 >
   <section class="px-gutter">
-    <div class="mx-auto grid max-w-page gap-12 pt-8 pb-section lg:grid-cols-[4fr_7fr] lg:items-end lg:gap-16 lg:pb-30">
+    <div class="mx-auto grid max-w-page gap-12 pt-8 pb-section lg:grid-cols-[4fr_7fr] lg:items-end lg:gap-16">
       <div class="flex min-w-0 flex-col items-start gap-6 lg:items-end lg:text-right">
         <h1 class="text-display text-slate">{copy.hero.title}</h1>
         <p class="max-w-90 text-lead text-slate">{copy.hero.lead}</p>
@@ -105,7 +105,7 @@ const assistant = copy.products.assistant;
   </section>
 
   <section class="px-gutter">
-    <div class="mx-auto flex max-w-page flex-col gap-12 pb-section lg:pt-18 lg:pb-40">
+    <div class="mx-auto flex max-w-page flex-col gap-12 pb-section">
       <SectionHeader eyebrow={t("products")} title={copy.products.title} />
       <div class="grid gap-5 lg:grid-cols-2">
         <ProductCard
@@ -169,7 +169,7 @@ const assistant = copy.products.assistant;
   <Plans lang={lang} />
 
   <section class="px-gutter">
-    <div class="mx-auto max-w-page py-section lg:py-40">
+    <div class="mx-auto max-w-page py-section">
       <StoryBlock
         image={storyImage}
         alt={copy.story.alt}

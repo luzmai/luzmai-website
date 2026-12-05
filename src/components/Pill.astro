@@ -7,9 +7,11 @@ interface Props {
   tone?: "mint" | "ink" | "line";
   /** In capitals with the label's tracking, as "Próximamente" is. */
   caps?: boolean;
+  /** "sm" is 11 px, only for "Próximamente" in the Productos menu, beside a 16 px name. */
+  size?: "md" | "sm";
 }
 
-const { tone = "mint", caps = false } = Astro.props;
+const { tone = "mint", caps = false, size = "md" } = Astro.props;
 
 const tones = {
   mint: "bg-mint text-ink",
@@ -20,7 +22,8 @@ const tones = {
 
 <span
   class:list={[
-    "inline-flex flex-none items-center rounded-full px-3 py-1 text-label",
+    "inline-flex flex-none items-center rounded-full px-3 py-1",
+    size === "md" ? "text-label" : "text-label-sm",
     tones[tone],
     caps ? "uppercase" : "tracking-normal normal-case",
   ]}

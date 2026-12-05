@@ -23,11 +23,11 @@ const es = {
   meta: {
     title: "Luzmai — Que su negocio le devuelva tiempo",
     description:
-      "Su agenda en línea, conectada a su herramienta de chat. Sin límite mensual de citas. Las cuentas de su equipo no tienen costo. Prueba de 14 días, sin tarjeta.",
+      "Su negocio en una agenda en línea, conectada a su herramienta de chat: citas, servicios y clientes. Prueba de 14 días, sin tarjeta.",
   },
   hero: {
     title: "Que su negocio le devuelva tiempo",
-    lead: "Su agenda en línea, conectada a su herramienta de chat.",
+    lead: "Su negocio en una agenda en línea, conectada a su herramienta de chat: citas, servicios y clientes.",
     cta: "Probar Luzmai",
     trial: "Prueba de 14 días, sin tarjeta.",
   },
@@ -81,11 +81,11 @@ const en: typeof es = {
   meta: {
     title: "Luzmai — Let your business give you back your time",
     description:
-      "Your online schedule, connected to your chat tool. No monthly limit on bookings. Your team's accounts cost nothing. 14-day trial, no card needed.",
+      "Your business in one online schedule, connected to your chat tool: bookings, services, and customers. 14-day trial, no card needed.",
   },
   hero: {
     title: "Let your business give you back your time",
-    lead: "Your online schedule, connected to your chat tool.",
+    lead: "Your business in one online schedule, connected to your chat tool: bookings, services, and customers.",
     cta: "Try Luzmai",
     trial: "14-day trial, no card needed.",
   },

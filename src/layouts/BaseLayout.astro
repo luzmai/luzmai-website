@@ -3,6 +3,10 @@
  * Every page's frame: the language, the font, the skip link, the header, the page in <main>, and
  * the footer. The reduced-motion guard is in global.css, which this layout loads.
  *
+ * The header is sticky, so the page keeps 104 px clear under it when it scrolls to an anchor
+ * (/#planes) or to the focused element (WCAG 2.4.11): the header is 97 px tall from lg (93 px
+ * on a phone), and the focus ring reaches 4 px past its element.
+ *
  * The language is the URL's. The head tags for search and sharing are src/components/Seo.astro's.
  * The header and the footer link to the same page in the other language; an alias (/home) links to
  * its canonical page's other language (src/seo/aliases.ts). A page out of search (the styleguide, the 404s) has no
@@ -40,7 +44,7 @@ const alternate = noindex
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} class="scroll-pt-26">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

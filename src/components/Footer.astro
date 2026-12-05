@@ -2,7 +2,11 @@
 /*
  * The site's footer, on navy: the logo in rose (5.2:1) and the copyright, the products and the
  * story, the legal links (always present), and support. The language switch sits under the
- * copyright. The logo here does not move.
+ * copyright. The logo here does not move; it links to the home page, named as the header's logo
+ * link is.
+ *
+ * A row is 32 px tall with a mouse and 44 px on a touch screen (pointer: coarse): WCAG 2.5.8 asks
+ * for 24 px, and a finger gets the site's 44.
  */
 import type { Lang } from "../i18n/routing";
 import { languageNames, localizedLinks, useTranslations } from "../i18n/ui";
@@ -32,13 +36,19 @@ const columns = [
 ];
 
 const linkClass =
-  "-mx-2 inline-flex min-h-11 items-center rounded-control px-2 hover:text-paper";
+  "-mx-2 inline-flex min-h-8 items-center rounded-control px-2 hover:text-paper pointer-coarse:min-h-11";
 ---
 
 <footer data-surface="dark" class="bg-navy px-gutter text-small text-mist">
   <div class="mx-auto flex max-w-page flex-col gap-10 pt-20 pb-36 md:flex-row md:flex-wrap md:justify-between md:gap-8">
     <div class="flex flex-col gap-4">
-      <Logo size="sm" label={t("logoName")} />
+      <a
+        href={links.home}
+        aria-label={t("logoHome")}
+        class="inline-flex min-h-11 items-center self-start rounded-control"
+      >
+        <Logo size="sm" />
+      </a>
       <p>{t("copyright")}</p>
       {alternate && (
         <a

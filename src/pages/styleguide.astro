@@ -30,6 +30,7 @@ const copy = {
   createAccount: "Crear cuenta",
   seePlans: "Ver planes",
   tryLuzmai: "Probar Luzmai",
+  signIn: "Iniciar sesión",
   productsEyebrow: "Productos",
   productsTitle: "Dos productos con un mismo propósito: devolverle tiempo.",
   plansEyebrow: "Planes",
@@ -143,6 +144,15 @@ const propsClass = "text-small text-slate";
               </Button>
             </div>
             <p class={propsClass}>variant="primary" | "secondary"</p>
+            <div class="flex flex-wrap gap-3">
+              <Button href={links.signIn} variant="soft" size="sm">
+                {copy.signIn}
+              </Button>
+              <Button href={links.signUp} size="sm">
+                {copy.tryLuzmai}
+              </Button>
+            </div>
+            <p class={propsClass}>variant="soft", size="sm" (the header)</p>
           </div>
           <div
             data-surface="dark"
@@ -211,8 +221,13 @@ const propsClass = "text-small text-slate";
           <Pill tone="ink">{copy.forTeams}</Pill>
           <Pill>{copy.confirmed}</Pill>
           <Pill tone="line">{copy.pending}</Pill>
+          <Pill caps size="sm">
+            {copy.soon}
+          </Pill>
         </div>
-        <p class={propsClass}>tone="mint" | "ink" | "line", caps</p>
+        <p class={propsClass}>
+          tone="mint" | "ink" | "line", caps, size="sm" (the Productos menu)
+        </p>
       </section>
 
       <section class={sectionClass} aria-labelledby="sg-check-list">

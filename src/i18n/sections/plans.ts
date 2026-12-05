@@ -33,7 +33,6 @@ const es = {
   lead: "Sin límite mensual de citas. Las cuentas de su equipo no tienen costo. Precios mensuales en dólares estadounidenses.",
   perMonth: "+ IVA al mes",
   withTax: (total: string) => `${total} con IVA`,
-  tryLuzmai: "Probar Luzmai",
   basic: {
     description: "Para un profesional independiente, sin personal.",
     featuresIntro: "Incluye:",
@@ -76,7 +75,6 @@ const en: typeof es = {
   lead: "No monthly limit on bookings. Your team's accounts cost nothing. Monthly prices in US dollars.",
   perMonth: "+ IVA a month",
   withTax: (total: string) => `${total} with IVA`,
-  tryLuzmai: "Try Luzmai",
   basic: {
     description: "For an independent professional with no staff.",
     featuresIntro: "Includes:",

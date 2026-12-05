@@ -26,7 +26,7 @@ const { basic, plus, extraPerson } = planPrices;
 ---
 
 <section id={plansAnchor[lang]} class="bg-mist px-gutter">
-  <div class="mx-auto flex max-w-page flex-col gap-12 py-section lg:py-40">
+  <div class="mx-auto flex max-w-page flex-col gap-12 py-section">
     <SectionHeader eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
     <div class="grid gap-6 lg:grid-cols-3">
       <PlanCard
@@ -35,7 +35,7 @@ const { basic, plus, extraPerson } = planPrices;
         price={usd(basic.price)}
         priceSuffix={copy.perMonth}
         priceDetail={copy.withTax(usd(basic.total))}
-        cta={{ label: copy.tryLuzmai, href: links.signUp }}
+        cta={{ label: t("tryLuzmai"), href: links.signUp }}
         featuresIntro={copy.basic.featuresIntro}
         features={copy.basic.features}
       />
@@ -47,7 +47,7 @@ const { basic, plus, extraPerson } = planPrices;
         price={usd(plus.price)}
         priceSuffix={copy.perMonth}
         priceDetail={copy.withTax(usd(plus.total))}
-        cta={{ label: copy.tryLuzmai, href: links.signUp }}
+        cta={{ label: t("tryLuzmai"), href: links.signUp }}
         featuresIntro={copy.plus.featuresIntro}
         features={[
           ...copy.plus.features,

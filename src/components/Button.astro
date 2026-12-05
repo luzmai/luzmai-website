@@ -2,19 +2,27 @@
 /*
  * The button of Componentes, "Botones": filled (the one primary of a group) or with a border (the
  * secondary beside it). On a dark surface (navy, green) the filled one turns white with ink text.
+ * "soft" is the header's light button, on paper only: rose at 15 % behind ink text. Rose as text
+ * on paper is 3.0:1, below the 4.5:1 text needs, so rose is the background and the text is ink.
+ *
+ * "sm" is the header's size, 40 px tall with 20 px sides. Its target still reaches 44 px: the
+ * ::after reaches 2 px above and below the button.
  */
-interface Props {
+type Props = {
   href: string;
-  variant?: "primary" | "secondary";
-  surface?: "light" | "dark";
+  size?: "md" | "sm";
   /** Fills the width of its container, as the button of a plan card does. */
   wide?: boolean;
-}
+} & (
+  | { variant?: "primary" | "secondary"; surface?: "light" | "dark" }
+  | { variant: "soft"; surface?: "light" }
+);
 
 const {
   href,
   variant = "primary",
   surface = "light",
+  size = "md",
   wide = false,
 } = Astro.props;
 
@@ -28,13 +36,20 @@ const styles = {
     secondary: "border border-line text-paper hover:bg-paper hover:text-ink",
   },
 };
+const tone =
+  variant === "soft"
+    ? "bg-rose/15 text-ink hover:bg-rose/25"
+    : styles[surface][variant];
 ---
 
 <a
   href={href}
   class:list={[
-    "inline-flex min-h-12 items-center justify-center rounded-control px-6 text-center text-body font-medium transition-colors",
-    styles[surface][variant],
+    "inline-flex items-center justify-center rounded-control text-center text-body font-medium transition-colors",
+    size === "md"
+      ? "min-h-12 px-6"
+      : "relative min-h-10 px-5 after:absolute after:inset-x-0 after:-inset-y-0.5",
+    tone,
     { "w-full": wide },
   ]}
 >

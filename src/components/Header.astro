@@ -1,13 +1,27 @@
 ---
 /*
  * The site's header: the logo, "Productos" (a disclosure with the two products), Planes, Nosotros,
- * Iniciar sesión, and the language switch. On a phone the links collapse behind one menu button.
+ * then, in this order, the language switch as a code ("EN" on a Spanish page), "Iniciar sesión"
+ * (the soft button) and "Probar Luzmai" (the ink button). Below Tailwind's lg width the links
+ * collapse behind one menu button, and "Probar Luzmai" stays beside it.
  * Both buttons follow the disclosure pattern: aria-expanded, Escape closes and returns focus, a
- * click outside closes.
- * "Productos" also closes when the focus leaves it, and the phone's menu resets at the md width.
+ * click outside closes. A link followed inside the header closes them too, so the stuck header
+ * does not cover the place it leads to (/#planes).
+ * "Productos" also closes when the focus leaves it, and the phone's menu resets at the lg width.
+ *
+ * The header stays at the top while the page scrolls (sticky, on paper). Its bottom line shows
+ * only once the page has scrolled: a 1 px sentinel at the top of the document leaves the viewport,
+ * which an IntersectionObserver reports, with no scroll listener. BaseLayout's scroll-padding keeps
+ * an anchor and the focused element out from under it (WCAG 2.4.11).
  */
 import { pagePath, type Lang } from "../i18n/routing";
-import { languageNames, localizedLinks, useTranslations } from "../i18n/ui";
+import {
+  languageCodes,
+  languageNames,
+  localizedLinks,
+  useTranslations,
+} from "../i18n/ui";
+import Button from "./Button.astro";
 import Logo from "./Logo.astro";
 import Pill from "./Pill.astro";
 
@@ -24,13 +38,21 @@ const path = pagePath(Astro.url.pathname);
 const current = (href: string) => (path === href ? "page" : undefined);
 
 const linkClass =
-  "-mx-2 inline-flex min-h-12 w-full items-center rounded-control px-2 text-ink hover:text-slate md:w-auto";
+  "-mx-2 inline-flex min-h-12 w-full items-center rounded-control px-2 text-ink hover:text-slate lg:w-auto";
 ---
 
-<header class="relative z-10 px-gutter" data-site-header>
+<div
+  data-header-sentinel
+  aria-hidden="true"
+  class="pointer-events-none absolute top-0 left-0 size-px"
+></div>
+<header
+  class="sticky top-0 z-10 border-b border-transparent bg-paper px-gutter transition-colors data-scrolled:border-line max-lg:max-h-dvh max-lg:overflow-y-auto"
+  data-site-header
+>
   <nav
     aria-label={t("navLabel")}
-    class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-8 gap-y-2 py-6"
+    class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-3 gap-y-2 py-6 lg:gap-x-8"
   >
     <a
       href={links.home}
@@ -39,48 +61,53 @@ const linkClass =
     >
       <Logo animated />
     </a>
-    <button
-      type="button"
-      aria-label={t("mainMenu")}
-      aria-expanded="false"
-      aria-controls="site-menu"
-      class="group -mr-2 inline-flex size-11 items-center justify-center rounded-control text-ink hover:bg-mist md:hidden"
-    >
-      <svg
-        viewBox="0 0 24 24"
-        class="size-6 group-aria-expanded:hidden"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        stroke-linecap="round"
-        aria-hidden="true"
-        focusable="false"
+    <div class="ml-auto flex items-center gap-1 lg:hidden">
+      <Button href={links.signUp} size="sm">
+        {t("tryLuzmai")}
+      </Button>
+      <button
+        type="button"
+        aria-label={t("mainMenu")}
+        aria-expanded="false"
+        aria-controls="site-menu"
+        class="group -mr-2 inline-flex size-11 items-center justify-center rounded-control text-ink hover:bg-mist"
       >
-        <path d="M4 7h16M4 12h16M4 17h16"></path>
-      </svg>
-      <svg
-        viewBox="0 0 24 24"
-        class="hidden size-6 group-aria-expanded:block"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        stroke-linecap="round"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path d="M6 6l12 12M18 6L6 18"></path>
-      </svg>
-    </button>
+        <svg
+          viewBox="0 0 24 24"
+          class="size-6 group-aria-expanded:hidden"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+        <svg
+          viewBox="0 0 24 24"
+          class="hidden size-6 group-aria-expanded:block"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
     <ul
       id="site-menu"
-      class="hidden w-full flex-col pb-4 text-body data-open:flex md:flex md:w-auto md:flex-row md:items-center md:gap-8 md:pb-0"
+      class="hidden w-full flex-col pb-4 text-body data-open:flex lg:flex lg:w-auto lg:flex-row lg:items-center lg:gap-8 lg:pb-0"
     >
       <li class="relative">
         <button
           type="button"
           aria-expanded="false"
           aria-controls="products-menu"
-          class="group -mx-2 inline-flex min-h-12 w-full items-center gap-2 rounded-control px-2 text-ink hover:text-slate md:w-auto"
+          class="group -mx-2 inline-flex min-h-12 w-full items-center gap-2 rounded-control px-2 text-ink hover:text-slate lg:w-auto"
         >
           {t("products")}
           <svg
@@ -99,7 +126,7 @@ const linkClass =
         </button>
         <ul
           id="products-menu"
-          class="mb-2 hidden flex-col rounded-card border border-line bg-paper p-2 shadow-card data-open:flex md:absolute md:top-full md:-left-6 md:mt-1 md:mb-0 md:w-84"
+          class="mb-2 hidden flex-col rounded-card border border-line bg-paper p-2 shadow-card data-open:flex lg:absolute lg:top-full lg:-left-6 lg:mt-1 lg:mb-0 lg:w-84"
         >
           <li>
             <a
@@ -119,7 +146,9 @@ const linkClass =
             >
               <span class="flex flex-wrap items-center gap-2 font-medium">
                 {t("assistant")}
-                <Pill caps>{t("soon")}</Pill>
+                <Pill caps size="sm">
+                  {t("soon")}
+                </Pill>
               </span>
               <span class="text-small text-slate">{t("assistantSummary")}</span>
             </a>
@@ -140,11 +169,6 @@ const linkClass =
           {t("about")}
         </a>
       </li>
-      <li>
-        <a href={links.signIn} class={linkClass}>
-          {t("signIn")}
-        </a>
-      </li>
       {alternate && (
         <li>
           <a
@@ -152,12 +176,23 @@ const linkClass =
             lang={alternate.lang}
             hreflang={alternate.lang}
             data-lang-switch
-            class={linkClass}
+            class:list={[linkClass, "lg:min-w-11 lg:justify-center"]}
           >
-            {languageNames[alternate.lang]}
+            {languageCodes[alternate.lang]}
+            <span class="sr-only">{languageNames[alternate.lang]}</span>
           </a>
         </li>
       )}
+      <li class="flex items-center gap-3 pt-2 lg:pt-0">
+        <Button href={links.signIn} variant="soft" size="sm">
+          {t("signIn")}
+        </Button>
+        <span class="hidden lg:flex">
+          <Button href={links.signUp} size="sm">
+            {t("tryLuzmai")}
+          </Button>
+        </span>
+      </li>
     </ul>
   </nav>
 </header>
@@ -230,14 +265,31 @@ const linkClass =
         });
       });
 
-    // From Tailwind's md width the links show in a row and the menu button hides: an open phone
+    // From Tailwind's lg width the links show in a row and the menu button hides: an open phone
     // menu would otherwise stay open, with "Productos" in it, behind a button no one can see.
     const menuButton = toggles.find(
       (button) => button.getAttribute("aria-controls") === "site-menu",
     );
-    const wide = window.matchMedia("(width >= 48rem)");
+    const wide = window.matchMedia("(width >= 64rem)");
     wide.addEventListener("change", (event) => {
       if (event.matches && menuButton) setOpen(menuButton, false);
     });
+
+    header.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element) || !event.target.closest("a")) {
+        return;
+      }
+      toggles.forEach((button) => setOpen(button, false));
+    });
+
+    const sentinel = document.querySelector("[data-header-sentinel]");
+    if (sentinel) {
+      new IntersectionObserver(([entry]) => {
+        header.toggleAttribute(
+          "data-scrolled",
+          !(entry?.isIntersecting ?? true),
+        );
+      }).observe(sentinel);
+    }
   }
 </script>
