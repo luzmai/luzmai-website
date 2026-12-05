@@ -1,7 +1,8 @@
 ---
 /*
  * The home page, in the language of its URL: src/pages/index.astro and src/pages/en/index.astro
- * both render it. The Inicio artboard (design/canvas/Home.dc.html), top to bottom: the hero and its
+ * both render it, and so does src/pages/home.astro, an alias whose canonical is the home page in
+ * its language. The Inicio artboard (design/canvas/Home.dc.html), top to bottom: the hero and its
  * video carousel, the two products, the plans band, and the story.
  */
 import hero1Mp4 from "../../assets/media/hero-01-work.mp4";
@@ -84,7 +85,12 @@ const bookings = [
 const assistant = copy.products.assistant;
 ---
 
-<BaseLayout title={copy.title}>
+<BaseLayout
+  title={copy.meta.title}
+  description={copy.meta.description}
+  image="home"
+  canonical={links.home}
+>
   <section class="px-gutter">
     <div class="mx-auto grid max-w-page gap-12 pt-8 pb-section lg:grid-cols-[4fr_7fr] lg:items-end lg:gap-16 lg:pb-30">
       <div class="flex min-w-0 flex-col items-start gap-6 lg:items-end lg:text-right">

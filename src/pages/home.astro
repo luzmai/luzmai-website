@@ -1,0 +1,11 @@
+---
+/*
+ * /home, an alias of the home page: the same page, so the home page stays reachable when a rule in
+ * front of the site sends a signed-in visitor at / to the app. Its canonical is https://luzmai.com/;
+ * it has no hreflang of its own and is not in the sitemap (src/components/Seo.astro,
+ * astro.config.ts). There is no /en/home: that rule sends only /, so /en stays reachable.
+ */
+import Home from "../components/pages/Home.astro";
+---
+
+<Home />

@@ -50,14 +50,14 @@ Once the pull request is open, `/web-pr-review <number> --comment` runs the inde
 
 ## Checks
 
-| Command                | Runs in CI                                                                                                                                       |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `pnpm check`           | yes                                                                                                                                              |
-| `pnpm lint`            | yes                                                                                                                                              |
-| `pnpm build`           | yes                                                                                                                                              |
-| `pnpm check:built`     | yes, after the build: languages and `hreflang`; the analytics beacon, in the default build, production, and production with the beacon forced on |
-| `pnpm test`            | yes                                                                                                                                              |
-| `pnpm check:reference` | no: it needs `CLAUDE.local.md`; run it locally                                                                                                   |
+| Command                | Runs in CI                                                                                                                                                                                                                        |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm check`           | yes                                                                                                                                                                                                                               |
+| `pnpm lint`            | yes                                                                                                                                                                                                                               |
+| `pnpm build`           | yes                                                                                                                                                                                                                               |
+| `pnpm check:built`     | yes, after the build: languages, canonicals and `hreflang`; the analytics beacon, in the default build, production, and production with the beacon forced on; the sitemap, the JSON-LD and the Open Graph images (`tests/built/`) |
+| `pnpm test`            | yes                                                                                                                                                                                                                               |
+| `pnpm check:reference` | no: it needs `CLAUDE.local.md`; run it locally                                                                                                                                                                                    |
 
 A change to a page or a component adds screenshots at 1440 and 390 (Playwright MCP) next to the artboard, and Lighthouse scores.
 

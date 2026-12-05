@@ -22,7 +22,11 @@ const copy = about[lang];
 const links = localizedLinks(lang);
 ---
 
-<BaseLayout title={copy.title}>
+<BaseLayout
+  title={copy.meta.title}
+  description={copy.meta.description}
+  image="about"
+>
   <section class="px-gutter pt-16 pb-section">
     <div class="mx-auto flex max-w-page flex-col gap-6">
       <Eyebrow>{copy.eyebrow}</Eyebrow>

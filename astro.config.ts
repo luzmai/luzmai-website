@@ -4,8 +4,13 @@ import { defineConfig, fontProviders } from "astro/config";
 import { analyticsEnabled, beaconOrigin, reportOrigin } from "./src/analytics";
 import { defaultLang, langs } from "./src/i18n/routing";
 
+const site = "https://luzmai.com";
+const notInSitemap = new Set(
+  ["/styleguide", "/home"].map((path) => new URL(path, site).href),
+);
+
 export default defineConfig({
-  site: "https://luzmai.com",
+  site,
   output: "static",
   trailingSlash: "never",
   build: {
@@ -36,6 +41,8 @@ export default defineConfig({
       subsets: ["latin"],
       fallbacks: ["sans-serif"],
       display: "swap",
+      // Browsers take the WOFF2. The WOFF is for the Open Graph images: satori reads WOFF and not
+      // WOFF2 (src/pages/og/[image].png.ts).
       formats: ["woff2", "woff"],
     },
   ],
@@ -67,7 +74,28 @@ export default defineConfig({
   markdown: {
     syntaxHighlight: false,
   },
-  integrations: [sitemap({ i18n: { defaultLocale: defaultLang, locales: { es: "es", en: "en" } } })],
+  // The 8 indexable pages, each with its Spanish and English versions and x-default (Spanish), as
+  // their hreflang tags name them. Out: the styleguide (noindex) and /home, an alias of the home
+  // page. The 404 pages are left out by the integration itself.
+  integrations: [
+    sitemap({
+      filter: (page) => !notInSitemap.has(page),
+      i18n: {
+        defaultLocale: defaultLang,
+        locales: Object.fromEntries(langs.map((lang) => [lang, lang])),
+      },
+      serialize: (item) => {
+        const links = item.links ?? [];
+        const spanish = links.find((link) => link.lang === defaultLang);
+        if (!spanish) return item;
+        return {
+          ...item,
+          links: [...links, { lang: "x-default", url: spanish.url }],
+        };
+      },
+      namespaces: { news: false, image: false, video: false },
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

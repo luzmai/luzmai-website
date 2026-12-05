@@ -3,11 +3,15 @@
  * Checks the languages of the built site in dist/ (run after `pnpm build`). Every indexable page:
  *
  * - has <html lang> of its path: "en" under /en, "es" elsewhere;
+ * - has a canonical URL: itself, absolute on https://luzmai.com;
  * - names itself, its other language, and x-default (Spanish) in hreflang, with absolute URLs on
  *   https://luzmai.com and no trailing slash;
  * - is named back by its other language, with the same three links (reciprocal);
  * - has a language switch (`data-lang-switch`) that links to the other language's page. Other
  *   links may carry hreflang too (a legal text only in Spanish); they are not the switch.
+ *
+ * An alias (/home) is a page whose canonical is another page. It is not checked for alternates:
+ * it must have none, and its canonical must be a built indexable page that is not an alias.
  *
  * A noindex page (the styleguide, the 404s) has no alternates and no switch. No dependency: the
  * tags are Astro's own output, so a regular expression reads them.
@@ -60,10 +64,14 @@ const pages = new Map(
     const switches = [...html.matchAll(/<a\s[^>]*data-lang-switch[^>]*>/g)].map(
       ([tag]) => attributes(tag),
     );
+    const canonical = [...html.matchAll(/<link\s[^>]*rel="canonical"[^>]*>/g)]
+      .map(([tag]) => attributes(tag).href)
+      .at(0);
     return [
       pathOf(file),
       {
         lang: /<html[^>]*\slang="([^"]*)"/.exec(html)?.[1],
+        canonical,
         noindex: /<meta\s[^>]*name="robots"[^>]*content="[^"]*noindex/.test(
           html,
         ),
@@ -88,6 +96,24 @@ for (const [path, page] of pages) {
       fail(path, "noindex but has hreflang alternates");
     if (page.switches.length > 0)
       fail(path, "noindex but has a language switch");
+    continue;
+  }
+
+  if (!page.canonical) {
+    fail(path, "has no canonical");
+    continue;
+  }
+  if (page.canonical !== urlOf(path)) {
+    const target = page.canonical.startsWith(`${site}/`)
+      ? pages.get(page.canonical.slice(site.length) || "/")
+      : undefined;
+    if (Object.keys(page.alternates).length > 0)
+      fail(
+        path,
+        `is an alias of ${page.canonical} but has hreflang alternates`,
+      );
+    if (!target || target.noindex || target.canonical !== page.canonical)
+      fail(path, `canonical ${page.canonical} is not a built indexable page`);
     continue;
   }
 

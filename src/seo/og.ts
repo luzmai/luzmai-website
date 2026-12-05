@@ -27,13 +27,20 @@ export function ogCard(page: OgPage, lang: Lang): OgCard {
     case "home":
       return { headline: home[lang].hero.title };
     case "business":
-      return { eyebrow: ui[lang].business, headline: business[lang].hero.title };
+      return {
+        eyebrow: ui[lang].business,
+        headline: business[lang].hero.title,
+      };
     case "assistant":
-      return { eyebrow: assistant[lang].eyebrow, headline: assistant[lang].heading };
+      return {
+        eyebrow: assistant[lang].eyebrow,
+        headline: assistant[lang].heading,
+      };
     case "about":
       return { eyebrow: about[lang].eyebrow, headline: about[lang].heading };
   }
 }
 
 /** The image's path on the site: /og/business-en.png. */
-export const ogImagePath = (page: OgPage, lang: Lang) => `/og/${page}-${lang}.png`;
+export const ogImagePath = (page: OgPage, lang: Lang) =>
+  `/og/${page}-${lang}.png`;

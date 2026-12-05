@@ -4,7 +4,13 @@
  * (.rulesync/rules/seo.md): the organization on every page, and Luzmai Business with its two
  * priced plans on /business. No `sameAs` until Luzmai has real profiles, no rating, no review.
  */
-import type { Graph, Offer, Organization, SoftwareApplication } from "schema-dts";
+import type {
+  Graph,
+  Offer,
+  Organization,
+  SoftwareApplication,
+  Thing,
+} from "schema-dts";
 import type { Lang } from "../i18n/routing";
 import plans, { planNames, planPrices } from "../i18n/sections/plans";
 import { ui } from "../i18n/ui";
@@ -80,6 +86,6 @@ export function softwareApplication(
 }
 
 /** Every node of a page in one script, the Organization first. */
-export function graph(nodes: Array<Organization | SoftwareApplication>): Graph {
+export function graph(nodes: Thing[]): Graph {
   return { "@context": "https://schema.org", "@graph": nodes };
 }

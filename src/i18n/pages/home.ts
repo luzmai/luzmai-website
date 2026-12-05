@@ -5,7 +5,9 @@
  * tests/i18n-dictionaries.test.ts reads every file in this folder and checks that both languages
  * hold the same keys, the same list lengths, and no empty string.
  *
- * A page reads its language's half: `home[lang].title`.
+ * A page reads its language's half: `home[lang].hero.title`. `meta` is the page's <title> and meta
+ * description (src/components/Seo.astro): written only from the page's own approved sentences,
+ * within docs/claims-and-words.md, and 120 to 160 characters (tests/seo-meta.test.ts).
  *
  * Do not write `as const` on `es`: `en: typeof es` would then demand the Spanish strings
  * themselves. An indexable page ships in Spanish and English in the same pull request;

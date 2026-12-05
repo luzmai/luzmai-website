@@ -25,7 +25,7 @@ The approved design of luzmai.com is a Claude Design canvas. It is private; the 
 
 The canvas names the about page "Nosotros"; the site's route is English, `/about`. Routes, code, and file names stay English.
 
-The favicon is the logo's "ai" with its three dots (50 %, 75 % and 100 %) in rose, drawn from the canonical logo paths. It was approved on 2026-12-05, and the Logo artboard marks it approved. `public/favicon.svg` is the source. `pnpm icons` (`scripts/icons.mjs`, with sharp) builds `public/favicon.ico` (32×32, transparent) and `public/apple-touch-icon.png` (180×180, on paper) from it; commit the outputs after a change to the SVG.
+The favicon is the logo's "ai" with its three dots (50 %, 75 % and 100 %) in rose, drawn from the canonical logo paths. It was approved on 2026-12-05, and the Logo artboard marks it approved. `public/favicon.svg` is the source. `pnpm icons` (`scripts/icons.mjs`, with sharp) builds `public/favicon.ico` (32×32, transparent), and `public/apple-touch-icon.png` (180×180) and the web app manifest's `public/icon-192.png` and `public/icon-512.png`, on paper, from it; and `public/logo.png` (600 px wide, transparent), the JSON-LD's logo, from `assets/logo-rose.svg`. Commit the outputs after a change to either SVG.
 
 ## The rule
 
