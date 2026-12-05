@@ -61,7 +61,7 @@ const en: typeof es = {
     photoAlt: "Luz María in the doorway of her house, wearing an apron",
     statement:
       "Luzmai is named after my maternal grandmother, Luz María. A hardworking, brave woman. Mother, wife, daughter, sister, and entrepreneur.",
-    body: "She was a great baker, and her cakes were the best. Shopkeeper, homemaker, always at the service of others.",
+    body: "She was a great baker, and her cakes were the best. Merchant, homemaker, always at the service of others.",
     signature: "Mario, founder of Luzmai",
   },
   story: {
@@ -73,11 +73,11 @@ const en: typeof es = {
       },
       {
         title: "The Sunday table",
-        text: "Life was not easy. She faced hardship, sacrifice, and personal sorrow. Yet every difficulty made her stronger. With perseverance, she kept her family going and built a home that never lacked love or food. On Sundays the house would often fill with children and grandchildren, all around her table, sharing chicken and rice, a cake, or a pot of beef stew made with the same warmth she was known for. At those gatherings, Luz María fed not only the body but also the soul of those around her.",
+        text: "Life was not easy. She faced hardship, sacrifice, and personal sorrow. Yet every difficulty made her stronger. With perseverance, she provided for her family and built a home that never lacked love or food. On Sundays the house would often fill with children and grandchildren, all around her table, sharing chicken and rice, a cake, or a pot of beef stew made with the same warmth she was known for. At those gatherings, Luz María fed not only the body but also the soul of those around her.",
       },
       {
         title: "Giving without expecting",
-        text: "Beyond the kitchen, she left an example of humanity and fairness. She inherited land, but chose to share it among her siblings so that they would all have the same. She did not keep for herself; she shared generously. She was a woman who gave without expecting anything in return, convinced that what mattered in life was to serve and to leave a mark through acts of love.",
+        text: "Beyond the kitchen, she left an example of humanity and justice. She inherited land, but chose to share it among her siblings so that they would all have the same. She did not keep for herself; she shared generously. She was a woman who gave without expecting anything in return, convinced that what mattered in life was to serve and to leave a mark through acts of love.",
       },
       {
         title: "The light that remains",
