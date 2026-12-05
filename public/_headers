@@ -1,0 +1,17 @@
+# Headers for every static asset response. Rules apply in file order; a header set by two rules
+# is comma-joined, so a narrower rule detaches it first with "! Name". See docs/deploy.md.
+
+/*
+  Cache-Control: public, max-age=0, must-revalidate
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), autoplay=(self), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=()
+  Content-Security-Policy: frame-ancestors 'none'
+
+/_astro/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+https://:worker.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
