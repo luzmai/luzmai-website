@@ -31,10 +31,10 @@ CI (`.github/workflows/ci.yml`) runs `check`, `lint` and `build` on every pull r
 pnpm preview:worker # builds, then serves dist/ with Wrangler at http://localhost:8787
 ```
 
-`wrangler.jsonc` declares the Worker `luzmai-website`. It has no Worker script: Cloudflare serves `dist/` as static assets, answers a missing path with `dist/404.html` and status 404, and resolves `/about` and `/about/` to the built HTML. A server adapter is added only when a page needs on-demand rendering.
+`wrangler.jsonc` declares the Worker `luzmai-website`. It has no Worker script: Cloudflare serves `dist/` as static assets, answers a missing path with `dist/404.html` and status 404, and serves URLs without a trailing slash: Astro builds `/about` as `dist/about.html`, and `/about/` redirects to `/about`. A server adapter is added only when a page needs on-demand rendering.
 
 Deploying and DNS are not set up in this repository yet.
 
 ## Design
 
-The design is a Claude Design canvas (an artifact). A snapshot of it will live in `design/`.
+The design source is a private Claude Design canvas, linked from the Linear issue LUZWEB-4. A snapshot of it will live in `design/` (LUZWEB-4).
