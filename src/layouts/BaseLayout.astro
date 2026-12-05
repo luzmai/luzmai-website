@@ -6,9 +6,6 @@
  * The language is the URL's. An indexable page names its Spanish and English versions, and
  * x-default (Spanish), with absolute URLs, and the header and the footer link to the other one.
  * A page out of search (the styleguide) is Spanish only: no alternates and no language switch.
- *
- * A production build ends the body with the Cloudflare Web Analytics beacon (src/analytics.ts).
- * It is `is:inline` so Astro leaves the external script as written instead of bundling it.
  */
 import { Font } from "astro:assets";
 import { analyticsEnabled, analyticsToken, beaconSrc } from "../analytics";
@@ -79,6 +76,8 @@ const alternates = noindex
       <slot />
     </main>
     <Footer lang={lang} alternate={alternate} />
+    {/* The Cloudflare Web Analytics beacon, in a production build only (src/analytics.ts).
+        is:inline, so Astro leaves the external script as written instead of bundling it. */}
     {analyticsEnabled && (
       <script
         is:inline
