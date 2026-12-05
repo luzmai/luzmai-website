@@ -1,0 +1,123 @@
+---
+/*
+ * The about page, in the language of its URL: src/pages/about.astro and src/pages/en/about.astro
+ * both render it. Layout from design/canvas/Nosotros.dc.html; values from the tokens.
+ */
+import { Picture } from "astro:assets";
+import webm from "../../assets/media/about-closing.webm";
+import mp4 from "../../assets/media/about-closing.mp4";
+import avif from "../../assets/media/about-closing-poster.avif";
+import jpg from "../../assets/media/about-closing-poster.jpg";
+import luzMaria from "../../assets/media/luz-maria.jpg";
+import about from "../../i18n/pages/about";
+import { langFromPath } from "../../i18n/routing";
+import { localizedLinks } from "../../i18n/ui";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../Button.astro";
+import Eyebrow from "../Eyebrow.astro";
+import Video from "../media/Video.astro";
+
+const lang = langFromPath(Astro.url.pathname);
+const copy = about[lang];
+const links = localizedLinks(lang);
+---
+
+<BaseLayout title={copy.title}>
+  <section class="px-gutter pt-16 pb-section">
+    <div class="mx-auto flex max-w-page flex-col gap-6">
+      <Eyebrow>{copy.eyebrow}</Eyebrow>
+      <h1 class="max-w-5xl text-display-xl">{copy.heading}</h1>
+      <p class="max-w-xl text-lead text-slate">{copy.lead}</p>
+    </div>
+  </section>
+
+  <section class="px-gutter pb-section">
+    <div class="mx-auto grid max-w-page items-end gap-12 lg:grid-cols-2 lg:gap-x-20">
+      {/* The page's largest paint on a phone and on a wide screen, so it loads first. */}
+      <Picture
+        src={luzMaria}
+        alt={copy.founder.photoAlt}
+        formats={["avif", "webp"]}
+        widths={[320, 480, 640, 800]}
+        sizes="(min-width: 1264px) 560px, (min-width: 1024px) calc((100vw - 9rem) / 2), calc(100vw - 4rem)"
+        priority
+        class="aspect-4/5 max-h-160 w-full rounded-media object-cover object-[50%_30%]"
+      />
+      <div class="flex flex-col gap-6">
+        <p class="text-statement text-ink">{copy.founder.statement}</p>
+        <p class="text-lead text-slate">{copy.founder.body}</p>
+        <p class="text-body font-medium text-ink">{copy.founder.signature}</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="story-heading" class="bg-mist px-gutter py-section">
+    <div class="mx-auto flex max-w-text flex-col gap-16">
+      <h2 id="story-heading" class="text-title text-ink">
+        {copy.story.heading}
+      </h2>
+      {copy.story.chapters.map((chapter, index) => (
+        <article class="flex flex-col gap-4">
+          <h3 class="flex items-center gap-3">
+            <span class="text-small font-medium text-slate">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span class="text-label text-ink uppercase">{chapter.title}</span>
+          </h3>
+          <p class="text-lead text-ink">{chapter.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-navy px-gutter py-section text-paper" data-surface="dark">
+    <div class="mx-auto flex max-w-page flex-col gap-8">
+      <svg
+        viewBox="0 0 88 24"
+        class="h-6 w-22 text-rose"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <circle
+          cx="12"
+          cy="12"
+          r="10"
+          fill="currentColor"
+          fill-opacity="0.5"
+        ></circle>
+        <circle
+          cx="44"
+          cy="12"
+          r="10"
+          fill="currentColor"
+          fill-opacity="0.75"
+        ></circle>
+        <circle cx="76" cy="12" r="10" fill="currentColor"></circle>
+      </svg>
+      <blockquote class="max-w-5xl text-display">{copy.quote.text}</blockquote>
+      <p class="max-w-text text-lead text-mist">{copy.quote.body}</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="closing-heading" class="px-gutter py-section">
+    <div class="mx-auto flex max-w-page flex-col items-center justify-center gap-12 lg:flex-row lg:gap-20">
+      <Video
+        webm={webm}
+        mp4={mp4}
+        poster={{ avif, jpg }}
+        pauseLabel={copy.closing.pauseVideo}
+        playLabel={copy.closing.playVideo}
+        class="aspect-16/11 w-full max-w-120 rounded-media bg-mist"
+      />
+      <div class="flex w-full max-w-120 flex-col items-start gap-4">
+        <h2 id="closing-heading" class="text-title text-ink">
+          {copy.closing.heading}
+        </h2>
+        <p class="text-lead text-slate">{copy.closing.body}</p>
+        <div class="pt-4">
+          <Button href={links.signUp}>{copy.closing.cta}</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
