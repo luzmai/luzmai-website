@@ -1,0 +1,11 @@
+{
+  "$schema": "https://github.com/dyoshikawa/rulesync/releases/latest/download/config-schema.json",
+  "targets": ["claudecode", "cursor"],
+  "features": ["rules", "commands", "skills", "mcp"],
+  "outputRoots": ["."],
+  // Off on purpose: rulesync's delete clears every file it could own in .claude/ and .cursor/,
+  // which removes OpenSpec's /opsx:* commands, the stack-skill links, and the local CLAUDE.local.md.
+  "delete": false,
+  "verbose": false,
+  "global": false,
+}
