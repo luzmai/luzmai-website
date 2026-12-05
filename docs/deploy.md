@@ -144,7 +144,7 @@ Current DNS on the luzmai.com zone: the apex `luzmai.com` is a proxied CNAME to 
    Then record it in `wrangler.jsonc` (`routes: [{ "pattern": "luzmai.com", "custom_domain": true }]`) so the next deploy keeps it, and delete the Route from step 3.
 
 5. **www.** Replace the `www` CNAME to Azure with a proxied record (`CNAME www luzmai.com`, proxied), and add one Single Redirect: request URL `http*://www.luzmai.com/*`, target `https://luzmai.com/${2}`, 301, preserve query string.
-6. **Legal paths.** Zone redirect rules (or `_redirects` lines in this repository; pick one) send `/terms`, `/privacy`, `/subprocessors` and their sub-paths to the same path on `https://app.luzmai.com`, 301, query string kept. If production is not live at cutover, they point to the current legal pages and the issue records it.
+6. **Legal paths.** Zone redirect rules (or `_redirects` lines in this repository; pick one) send `/terms`, `/privacy`, `/subprocessors` and their sub-paths to the same path on `https://app.luzmai.com`, 301, query string kept. If production is not live at cutover, they point to the current legal pages and the issue records it. Then lift the link check's exclusion of the three paths in `lychee.toml` (its comment says how).
 7. **luzmai.ai.** A proxied apex record and a Single Redirect to `https://luzmai.com/assistant` (301). Mail records that refuse all mail: `MX 0 .`, `TXT v=spf1 -all`, `_dmarc TXT v=DMARC1; p=reject`.
 8. **Verify.** `curl -sI https://luzmai.com/ https://www.luzmai.com/ https://luzmai.com/terms https://luzmai.ai/`. Search Console still verifies (its DNS TXT record is untouched).
 9. **Retire Azure.** After a week without traffic to Azure, delete the Azure Static Web App and the repository secret that deployed it.

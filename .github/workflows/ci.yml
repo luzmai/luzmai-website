@@ -85,11 +85,40 @@ jobs:
           WORKERS_CI_BRANCH: main
           LUZMAI_ANALYTICS_LIVE: "1"
 
+  # Every link, fragment and asset in the built site, and every external link. The exclusions and
+  # why each one ends are in lychee.toml; the two absolute paths it needs are passed here.
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # The production build, as Workers Builds makes it on main.
+      - run: pnpm build
+        env:
+          WORKERS_CI_BRANCH: main
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          lycheeVersion: v0.24.2
+          args: >-
+            --config lychee.toml
+            --no-progress
+            --root-dir ${{ github.workspace }}/dist
+            --remap '^https://luzmai\.com/?(.*)$ file://${{ github.workspace }}/dist/$1'
+            dist
+
   # Branch protection requires this one check. It fails unless every job above succeeded,
   # including when one of them was skipped or cancelled.
   required:
     if: always()
-    needs: [check, lint, test, build]
+    needs: [check, lint, test, build, links]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
