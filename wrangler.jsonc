@@ -8,4 +8,7 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
   },
+  // `wrangler preview` (Workers Builds on every branch) refuses to run without this block. The site
+  // has no bindings, so a Preview needs nothing beyond what production has.
+  "previews": {},
 }
