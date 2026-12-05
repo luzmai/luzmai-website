@@ -13,7 +13,9 @@
     "preview:worker": "astro build && wrangler dev",
     "check": "astro check",
     "lint": "prettier --check . && eslint .",
+    "test": "vitest run",
     "format": "prettier --write .",
+    "design": "node design/serve.mjs",
     "astro": "astro"
   },
   "packageManager": "pnpm@12.26.0",
@@ -33,6 +35,7 @@
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2",
     "wrangler": "^4.171.0"
   }
 }
