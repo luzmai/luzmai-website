@@ -1,0 +1,95 @@
+---
+// A decorative, silent, looping video over its poster. docs/media.md has the rules it follows.
+import type { ImageMetadata } from "astro";
+
+type Props = {
+  webm: string;
+  mp4: string;
+  poster: { avif: ImageMetadata; jpg: ImageMetadata };
+  /** Only the first hero: preloads the video and fetches the poster first. */
+  eager?: boolean;
+  /** Plays while on screen. Off for a parent that starts and stops it, such as a carousel. */
+  autoplay?: boolean;
+  class?: string;
+};
+
+const {
+  webm,
+  mp4,
+  poster,
+  eager = false,
+  autoplay = true,
+  class: className,
+} = Astro.props;
+const { width, height } = poster.jpg;
+// With reduced motion no source matches, so even the eager video downloads nothing.
+const motion = "(prefers-reduced-motion: no-preference)";
+---
+
+<div class:list={["relative overflow-hidden", className]} aria-hidden="true">
+  {/* The poster is a <picture> under the video, not the poster attribute: it gets AVIF, a fetch priority, and stays when motion is reduced. */}
+  <picture>
+    <source srcset={poster.avif.src} type="image/avif" />
+    <img
+      src={poster.jpg.src}
+      width={width}
+      height={height}
+      alt=""
+      loading={eager ? "eager" : "lazy"}
+      fetchpriority={eager ? "high" : "auto"}
+      decoding="async"
+      class="block size-full object-cover"
+    />
+  </picture>
+  <video
+    class="absolute inset-0 size-full object-cover motion-reduce:hidden"
+    width={width}
+    height={height}
+    muted
+    playsinline
+    loop
+    preload={eager ? "auto" : "none"}
+    data-media-video
+    data-autoplay={autoplay ? "" : undefined}
+  >
+    <source src={webm} type='video/webm; codecs="vp9"' media={motion} />
+    <source src={mp4} type="video/mp4" media={motion} />
+  </video>
+</div>
+
+<script>
+  const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+  const all = document.querySelectorAll<HTMLVideoElement>(
+    "video[data-media-video]",
+  );
+  const autoplaying = [...all].filter((video) => "autoplay" in video.dataset);
+  const onScreen = new WeakSet<HTMLVideoElement>();
+
+  function sync(video: HTMLVideoElement) {
+    if (motion.matches && onScreen.has(video)) {
+      // Refused when the browser blocks autoplay (Low Power Mode, data saver): the poster stays.
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!(target instanceof HTMLVideoElement)) continue;
+      if (isIntersecting) onScreen.add(target);
+      else onScreen.delete(target);
+      sync(target);
+    }
+  });
+
+  for (const video of autoplaying) observer.observe(video);
+  motion.addEventListener("change", () => {
+    // A page opened with reduced motion chose no source; choose again now that one matches.
+    for (const video of all) {
+      if (motion.matches && video.networkState === video.NETWORK_NO_SOURCE)
+        video.load();
+    }
+    autoplaying.forEach(sync);
+  });
+</script>

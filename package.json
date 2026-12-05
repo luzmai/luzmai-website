@@ -17,6 +17,7 @@
     "format": "prettier --write .",
     "design": "node design/serve.mjs",
     "icons": "node scripts/icons.mjs",
+    "media": "bash scripts/media/build.sh",
     "astro": "astro"
   },
   "packageManager": "pnpm@12.26.0",
