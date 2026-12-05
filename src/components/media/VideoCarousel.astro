@@ -4,7 +4,7 @@
  * that crossfade every 6 s, a dot button for each, and one pause button (WCAG 2.2.2).
  *
  * The dots are 6 px, close together, on a translucent navy pill that only wraps them. Each dot's
- * target is 24 px with a mouse (WCAG 2.5.8). On touch (pointer: coarse) each target is 44 px tall
+ * target is 24 px with a mouse (WCAG 2.5.8). Wherever a touch screen is present (any-pointer: coarse) each target is 44 px tall
  * through its ::after, and as wide as the 24 px between the dots, so the pill does not grow. A dot at rest is
  * paper at 50 %: at least 3:1 against the pill over the brightest or the darkest frame. CSS does the
  * fade; the script below only says which slide is current and plays its video. Keyboard focus
@@ -74,7 +74,7 @@ const { slides, labels, class: className } = Astro.props;
           aria-label={name}
           aria-current={index === 0 ? "true" : "false"}
           data-dot
-          class="group relative grid h-6 w-6 cursor-pointer place-items-center rounded-full pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-2.5"
+          class="group relative grid h-6 w-6 cursor-pointer place-items-center rounded-full any-pointer-coarse:after:absolute any-pointer-coarse:after:inset-x-0 any-pointer-coarse:after:-inset-y-2.5"
         >
           <span class="block size-1.5 rounded-full bg-paper/50 transition-[width] duration-300 group-aria-[current=true]:w-4.5 group-aria-[current=true]:bg-paper" />
         </button>

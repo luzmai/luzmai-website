@@ -5,7 +5,7 @@
  * copyright. The logo here does not move; it links to the home page, named as the header's logo
  * link is.
  *
- * A row is 32 px tall with a mouse and 44 px on a touch screen (pointer: coarse): WCAG 2.5.8 asks
+ * A row is 32 px tall with a mouse and 44 px wherever a touch screen is present (any-pointer: coarse, touchscreen laptops too): WCAG 2.5.8 asks
  * for 24 px, and a finger gets the site's 44.
  */
 import type { Lang } from "../i18n/routing";
@@ -36,7 +36,7 @@ const columns = [
 ];
 
 const linkClass =
-  "-mx-2 inline-flex min-h-8 items-center rounded-control px-2 hover:text-paper pointer-coarse:min-h-11";
+  "-mx-2 inline-flex min-h-8 items-center rounded-control px-2 hover:text-paper any-pointer-coarse:min-h-11";
 ---
 
 <footer data-surface="dark" class="bg-navy px-gutter text-small text-mist">
