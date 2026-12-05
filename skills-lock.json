@@ -1,0 +1,68 @@
+{
+  "version": 2,
+  "skills": {
+    "accessibility": {
+      "source": "addyosmani/web-quality-skills",
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "path": "skills/accessibility",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "files": {
+        "SKILL.md": "267fb2a0707d6142f2871f22688203a42ba21291a2aa200fb740936e41362b5d",
+        "references/A11Y-PATTERNS.md": "f10e238dd4dd3c4f51134c2056bc02d3dd4f8fb6ccc9145c2c1ba7aab4d58140",
+        "references/WCAG.md": "16683e025e3833d931c9d880645d98a448827f97e10189b6c8f12c832e7a2361"
+      }
+    },
+    "frontend-design": {
+      "source": "anthropics/skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "path": "skills/frontend-design",
+      "license": "Apache-2.0",
+      "licenseFile": "skills/frontend-design/LICENSE.txt",
+      "files": {
+        "LICENSE.txt": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "SKILL.md": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+      }
+    },
+    "seo": {
+      "source": "addyosmani/web-quality-skills",
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "path": "skills/seo",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "files": {
+        "SKILL.md": "57cd16566c2c706186b643644dec2884da89c42f296843364c65a40a4d566ae6",
+        "references/STRUCTURED-DATA.md": "3e03876f41d223c89dfdbc0a0fe3668454e5d8819aad5379f4541fbf0bd67e17"
+      }
+    },
+    "tailwind-css-patterns": {
+      "source": "giuseppe-trisciuoglio/developer-kit",
+      "commit": "fe73fb33a09ee6562eeec7415a3f9a3bcf795177",
+      "path": "plugins/developer-kit-typescript/skills/tailwind-css-patterns",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "files": {
+        "SKILL.md": "63984406824ef934b457d34db25a5892b5375a82e31845159e6e97179c5acf4c",
+        "references/accessibility.md": "8dfd355daaebbd0e4b4e5d14bb4d075b544574109ac5728e40bce85c367e3484",
+        "references/animations.md": "f8536e0b5bd06ff61b3bc27381c28d6573dc798229d896270bec4bb60a4efdd8",
+        "references/component-patterns.md": "399bf0deb97654ce6c1a82a664ba073f4bd047e96bc1a81558553b45a4f3f266",
+        "references/configuration.md": "078e9a22304220c8d9eef8d2976f101fd3126b242cc68107373dfe0745a30cfb",
+        "references/layout-patterns.md": "7603d205c67299882bfd45b6da489683d7317af9b5460d9c5dc3c1345d586209",
+        "references/performance.md": "c654b77217211855faa525b2a8ad30d3f756a92ac9e6aeb0206555e83a703c20",
+        "references/reference.md": "318614d8f96720a7805338ecf4954b15a280662a99915b96582c0fd45e771103",
+        "references/responsive-design.md": "9a14a771383126750706fe5781da18622e44337feaee6756915e06cd1282b230"
+      }
+    },
+    "web-perf": {
+      "source": "cloudflare/skills",
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "path": "skills/web-perf",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "files": {
+        "SKILL.md": "0160c9e7f1b73eb80347efd899a6082219d43bb9de30424667c8017628a48469",
+        "references/skill-feedback.md": "d9a25e839f2af5f0b92c4af0fb0d5e075befffc711653124440a4586d3695c7f"
+      }
+    }
+  }
+}

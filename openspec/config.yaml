@@ -1,0 +1,46 @@
+schema: spec-driven
+context: |
+  luzmai.com is the public website of Luzmai. It sells Luzmai Business (the app, in the luzmai-core
+  repository) and announces Luzmai Assistant. The site has no server code, no database, and no sign-in.
+  OpenSpec changes execute one Ready LUZWEB issue. They do not redefine the product.
+
+  Stack: Astro 7, fully prerendered (output "static"), TypeScript strict, Tailwind CSS v4. Package manager: pnpm.
+  Hosting: Cloudflare Workers static assets (wrangler.jsonc, Worker luzmai-website, no Worker script).
+  Routes: / , /business, /assistant, /about in Spanish at the root; English under /en/. No trailing slash.
+
+  Sources:
+  - design/: the snapshot of the design canvas. Reference for layout, hierarchy, and copy; values come from the tokens.
+  - docs/claims-and-words.md: what the site may claim. It wins over any page copy.
+  - luzmai-core docs/design/glossary.md: the words, in Spanish and English.
+  Spanish is the default and the source; the reader is addressed as usted; buttons are verb + noun with no article.
+  Every page meets WCAG 2.2 AA, honors reduced motion, and has 44 px targets.
+  Skill selection: openspec/references/agent-skills-routing.md. Only skills-lock.json keys.
+
+  Checks: pnpm check, pnpm lint, pnpm build, pnpm test (Vitest), pnpm check:reference.
+rules:
+  proposal:
+    - Include a clear Problem statement.
+    - State Outcome and Non-goals.
+    - Name the LUZWEB issue.
+  specs:
+    - Include explicit Acceptance Criteria.
+    - Prefer numbered FR/AC where applicable.
+    - A requirement on copy names both languages.
+  design:
+    - Include key tradeoffs and alternatives.
+    - "List the pieces the change builds (page, component, styling and tokens, copy, media, SEO, test, script). For each, name its row in the piece map of openspec/references/agent-skills-routing.md: sources, rules, and skills. Only skills-lock.json keys."
+  tasks:
+    - Break down work into small, checkable steps.
+    - "Each task names its piece-map row and its skills, for example `Skills: accessibility, tailwind-css-patterns (Component)`. A task with no row is not ready."
+    - Each task names its verification (pnpm check, pnpm lint, pnpm build, pnpm test, a screenshot at 1440 and 390, or Lighthouse).
+operations:
+  apply:
+    guidance:
+      - Read openspec/references/agent-skills-routing.md and recon-brief.md before the first task.
+      - "Before each task, load the row it names: read the sources and rules in that row, and each .agents/skills/<name>/SKILL.md not yet read this session. Never read a skill outside skills-lock.json."
+      - Before writing Astro code, read the Astro documentation for the installed major version.
+      - Run the task's verification before marking it complete. Stay inside the proposal scope.
+  archive:
+    guidance:
+      - Archive on the same branch and in the same pull request, after /opsx:verify, and after /opsx:sync when delta specs exist. Never open an archive-only pull request.
+      - Keep recon-brief.md in the archived change folder.
