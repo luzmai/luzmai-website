@@ -83,9 +83,9 @@ The story section SHALL show the story block with the photo of hands kneading do
 
 ### Requirement: FR-6 Quality
 
-The built page SHALL score, in Lighthouse, Performance 95 or more on mobile, and Accessibility, Best Practices, and SEO 100, with LCP under 2.5 s on the mobile profile, in both languages. axe SHALL report no violation at 1440, 390, and 320, with the carousel playing and paused. The console SHALL be clean.
+The built page SHALL score, in Lighthouse, Performance 95 or more on mobile, Accessibility and Best Practices 100, and SEO 100 apart from `meta-description`, which the SEO component of LUZWEB-12 owns, with LCP under 2.5 s on the mobile profile, in both languages. axe SHALL report no violation at 1440, 390, and 320, with the carousel playing and paused. The console SHALL be clean.
 
 #### Scenario: AC-12 Lighthouse
 
 - **WHEN** Lighthouse runs on the built page served by `wrangler dev`
-- **THEN** the scores and LCP meet the targets above, mobile and desktop, `/` and `/en`
+- **THEN** the scores and LCP meet the targets above, mobile and desktop, `/` and `/en`; SEO reads 91 for the missing meta description alone

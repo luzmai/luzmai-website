@@ -22,13 +22,11 @@ import "../styles/global.css";
 
 interface Props {
   title: string;
-  /** The meta description, from the page's dictionary. */
-  description?: string;
   /** Keeps the page out of search results. */
   noindex?: boolean;
 }
 
-const { title, description, noindex = false } = Astro.props;
+const { title, noindex = false } = Astro.props;
 const path = Astro.url.pathname;
 const lang = langFromPath(path);
 const t = useTranslations(lang);
@@ -59,7 +57,6 @@ const alternates = noindex
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    {description && <meta name="description" content={description} />}
     {noindex && <meta name="robots" content="noindex" />}
     {alternates.map(({ hreflang, href }) => (
       <link rel="alternate" hreflang={hreflang} href={href} />

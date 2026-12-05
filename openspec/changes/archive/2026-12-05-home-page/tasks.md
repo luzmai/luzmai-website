@@ -10,7 +10,7 @@
 
 - [x] 2.1 Build `src/components/media/VideoCarousel.astro`: stacked `Video` slides, dot buttons, pause button, the rotation script (design decisions 1–6). Row: Component; Motion and interaction; Media. Skills: accessibility, tailwind-css-patterns, frontend-design, web-perf. Verify: `pnpm check`; in the browser, rotation every 6 s, pause and resume, dot choice, reduced motion.
 - [x] 2.2 Build `src/components/sections/Plans.astro` from `PlanCard` and `PlanFootnotes`, id `plansAnchor[lang]`. Row: Component. Skills: accessibility, tailwind-css-patterns, frontend-design. Verify: `pnpm check`; `/#planes` and `/en#plans` land on it.
-- [x] 2.3 Add an optional image crop to `StoryBlock.astro` and an optional `description` to `BaseLayout.astro`, leaving other uses unchanged. Row: Component; Page or layout; SEO. Skills: accessibility, frontend-design, seo. Verify: `pnpm build`; `/styleguide` unchanged.
+- [x] 2.3 Add an optional image crop to `StoryBlock.astro`, leaving other uses unchanged. Row: Component. Skills: accessibility, frontend-design. Verify: `pnpm build`; `/styleguide` unchanged.
 
 - [x] 2.4 Make `ProductCard.astro` a block link (design decision 10) after axe reported `label-content-name-mismatch`. Row: Component. Skills: accessibility, tailwind-css-patterns, frontend-design. Verify: axe 0 violations on `/`, `/en`, `/styleguide`; one focus stop per card.
 
@@ -23,7 +23,7 @@
 
 - [x] 4.1 `pnpm check`, `pnpm lint`, `pnpm build`, `pnpm check:built`, `pnpm test`, `pnpm check:reference` exit 0.
 - [x] 4.2 axe with no violations on `/` and `/en` at 1440, 390, 320, playing and paused; keyboard pass; no reflow at 320; console clean. Row: Reading the design, and the visual check.
-- [x] 4.3 Lighthouse (mobile and desktop, `/` and `/en`) on `wrangler dev`: Performance ≥ 95 mobile, Accessibility, Best Practices, SEO 100, LCP < 2.5 s mobile; reports in the evidence folder. Row: Media. Skills: web-perf.
+- [x] 4.3 Lighthouse (mobile and desktop, `/` and `/en`) on `wrangler dev`: Performance ≥ 95 mobile, Accessibility and Best Practices 100, SEO 100 except `meta-description` (LUZWEB-12), LCP < 2.5 s mobile; reports in the evidence folder. Row: Media. Skills: web-perf.
 
 ## Workflow follow-up
 

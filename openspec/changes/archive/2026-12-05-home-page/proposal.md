@@ -13,7 +13,7 @@ The site's root shows a placeholder heading. The home page is the first page a b
 - A reusable plans section (`Plans.astro`, copy in `src/i18n/sections/plans.ts`) that the Business page will drop in unchanged. Its id is the plans anchor the header links to.
 - `localizedLinks().signUp` (`https://app.luzmai.com/sign-up`); every "Probar Luzmai" / "Try Luzmai" points to it.
 - The dictionary parity test also reads `src/i18n/sections/`.
-- `BaseLayout` takes an optional meta description; `StoryBlock` takes an optional image crop. Both optional, so other pages do not change.
+- `StoryBlock` takes an optional image crop, so other pages do not change. The meta description is LUZWEB-12's: the layout is not changed for it, and Lighthouse SEO reads 91 until then (`meta-description`).
 - `ProductCard` becomes a block link: the call is the link and covers the card, so the link's name is the words it shows (WCAG 2.5.3; axe `label-content-name-mismatch` failed on the card-as-link). Still one link and one focus stop per card.
 
 **Non-goals:** the SEO component, Open Graph images, and structured data (LUZWEB-12); the Business, Assistant, and About pages; any change to the canvas or the tokens; a Worker that answers `Range` requests (LUZWEB-13).
@@ -32,5 +32,5 @@ The site's root shows a placeholder heading. The home page is the first page a b
 ## Impact
 
 - New: `src/components/media/VideoCarousel.astro`, `src/components/sections/Plans.astro`, `src/i18n/sections/plans.ts`.
-- Changed: `src/components/pages/Home.astro`, `src/i18n/pages/home.ts`, `src/i18n/ui.ts`, `src/layouts/BaseLayout.astro`, `src/components/StoryBlock.astro`, `src/components/ProductCard.astro`, `tests/i18n-dictionaries.test.ts`, `docs/media.md`.
+- Changed: `src/components/pages/Home.astro`, `src/i18n/pages/home.ts`, `src/i18n/ui.ts`, `src/components/StoryBlock.astro`, `src/components/ProductCard.astro`, `tests/i18n-dictionaries.test.ts`, `docs/media.md`.
 - No dependency, no route change, no deploy or header change. The home page loads the first hero video (about 1 MB) and, once it plays, the next one.

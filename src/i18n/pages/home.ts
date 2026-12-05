@@ -19,9 +19,6 @@ import type { Lang } from "../routing";
 
 const es = {
   title: "Luzmai",
-  // docs/claims-and-words.md §1, the one description: a page may shorten it, never widen it.
-  description:
-    "Luzmai Business es una agenda: una herramienta en línea de agenda y reserva de citas para negocios que atienden con cita.",
   hero: {
     title: "Que su negocio le devuelva tiempo",
     lead: "Su agenda en línea, conectada a su herramienta de chat.",
@@ -76,8 +73,6 @@ const es = {
 
 const en: typeof es = {
   title: "Luzmai",
-  description:
-    "Luzmai Business is an online scheduling and booking tool for businesses that work by appointment.",
   hero: {
     title: "Let your business give you back your time",
     lead: "Your online schedule, connected to your chat tool.",
