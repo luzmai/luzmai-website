@@ -73,6 +73,11 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm check:built
+      # The production build, as Workers Builds makes it on main: the beacon is on
+      # (src/analytics.ts), and check:built expects it on every indexable page.
+      - run: pnpm build && pnpm check:built
+        env:
+          WORKERS_CI_BRANCH: main
 
   # Branch protection requires this one check. It fails unless every job above succeeded,
   # including when one of them was skipped or cancelled.

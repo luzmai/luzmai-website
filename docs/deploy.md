@@ -82,11 +82,24 @@ pnpm exec wrangler preview    # a Preview named after the current branch
 
 The rest of the CSP comes from Astro's `security.csp` in `astro.config.ts`: every page gets a `<meta http-equiv="content-security-policy">` with SHA-256 hashes of Astro's own scripts and styles, plus `default-src 'self'` and the directives listed there. Browsers enforce the header and the meta policy together. Consequences:
 
-- Cloudflare Web Analytics, whichever way the beacon is added (automatic injection or the manual snippet), needs `script-src https://static.cloudflareinsights.com` and `connect-src https://cloudflareinsights.com`. In `astro.config.ts`: `scriptDirective: { resources: ["'self'", "https://static.cloudflareinsights.com"] }` (`resources` replaces Astro's defaults, so `'self'` is listed again) and `"connect-src 'self' https://cloudflareinsights.com"` in `directives`. Any other external script or style is added the same way.
+- The production build allows the Web Analytics beacon (see [Analytics](#analytics)): `scriptDirective: { resources: ["'self'", "https://static.cloudflareinsights.com"] }` (`resources` replaces Astro's default, so `'self'` is listed again; Astro still adds its hashes) and `connect-src 'self' https://cloudflareinsights.com`. Any other build has neither. Any other external script or style is added the same way, and only with an issue that allows it (`.rulesync/rules/performance-media.md`).
 - Inline `style="…"` attributes are blocked. Avoid them. If one is ever unavoidable, the documented escape is `styleDirective: { resources: ["'self'", { resource: "'unsafe-inline'", kind: "attribute" }] }`, which allows style attributes only (`style-src-attr`) and keeps `<style>` elements hashed. Use it only if needed.
 - Shiki is off (`markdown.syntaxHighlight: false`): its inline styles break the CSP. Use Prism if code blocks are ever needed.
 - `<ClientRouter />` is not supported under Astro's CSP.
 - The CSP is not active in `astro dev`. Check it with `pnpm preview:worker`.
+
+## Analytics
+
+Cloudflare Web Analytics is the site's only measurement. No other tracker, pixel, tag manager, or cookie.
+
+- **What loads.** `BaseLayout` ends every page's body with Cloudflare's manual snippet: `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "…"}'>`. The token is the luzmai.com site in Web Analytics (`src/analytics.ts`); it is public, as every page that loads the beacon shows it. A manual snippet reports to `https://cloudflareinsights.com/cdn-cgi/rum`.
+- **Only production.** `src/analytics.ts` turns the beacon on when `WORKERS_CI_BRANCH` is `main`. Workers Builds sets that variable to the branch it builds, and `main` is the production branch ([Workers Builds](#workers-builds)). A branch preview, GitHub CI and a local `pnpm build` leave it unset or set to another branch: no beacon, and no Cloudflare origin in the CSP. If the production branch ever changes, this check changes with it.
+- **The CSP** of the production build allows the beacon and its report, and nothing else (see [Headers](#headers)).
+- **Cookieless.** Cloudflare: "Cloudflare Web Analytics does not use any client-side state, such as cookies or localStorage, to collect usage metrics", and "does not collect or use your visitors' personal data". It does not log query strings.
+- **Check it locally.** `WORKERS_CI_BRANCH=main pnpm build && WORKERS_CI_BRANCH=main pnpm check:built` builds production and checks it: one beacon on every indexable page, the site's token, the CSP origins. `pnpm exec wrangler dev` then serves it. CI runs the same pair after the default build, so both kinds of build are checked on every pull request.
+- **Not automatic setup.** The luzmai.com site in Web Analytics was created with automatic setup, which injects the beacon into every proxied HTML response of the zone (today, the old site on luzmai.com). On this site it would load a second beacon, and before the CSP allowed it, a blocked one. The cutover switches it to manual ([Cutover](#cutover-from-azure-not-done-yet), step 1).
+- **Until then, reports are refused.** While the site is in automatic setup, `https://cloudflareinsights.com/cdn-cgi/rum` answers the manual snippet's report with 404 and no CORS header (checked 2026-12-05, from a local production build served as luzmai.com). The browser logs that as a console error, on every page of the production build, and nothing is counted. So before the cutover, production on workers.dev measures nothing and its Lighthouse Best Practices is 96, not 100 (with that one request blocked, it is 100). After step 1 of the cutover, check that the report is accepted: in the browser's network panel on luzmai.com, the `POST` to `cloudflareinsights.com/cdn-cgi/rum` answers 2xx and the console is clean.
+- **Visitors in the EU.** The site was set to "Enable, excluding visitor data in the EU", which only stops the automatic injection for those visitors. The manual snippet is in the page, so it loads for every visitor, in the EU too.
 
 ## Rollback
 
@@ -106,6 +119,7 @@ Current DNS on the luzmai.com zone: the apex `luzmai.com` is a proxied CNAME to 
    - Scrape Shield > Email Address Obfuscation: **off**. It injects a `/cdn-cgi/` script into HTML, which the CSP blocks.
    - SSL/TLS > Edge Certificates > Always Use HTTPS: **on**.
    - Zone HSTS and the Managed Transform "Add security headers" stay off; `_headers` sends them.
+   - Analytics & Logs > Web Analytics > `luzmai.com` > Manage site: **Enable with JS Snippet installation** (manual), in place of automatic setup. The site loads its own beacon ([Analytics](#analytics)); left on, automatic setup would inject a second one. The setting is zone-wide: from then on Cloudflare injects no beacon on any proxied host of the zone. Today that is only the old site on `luzmai.com`: `test.luzmai.com` answers from Google's load balancer, not through Cloudflare's proxy, so nothing is injected there now. If `app.luzmai.com` or `test.luzmai.com` is ever proxied, it gets no beacon either; `luzmai-core` decides its own analytics. The site token does not change, so the site's beacon keeps reporting to the same Web Analytics site.
 2. **Check the Worker.** On the workers.dev URL: every page, the 404 page, the headers in [Headers](#headers), and the hero videos in Safari on iOS and macOS.
 3. **Bridge.** Add a Route `luzmai.com/*` to the Worker while the proxied Azure CNAME still exists. The Worker then answers every request at the edge and Azure is no longer reached. Check `curl -sI https://luzmai.com/` shows the Worker's headers and no `x-ms-*` headers.
 4. **Custom Domain.** A Custom Domain cannot be created while a CNAME exists on the name, so the apex CNAME to Azure is deleted and the Custom Domain attached back to back, in one script, then the Route is removed. Cloudflare creates the Custom Domain's DNS record and certificate. The gap is seconds, but a resolver that asks during it caches the NXDOMAIN for up to 1800 s (the zone's SOA negative TTL), so run it at a quiet hour.
@@ -132,7 +146,7 @@ Current DNS on the luzmai.com zone: the apex `luzmai.com` is a proxied CNAME to 
 5. **www.** Replace the `www` CNAME to Azure with a proxied record (`CNAME www luzmai.com`, proxied), and add one Single Redirect: request URL `http*://www.luzmai.com/*`, target `https://luzmai.com/${2}`, 301, preserve query string.
 6. **Legal paths.** Zone redirect rules (or `_redirects` lines in this repository; pick one) send `/terms`, `/privacy`, `/subprocessors` and their sub-paths to the same path on `https://app.luzmai.com`, 301, query string kept. If production is not live at cutover, they point to the current legal pages and the issue records it.
 7. **luzmai.ai.** A proxied apex record and a Single Redirect to `https://luzmai.com/assistant` (301). Mail records that refuse all mail: `MX 0 .`, `TXT v=spf1 -all`, `_dmarc TXT v=DMARC1; p=reject`.
-8. **Verify.** `curl -sI https://luzmai.com/ https://www.luzmai.com/ https://luzmai.com/terms https://luzmai.ai/`. Search Console still verifies (its DNS TXT record is untouched).
+8. **Verify.** `curl -sI https://luzmai.com/ https://www.luzmai.com/ https://luzmai.com/terms https://luzmai.ai/`. `curl -s https://luzmai.com/ | grep -c beacon.min.js` is `1`. Search Console still verifies (its DNS TXT record is untouched).
 9. **Retire Azure.** After a week without traffic to Azure, delete the Azure Static Web App and the repository secret that deployed it.
 
 Rollback during the cutover: before step 4, removing the Route alone sends traffic back to Azure. After step 4, detach the Custom Domain first (Settings > Domains & Routes, or `DELETE /accounts/{account_id}/workers/domains/{domain_id}`), which removes its DNS record, then re-create the apex CNAME to `orange-bay-004d7c80f.2.azurestaticapps.net`, proxied. The same 1800 s negative-cache window applies.
@@ -146,7 +160,7 @@ These are not stated in the documentation, or are inferred. Test each before rel
 3. The Route bridge serves an assets-only Worker on every path.
 4. Redirect rules fire before the Worker on its Custom Domain (`curl -sI https://luzmai.com/terms`).
 5. Security headers appear once on luzmai.com.
-6. Cloudflare Web Analytics injects its beacon on asset responses (`curl -s https://luzmai.com/ | grep beacon.min.js`); otherwise use manual mode. Either way, extend the CSP first (see [Headers](#headers)).
+6. With the Web Analytics site in manual setup, `cloudflareinsights.com/cdn-cgi/rum` accepts the beacon's report from luzmai.com (see [Analytics](#analytics): it refuses it while the site is in automatic setup).
 7. Workers Builds on a pull request from a fork of this public repository: whether it builds, and that it has no secrets to leak.
 
 ## Sources
@@ -161,4 +175,5 @@ These are not stated in the documentation, or are inferred. Test each before rel
 - Redirects: <https://developers.cloudflare.com/rules/url-forwarding/>, <https://developers.cloudflare.com/rules/url-forwarding/examples/redirect-www-to-root/>, <https://developers.cloudflare.com/ruleset-engine/reference/phases-list/>
 - HSTS: <https://developers.cloudflare.com/ssl/edge-certificates/additional-options/http-strict-transport-security/>
 - Astro CSP: <https://docs.astro.build/en/reference/configuration-reference/#securitycsp>
-- Web Analytics: <https://developers.cloudflare.com/web-analytics/get-started/>
+- Web Analytics: <https://developers.cloudflare.com/web-analytics/get-started/>, <https://developers.cloudflare.com/web-analytics/faq/> (the CSP, automatic and manual setup), <https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/> (where the beacon reports), <https://developers.cloudflare.com/web-analytics/about/> and <https://www.cloudflare.com/web-analytics/> (no cookies, no personal data)
+- Workers Builds build variables (`WORKERS_CI_BRANCH`): <https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#environment-variables>

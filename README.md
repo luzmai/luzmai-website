@@ -18,14 +18,14 @@ pnpm dev            # http://localhost:4321
 
 ```bash
 pnpm build          # writes dist/
-pnpm check:built    # after the build: <html lang>, hreflang and the language switch of every page
+pnpm check:built    # after the build: <html lang>, hreflang and the language switch; the analytics beacon
 pnpm check          # astro check (types and .astro diagnostics)
 pnpm lint           # Prettier check, then ESLint for .astro and .ts
 pnpm test           # Vitest: the design tokens agree with the design; the language helpers and dictionaries
 pnpm format         # Prettier write
 ```
 
-CI (`.github/workflows/ci.yml`) runs `check`, `lint`, `test` and `build` (then `check:built`) on every pull request and on `main`. The job `required` passes only when all of them pass; branch protection requires that single check.
+CI (`.github/workflows/ci.yml`) runs `check`, `lint`, `test` and `build` (then `check:built`) on every pull request and on `main`; the build job then builds production (`WORKERS_CI_BRANCH=main`, docs/deploy.md, Analytics) and checks it again. The job `required` passes only when all of them pass; branch protection requires that single check.
 
 ## Agents
 
