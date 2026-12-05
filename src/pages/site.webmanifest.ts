@@ -4,13 +4,14 @@
  * meta. Built here rather than written in public/, so the colors are read from the tokens.
  */
 import type { APIRoute } from "astro";
+import { ui } from "../i18n/ui";
 import { tokenColor } from "../seo/colors";
 
 export const GET: APIRoute = () =>
   new Response(
     JSON.stringify({
-      name: "Luzmai",
-      short_name: "Luzmai",
+      name: ui.es.logoName,
+      short_name: ui.es.logoName,
       start_url: "/",
       display: "browser",
       theme_color: tokenColor("paper"),
