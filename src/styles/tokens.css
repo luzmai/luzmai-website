@@ -58,12 +58,21 @@
   --container-page: 75rem;
   --container-text: 47.5rem;
 
-  /* Corners by size: controls, plan cards, media and product cards. rounded-full is the round one. */
+  /* Corners by size; no other value. rounded-full is the round one: a status, a dot, a carousel control. */
+  /* Buttons, fields, and the options of a menu. */
   --radius-control: 0.75rem;
+  /* A panel inside a card. */
+  --radius-panel: 1rem;
+  /* A chat bubble; the speaker's corner is the tail. */
+  --radius-bubble: 1.125rem;
+  /* The speaker's corner of a chat bubble. */
+  --radius-tail: 0.25rem;
+  /* Plan cards and the panel of a menu. */
   --radius-card: 1.5rem;
+  /* Photos, videos, and product cards. */
   --radius-media: 2rem;
 
-  /* The one shadow: the white card on mist. Navy at 14 % and ink at 16 %, held to the bottom edge. */
+  /* The one shadow: the white card on mist. Navy at 14 % and ink at 16 %, held to the bottom edge and pulled in 1 px. */
   --shadow-card:
     0 2px 5px -1px color-mix(in srgb, var(--color-navy) 14%, transparent),
     0 1px 3px -1px color-mix(in srgb, var(--color-ink) 16%, transparent);
