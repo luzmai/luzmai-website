@@ -57,6 +57,7 @@ Once the pull request is open, `/web-pr-review <number> --comment` runs the inde
 | `pnpm build`           | yes                                                                                                                                                                                                                               |
 | `pnpm check:built`     | yes, after the build: languages, canonicals and `hreflang`; the analytics beacon, in the default build, production, and production with the beacon forced on; the sitemap, the JSON-LD and the Open Graph images (`tests/built/`) |
 | `pnpm test`            | yes                                                                                                                                                                                                                               |
+| lychee over `dist/`    | yes, the `links` job, on the production build: every internal link, fragment and asset, and every external link; the exclusions and when each ends are in `lychee.toml`                                                           |
 | `pnpm check:reference` | no: it needs `CLAUDE.local.md`; run it locally                                                                                                                                                                                    |
 
 A change to a page or a component adds screenshots at 1440 and 390 (Playwright MCP) next to the artboard, and Lighthouse scores.

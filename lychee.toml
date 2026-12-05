@@ -1,0 +1,28 @@
+# Link check of the built site (the `links` job in .github/workflows/ci.yml). The job passes the two
+# settings that need an absolute path: `--root-dir <checkout>/dist`, so a root-relative link such as
+# `/about` resolves inside the build, and `--remap`, which sends `https://luzmai.com/...` (canonical,
+# hreflang, robots.txt, the sitemaps) to the same build. luzmai.com serves the old site until the
+# cutover, and after it, the build is still the page each of those URLs names.
+
+# `/about` is built as dist/about.html (build.format "file"), and `/en` is both dist/en.html and the
+# folder dist/en/: a folder with no index.html resolves to itself, then the .html file is tried.
+fallback_extensions = ["html"]
+index_files = ["index.html", "."]
+
+# `#planes`, `#main` and every other fragment must name an id on the page it points to.
+include_fragments = "anchor-only"
+
+# Retries and a timeout for the external links, so one slow answer does not fail CI.
+max_retries = 3
+timeout = 20
+
+exclude = [
+  # Luzmai Business is not live yet: app.luzmai.com answers nothing until LUZ-246 (luzmai-core)
+  # puts it in production. Remove this line then.
+  '^https?://app\.luzmai\.com(/|$)',
+  # The legal pages live on the app. Zone redirect rules send these paths there at the cutover
+  # (LUZWEB-13; docs/deploy.md, step 6), so the build never has a file for them. At the cutover,
+  # replace this line with a remap of the three paths to https://luzmai.com, where the redirects
+  # answer.
+  '/dist/(terms|privacy|subprocessors)$',
+]
