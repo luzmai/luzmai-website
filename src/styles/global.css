@@ -16,6 +16,15 @@
   [data-surface="dark"] :focus-visible {
     outline-color: var(--color-paper);
   }
+
+  /* The sticky header never covers an anchor or the focused element (WCAG 2.4.11). Header.astro
+     keeps --header-height at the header's real height (a second row, an open menu); 8 px more
+     clear the 4 px focus ring. Without the script, 96 px is the header's one-row height. */
+  html {
+    scroll-padding-top: calc(
+      var(--header-height, calc(var(--spacing) * 24)) + var(--spacing) * 2
+    );
+  }
 }
 
 /* The site-wide guard: with reduced motion, nothing moves. Components also stop their own motion. */

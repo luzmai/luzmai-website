@@ -3,16 +3,20 @@
  * The site's header: the logo, "Productos" (a disclosure with the two products), Planes, Nosotros,
  * then, in this order, the language switch as a code ("EN" on a Spanish page), "Iniciar sesión"
  * (the soft button) and "Probar Luzmai" (the ink button). Below Tailwind's lg width the links
- * collapse behind one menu button, and "Probar Luzmai" stays beside it.
+ * collapse behind one menu button, and "Probar Luzmai" stays beside it. The row never wraps: below
+ * 400 px the logo takes its small size, and below 360 px "Probar Luzmai" moves to the end of the
+ * menu.
  * Both buttons follow the disclosure pattern: aria-expanded, Escape closes and returns focus, a
  * click outside closes. A link followed inside the header closes them too, so the stuck header
  * does not cover the place it leads to (/#planes).
- * "Productos" also closes when the focus leaves it, and the phone's menu resets at the lg width.
+ * "Productos" also closes when the focus leaves it, the phone's menu when the focus leaves the
+ * header, and the phone's menu resets at the lg width.
  *
  * The header stays at the top while the page scrolls (sticky, on paper). Its bottom line shows
  * only once the page has scrolled: a 1 px sentinel at the top of the document leaves the viewport,
- * which an IntersectionObserver reports, with no scroll listener. BaseLayout's scroll-padding keeps
- * an anchor and the focused element out from under it (WCAG 2.4.11).
+ * which an IntersectionObserver reports, with no scroll listener. The header's height goes to
+ * --header-height on <html>, which global.css's scroll-padding reads, so an anchor and the focused
+ * element are never under it (WCAG 2.4.11), whatever its height.
  */
 import { pagePath, type Lang } from "../i18n/routing";
 import {
@@ -62,9 +66,11 @@ const linkClass =
       <Logo animated />
     </a>
     <div class="ml-auto flex items-center gap-1 lg:hidden">
-      <Button href={links.signUp} size="sm">
-        {t("tryLuzmai")}
-      </Button>
+      <span class="hidden 2xs:flex">
+        <Button href={links.signUp} size="sm">
+          {t("tryLuzmai")}
+        </Button>
+      </span>
       <button
         type="button"
         aria-label={t("mainMenu")}
@@ -183,11 +189,11 @@ const linkClass =
           </a>
         </li>
       )}
-      <li class="flex items-center gap-3 pt-2 lg:pt-0">
+      <li class="flex flex-wrap items-center gap-3 pt-2 lg:pt-0">
         <Button href={links.signIn} variant="soft" size="sm">
           {t("signIn")}
         </Button>
-        <span class="hidden lg:flex">
+        <span class="hidden max-2xs:flex lg:flex">
           <Button href={links.signUp} size="sm">
             {t("tryLuzmai")}
           </Button>
@@ -210,6 +216,15 @@ const linkClass =
     const isOpen = (button: HTMLButtonElement) =>
       button.getAttribute("aria-expanded") === "true";
 
+    // A ResizeObserver reports a new height only before the next paint. A panel that closes as the
+    // focus moves sets the height at once, so the scroll to the newly focused element uses it.
+    const syncHeight = () =>
+      document.documentElement.style.setProperty(
+        "--header-height",
+        `${header.offsetHeight}px`,
+      );
+    new ResizeObserver(syncHeight).observe(header);
+
     const setOpen = (button: HTMLButtonElement, open: boolean) => {
       const panel = panelOf(button);
       button.setAttribute("aria-expanded", String(open));
@@ -220,6 +235,7 @@ const linkClass =
           .filter((inner) => inner !== button && panel?.contains(inner))
           .forEach((inner) => setOpen(inner, false));
       }
+      syncHeight();
     };
 
     toggles.forEach((button) =>
@@ -273,6 +289,15 @@ const linkClass =
     const wide = window.matchMedia("(width >= 64rem)");
     wide.addEventListener("change", (event) => {
       if (event.matches && menuButton) setOpen(menuButton, false);
+    });
+
+    // The phone's menu closes when the focus moves out of the header, as "Productos" does out of
+    // its item; a null relatedTarget is left to the click handler.
+    header.addEventListener("focusout", (event) => {
+      const next = event.relatedTarget;
+      if (next instanceof Node && !header.contains(next)) {
+        toggles.forEach((button) => setOpen(button, false));
+      }
     });
 
     header.addEventListener("click", (event) => {

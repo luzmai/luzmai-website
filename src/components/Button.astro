@@ -5,8 +5,8 @@
  * "soft" is the header's light button, on paper only: rose at 15 % behind ink text. Rose as text
  * on paper is 3.0:1, below the 4.5:1 text needs, so rose is the background and the text is ink.
  *
- * "sm" is the header's size, 40 px tall with 20 px sides. Its target still reaches 44 px: the
- * ::after reaches 2 px above and below the button.
+ * "sm" is the header's size, 40 px tall with 20 px sides (16 px below 400 px wide, so the phone's
+ * row fits). Its target still reaches 44 px: the ::after reaches 2 px above and below the button.
  */
 type Props = {
   href: string;
@@ -48,7 +48,7 @@ const tone =
     "inline-flex items-center justify-center rounded-control text-center text-body font-medium transition-colors",
     size === "md"
       ? "min-h-12 px-6"
-      : "relative min-h-10 px-5 after:absolute after:inset-x-0 after:-inset-y-0.5",
+      : "relative min-h-10 px-4 after:absolute after:inset-x-0 after:-inset-y-0.5 xs:px-5",
     tone,
     { "w-full": wide },
   ]}
