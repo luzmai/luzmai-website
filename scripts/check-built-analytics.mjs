@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 /*
  * Checks the analytics of the built site in dist/ (run after `pnpm build`, with the same
- * environment). src/analytics.ts decides whether the build is production.
+ * environment). src/analytics.ts decides whether the build carries the beacon: production, once
+ * `analyticsLive` is on (or `LUZMAI_ANALYTICS_LIVE=1` in the build CI checks).
  *
  * Every build: no page loads a script from another origin, except the Web Analytics beacon.
  *
- * Not production (a preview, CI, a local build): no page names cloudflareinsights at all, neither
- * a beacon nor a CSP origin.
+ * Beacon off (a preview, CI, a local build, production before the cutover): no page names
+ * cloudflareinsights at all, neither a beacon nor a CSP origin.
  *
- * Production: no page has more than one beacon, and every indexable page has exactly one. The
+ * Beacon on: no page has more than one beacon, and every indexable page has exactly one. The
  * beacon is a module script with the site's token and nothing else in data-cf-beacon. Every
  * page's CSP allows the beacon in script-src and its report in connect-src, without
  * 'unsafe-inline'.
@@ -78,7 +79,7 @@ for (const file of files) {
 
   if (!analyticsEnabled) {
     if (html.includes("cloudflareinsights"))
-      fail("names cloudflareinsights, but this is not a production build");
+      fail("names cloudflareinsights, but this build carries no beacon");
     continue;
   }
 
@@ -126,6 +127,6 @@ if (errors.length > 0) {
 }
 console.log(
   analyticsEnabled
-    ? `Analytics checked on ${files.length} pages: production, one beacon per indexable page.`
-    : `Analytics checked on ${files.length} pages: not production, no beacon.`,
+    ? `Analytics checked on ${files.length} pages: beacon on, one per indexable page.`
+    : `Analytics checked on ${files.length} pages: beacon off, none.`,
 );

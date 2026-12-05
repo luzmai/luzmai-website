@@ -39,7 +39,7 @@ export default defineConfig({
   ],
   // Astro hashes its own scripts and styles into a per-page <meta> CSP. A meta CSP cannot carry
   // frame-ancestors, so public/_headers sends that one as a header (docs/deploy.md, Headers).
-  // A production build also allows the Web Analytics beacon and its report (src/analytics.ts).
+  // A build with the Web Analytics beacon also allows it and its report (src/analytics.ts).
   // `resources` replaces Astro's default script source, so 'self' is listed again.
   security: {
     csp: {

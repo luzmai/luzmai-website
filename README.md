@@ -25,7 +25,7 @@ pnpm test           # Vitest: the design tokens agree with the design; the langu
 pnpm format         # Prettier write
 ```
 
-CI (`.github/workflows/ci.yml`) runs `check`, `lint`, `test` and `build` (then `check:built`) on every pull request and on `main`; the build job then builds production (`WORKERS_CI_BRANCH=main`, docs/deploy.md, Analytics) and checks it again. The job `required` passes only when all of them pass; branch protection requires that single check.
+CI (`.github/workflows/ci.yml`) runs `check`, `lint`, `test` and `build` (then `check:built`) on every pull request and on `main`; the build job then builds production twice, as Workers Builds makes it and with the analytics beacon forced on (docs/deploy.md, Analytics), and checks each. The job `required` passes only when all of them pass; branch protection requires that single check.
 
 ## Agents
 

@@ -76,7 +76,7 @@ const alternates = noindex
       <slot />
     </main>
     <Footer lang={lang} alternate={alternate} />
-    {/* The Cloudflare Web Analytics beacon, in a production build only (src/analytics.ts).
+    {/* The Cloudflare Web Analytics beacon, when src/analytics.ts turns it on (production only).
         is:inline, so Astro leaves the external script as written instead of bundling it. */}
     {analyticsEnabled && (
       <script
