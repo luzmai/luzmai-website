@@ -14,4 +14,6 @@ All of them are from Pexels, under the [Pexels License](https://www.pexels.com/l
 
 "Not yet confirmed": pexels.com refused automated requests for these video pages (HTTP 403) on 2026-12-05, and search engines do not index them by id. A person reads the author's name and profile link from each video's page and writes them here, before any page renders this file. The links use the bare id; check that each one opens the clip the file was cut from.
 
-Not stock, so not listed above: `luz-maria.jpg` is a family photograph of Luz María, provided by Luzmai's founder and used only on /about; `logo-*.svg` is the Luzmai logo.
+Filling in the four video authors is LUZWEB-18.
+
+Not stock, so not listed above: `luz-maria.jpg` is a family photograph of Luz María, provided by Luzmai's founder and used only on /about.
