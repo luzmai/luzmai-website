@@ -16,16 +16,16 @@ Account: the Luzmai Cloudflare account (Free plan). Worker: `luzmai-website`. wo
 
 Cloudflare's Git integration builds and deploys the repository. No GitHub Actions workflow deploys and no Cloudflare token is stored in GitHub.
 
-| Setting (Worker > Settings > Build) | Value                                                |
-| ----------------------------------- | ---------------------------------------------------- |
-| Git repository                      | `luzmai/luzmai-website`                              |
-| Production branch                   | `main`                                               |
-| Build command                       | `pnpm build`                                         |
-| Deploy command                      | `npx wrangler deploy` (the default)                  |
-| Non-production branch builds        | on                                                   |
-| Preview command                     | `npx wrangler preview` (the default for new Workers) |
-| Root directory                      | empty (repository root)                              |
-| API token                           | the one Cloudflare generates                         |
+| Setting (Worker > Settings > Build)    | Value                                                |
+| -------------------------------------- | ---------------------------------------------------- |
+| Git repository                         | `luzmai/luzmai-website`                              |
+| Production branch                      | `main`                                               |
+| Build command                          | `pnpm build`                                         |
+| Deploy command                         | `npx wrangler deploy` (the default)                  |
+| Branch control > Enable Preview Builds | on                                                   |
+| Preview command                        | `npx wrangler preview` (the default for new Workers) |
+| Root directory                         | empty (repository root)                              |
+| API token                              | the one Cloudflare generates                         |
 
 - A push to `main` builds and runs `wrangler deploy`: a new version goes to 100% of production.
 - A push to any other branch builds and runs `wrangler preview`: it creates or updates a Preview named after the branch and never touches production.
@@ -41,7 +41,7 @@ The connection needs the **Cloudflare Workers & Pages** GitHub App on the `luzma
 
 1. Cloudflare dashboard > Workers & Pages > `luzmai-website` > Settings > Build > **Connect**.
 2. Choose GitHub. If the app is not installed, Cloudflare opens GitHub: install **Cloudflare Workers & Pages** on the `luzmai` organization with **Only select repositories** > `luzmai-website`, then authorize it for your GitHub account.
-3. Back in Cloudflare, pick `luzmai/luzmai-website`, branch `main`, and enter the settings in the table above. Turn on builds for non-production branches. Save.
+3. Back in Cloudflare, pick `luzmai/luzmai-website`, branch `main`, and enter the settings in the table above. Under Settings > Build > Branch control, turn on **Enable Preview Builds**. Save.
 4. Push a commit (or re-run the build from the dashboard) and check that the GitHub check appears on the commit.
 5. Optional: in GitHub branch protection for `main`, require the Cloudflare check next to `required`.
 
@@ -67,20 +67,22 @@ pnpm exec wrangler preview    # a Preview named after the current branch
 
 `public/_headers` holds the response headers, versioned with the site. Rules apply in file order; a header set by two rules is joined with a comma, so a narrower rule removes it first with `! Name`.
 
-| Header                                                      | Value                                                                                                        | Why                                                                                                                                                                                                                                  |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `Cache-Control` (everything)                                | `public, max-age=0, must-revalidate`                                                                         | HTML and unhashed files revalidate on every visit with their `ETag` (a cheap 304). A deploy or a rollback shows at once.                                                                                                             |
-| `Cache-Control` (`/_astro/*`)                               | `public, max-age=31536000, immutable`                                                                        | Vite fingerprints every file in `/_astro/`; a changed file gets a new name.                                                                                                                                                          |
-| `Strict-Transport-Security`                                 | `max-age=31536000`                                                                                           | HTTPS for a year. Set here only, never also at the zone (two headers). No `includeSubDomains` yet: it would bind every subdomain of luzmai.com, including the mail and test hosts, to HTTPS. Decide that, and `preload`, separately. |
-| `X-Content-Type-Options`                                    | `nosniff`                                                                                                    |                                                                                                                                                                                                                                      |
-| `Referrer-Policy`                                           | `strict-origin-when-cross-origin`                                                                            |                                                                                                                                                                                                                                      |
-| `Permissions-Policy`                                        | camera, microphone, geolocation, sensors, payment, USB, MIDI and screen capture denied; autoplay same-origin | The site uses none of them; autoplay stays for the hero videos.                                                                                                                                                                      |
-| `Content-Security-Policy`                                   | `frame-ancestors 'none'`                                                                                     | No site may frame luzmai.com. A `<meta>` CSP cannot carry `frame-ancestors`, so it is a header.                                                                                                                                      |
-| `X-Robots-Tag` (`https://:worker.:subdomain.workers.dev/*`) | `noindex`                                                                                                    | Only luzmai.com is indexed: the workers.dev production URL, Preview URLs and Version URLs are not.                                                                                                                                   |
+| Header                                                      | Value                                                                                                        | Why                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Cache-Control` (everything)                                | `public, max-age=0, must-revalidate`                                                                         | Browsers re-check HTML and unhashed files on every visit, so a deploy or a rollback shows at once. HTML responses carry no `ETag`, so a page is fetched again in full each time; the pages are small.                                                                                                                                                                                                                     |
+| `Cache-Control` (`/_astro/*`)                               | `public, max-age=31536000, immutable`                                                                        | Vite fingerprints every file in `/_astro/`; a changed file gets a new name.                                                                                                                                                                                                                                                                                                                                               |
+| `Strict-Transport-Security`                                 | `max-age=31536000; includeSubDomains`                                                                        | Set here only, never also at the zone (two headers). The Azure site sends `max-age=10886400; includeSubDomains; preload` today, and browsers have stored it; the Worker must not loosen it, so `includeSubDomains` stays and `max-age` grows to a year. Every web host under luzmai.com answers over HTTPS (checked: `www`, `test`). No `preload`: applying for the preload list is a separate decision and hard to undo. |
+| `X-Content-Type-Options`                                    | `nosniff`                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `Referrer-Policy`                                           | `strict-origin-when-cross-origin`                                                                            |                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `Permissions-Policy`                                        | camera, microphone, geolocation, sensors, payment, USB, MIDI and screen capture denied; autoplay same-origin | The site uses none of them; autoplay stays for the hero videos.                                                                                                                                                                                                                                                                                                                                                           |
+| `Content-Security-Policy`                                   | `frame-ancestors 'none'`                                                                                     | No site may frame luzmai.com. A `<meta>` CSP cannot carry `frame-ancestors`, so it is a header.                                                                                                                                                                                                                                                                                                                           |
+| `Cross-Origin-Opener-Policy`                                | `same-origin`                                                                                                | A page opened from luzmai.com in another origin gets no handle on it, and the other way round.                                                                                                                                                                                                                                                                                                                            |
+| `X-Robots-Tag` (`https://:worker.:subdomain.workers.dev/*`) | `noindex`                                                                                                    | Only luzmai.com is indexed: the workers.dev production URL, Preview URLs and Version URLs are not.                                                                                                                                                                                                                                                                                                                        |
 
 The rest of the CSP comes from Astro's `security.csp` in `astro.config.ts`: every page gets a `<meta http-equiv="content-security-policy">` with SHA-256 hashes of Astro's own scripts and styles, plus `default-src 'self'` and the directives listed there. Browsers enforce the header and the meta policy together. Consequences:
 
-- An external script or style (for example the Cloudflare Web Analytics beacon in manual mode, `https://static.cloudflareinsights.com`) must be added to `security.csp.scriptDirective.resources`, and its endpoint to `connect-src`.
+- Cloudflare Web Analytics, whichever way the beacon is added (automatic injection or the manual snippet), needs `script-src https://static.cloudflareinsights.com` and `connect-src https://cloudflareinsights.com`. In `astro.config.ts`: `scriptDirective: { resources: ["'self'", "https://static.cloudflareinsights.com"] }` (`resources` replaces Astro's defaults, so `'self'` is listed again) and `"connect-src 'self' https://cloudflareinsights.com"` in `directives`. Any other external script or style is added the same way.
+- Inline `style="…"` attributes are blocked. Avoid them. If one is ever unavoidable, the documented escape is `styleDirective: { resources: ["'self'", { resource: "'unsafe-inline'", kind: "attribute" }] }`, which allows style attributes only (`style-src-attr`) and keeps `<style>` elements hashed. Use it only if needed.
 - Shiki is off (`markdown.syntaxHighlight: false`): its inline styles break the CSP. Use Prism if code blocks are ever needed.
 - `<ClientRouter />` is not supported under Astro's CSP.
 - The CSP is not active in `astro dev`. Check it with `pnpm preview:worker`.
@@ -98,16 +100,41 @@ Every deploy creates an immutable Worker version; a deployment points production
 
 Current DNS on the luzmai.com zone: the apex `luzmai.com` is a proxied CNAME to the Azure Static Web App; `www` is a DNS-only CNAME to the same app. The cutover waits for the pages, SEO and the launch check.
 
-1. **Check the Worker.** On the workers.dev URL: every page, the 404 page, the headers below, and the hero videos in Safari on iOS and macOS.
-2. **Bridge (no gap).** Add a Route `luzmai.com/*` to the Worker while the proxied Azure CNAME still exists. The Worker then answers every request at the edge and Azure is no longer reached. Check `curl -sI https://luzmai.com/` shows the Worker's headers and no `x-ms-*` headers.
-3. **Custom Domain.** Delete the apex CNAME to Azure, add the Custom Domain `luzmai.com` to the Worker at once (Settings > Domains & Routes > Add > Custom Domain, or `routes: [{ "pattern": "luzmai.com", "custom_domain": true }]` in `wrangler.jsonc` and a deploy), then remove the Route. A Custom Domain cannot be created while a CNAME exists on the name. The record stays proxied throughout, so resolvers keep Cloudflare's addresses and there is no TTL wait.
-4. **www.** Replace the `www` CNAME to Azure with a proxied record (`CNAME www luzmai.com`, proxied), and add one Single Redirect: request URL `http*://www.luzmai.com/*`, target `https://luzmai.com/${2}`, 301, preserve query string.
-5. **Legal paths.** Zone redirect rules (or `_redirects` lines in this repository; pick one) send `/terms`, `/privacy`, `/subprocessors` and their sub-paths to the same path on `https://app.luzmai.com`, 301, query string kept. If production is not live at cutover, they point to the current legal pages and the issue records it.
-6. **luzmai.ai.** A proxied apex record and a Single Redirect to `https://luzmai.com/assistant` (301). Mail records that refuse all mail: `MX 0 .`, `TXT v=spf1 -all`, `_dmarc TXT v=DMARC1; p=reject`.
-7. **Verify.** `curl -sI https://luzmai.com/ https://www.luzmai.com/ https://luzmai.com/terms https://luzmai.ai/`. Search Console still verifies (its DNS TXT record is untouched).
-8. **Retire Azure.** After a week without traffic to Azure, delete the Azure Static Web App and the repository secret that deployed it.
+1. **Zone settings first** (luzmai.com zone; dashboard or API):
+   - Caching > Configuration > Browser Cache TTL: **Respect Existing Headers** (it is 4 hours today, which would override the `Cache-Control` above).
+   - Scrape Shield > Email Address Obfuscation: **off**. It injects a `/cdn-cgi/` script into HTML, which the CSP blocks.
+   - SSL/TLS > Edge Certificates > Always Use HTTPS: **on**.
+   - Zone HSTS and the Managed Transform "Add security headers" stay off; `_headers` sends them.
+2. **Check the Worker.** On the workers.dev URL: every page, the 404 page, the headers in [Headers](#headers), and the hero videos in Safari on iOS and macOS.
+3. **Bridge.** Add a Route `luzmai.com/*` to the Worker while the proxied Azure CNAME still exists. The Worker then answers every request at the edge and Azure is no longer reached. Check `curl -sI https://luzmai.com/` shows the Worker's headers and no `x-ms-*` headers.
+4. **Custom Domain.** A Custom Domain cannot be created while a CNAME exists on the name, so the apex CNAME to Azure is deleted and the Custom Domain attached back to back, in one script, then the Route is removed. Cloudflare creates the Custom Domain's DNS record and certificate. The gap is seconds, but a resolver that asks during it caches the NXDOMAIN for up to 1800 s (the zone's SOA negative TTL), so run it at a quiet hour.
 
-Rollback during the cutover: re-create the apex CNAME to Azure (proxied) and remove the Custom Domain. With the bridge in place, removing the Route alone sends traffic back to Azure.
+   ```bash
+   #!/usr/bin/env bash
+   # Needs an API token with Zone DNS Edit on luzmai.com and Workers Scripts Edit on the account.
+   set -euo pipefail
+   : "${CLOUDFLARE_API_TOKEN:?}" "${CLOUDFLARE_ACCOUNT_ID:?}"
+   API=https://api.cloudflare.com/client/v4
+   AUTH=(-H "Authorization: Bearer $CLOUDFLARE_API_TOKEN")
+
+   ZONE_ID=$(curl -fsS "${AUTH[@]}" "$API/zones?name=luzmai.com" | jq -r '.result[0].id')
+   RECORD_ID=$(curl -fsS "${AUTH[@]}" "$API/zones/$ZONE_ID/dns_records?type=CNAME&name=luzmai.com" | jq -r '.result[0].id')
+
+   curl -fsS -X DELETE "${AUTH[@]}" "$API/zones/$ZONE_ID/dns_records/$RECORD_ID"
+   curl -fsS -X PUT "${AUTH[@]}" -H "Content-Type: application/json" \
+     "$API/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/domains" \
+     --data "{\"hostname\":\"luzmai.com\",\"service\":\"luzmai-website\",\"zone_id\":\"$ZONE_ID\"}"
+   ```
+
+   Then record it in `wrangler.jsonc` (`routes: [{ "pattern": "luzmai.com", "custom_domain": true }]`) so the next deploy keeps it, and delete the Route from step 3.
+
+5. **www.** Replace the `www` CNAME to Azure with a proxied record (`CNAME www luzmai.com`, proxied), and add one Single Redirect: request URL `http*://www.luzmai.com/*`, target `https://luzmai.com/${2}`, 301, preserve query string.
+6. **Legal paths.** Zone redirect rules (or `_redirects` lines in this repository; pick one) send `/terms`, `/privacy`, `/subprocessors` and their sub-paths to the same path on `https://app.luzmai.com`, 301, query string kept. If production is not live at cutover, they point to the current legal pages and the issue records it.
+7. **luzmai.ai.** A proxied apex record and a Single Redirect to `https://luzmai.com/assistant` (301). Mail records that refuse all mail: `MX 0 .`, `TXT v=spf1 -all`, `_dmarc TXT v=DMARC1; p=reject`.
+8. **Verify.** `curl -sI https://luzmai.com/ https://www.luzmai.com/ https://luzmai.com/terms https://luzmai.ai/`. Search Console still verifies (its DNS TXT record is untouched).
+9. **Retire Azure.** After a week without traffic to Azure, delete the Azure Static Web App and the repository secret that deployed it.
+
+Rollback during the cutover: before step 4, removing the Route alone sends traffic back to Azure. After step 4, detach the Custom Domain first (Settings > Domains & Routes, or `DELETE /accounts/{account_id}/workers/domains/{domain_id}`), which removes its DNS record, then re-create the apex CNAME to `orange-bay-004d7c80f.2.azurestaticapps.net`, proxied. The same 1800 s negative-cache window applies.
 
 ## To test
 
@@ -117,10 +144,9 @@ These are not stated in the documentation, or are inferred. Test each before rel
 2. `/en/unknown` returns an English 404 page, if one exists (nearest `404.html` lookup).
 3. The Route bridge serves an assets-only Worker on every path.
 4. Redirect rules fire before the Worker on its Custom Domain (`curl -sI https://luzmai.com/terms`).
-5. Security headers appear once on luzmai.com, so zone HSTS and the Managed Transform "Add security headers" stay off.
-6. Cloudflare Web Analytics injects its beacon on asset responses (`curl -s https://luzmai.com/ | grep beacon.min.js`); otherwise use manual mode and extend the CSP.
+5. Security headers appear once on luzmai.com.
+6. Cloudflare Web Analytics injects its beacon on asset responses (`curl -s https://luzmai.com/ | grep beacon.min.js`); otherwise use manual mode. Either way, extend the CSP first (see [Headers](#headers)).
 7. Workers Builds on a pull request from a fork of this public repository: whether it builds, and that it has no secrets to leak.
-8. The zone's Browser Cache TTL setting leaves these `Cache-Control` headers alone ("Respect Existing Headers").
 
 ## Sources
 
