@@ -1,0 +1,170 @@
+---
+// A decorative, silent, looping video over its poster. docs/media.md has the rules it follows.
+import type { ImageMetadata } from "astro";
+
+type Common = {
+  webm: string;
+  mp4: string;
+  poster: { avif: ImageMetadata; jpg: ImageMetadata };
+  /** Only the first hero: preloads the video and fetches the poster first. */
+  eager?: boolean;
+  class?: string;
+};
+
+type Props = Common &
+  (
+    | {
+        /** Plays while on screen and motion is allowed. */
+        autoplay?: true;
+        /** Both labels together show the pause control (WCAG 2.2.2), from the page's dictionary. */
+        pauseLabel?: string;
+        playLabel?: string;
+      }
+    | {
+        /** A parent, such as a carousel, starts and stops it and owns its pause control. */
+        autoplay: false;
+        pauseLabel?: never;
+        playLabel?: never;
+      }
+  );
+
+const {
+  webm,
+  mp4,
+  poster,
+  eager = false,
+  autoplay = true,
+  pauseLabel,
+  playLabel,
+  class: className,
+} = Astro.props;
+const { width, height } = poster.jpg;
+// With reduced motion no source matches, so even the eager video downloads nothing.
+const motion = "(prefers-reduced-motion: no-preference)";
+---
+
+<div
+  class:list={["relative overflow-hidden", className]}
+  data-media-video
+  data-autoplay={autoplay ? "" : undefined}
+>
+  {/* The poster is a <picture> under the video, not the poster attribute: it gets AVIF, a fetch priority, and stays when motion is reduced. */}
+  <picture>
+    <source srcset={poster.avif.src} type="image/avif" />
+    <img
+      src={poster.jpg.src}
+      width={width}
+      height={height}
+      alt=""
+      loading={eager ? "eager" : "lazy"}
+      fetchpriority={eager ? "high" : "auto"}
+      decoding="async"
+      class="block size-full object-cover"
+    />
+  </picture>
+  <video
+    class="absolute inset-0 size-full object-cover motion-reduce:hidden"
+    width={width}
+    height={height}
+    muted
+    playsinline
+    loop
+    preload={eager ? "auto" : "none"}
+    aria-hidden="true"
+  >
+    <source src={webm} type='video/webm; codecs="vp9"' media={motion} />
+    <source src={mp4} type="video/mp4" media={motion} />
+  </video>
+  {pauseLabel && playLabel && (
+    <button
+      type="button"
+      aria-label={pauseLabel}
+      data-pause-label={pauseLabel}
+      data-play-label={playLabel}
+      class="group absolute right-4 bottom-4 grid size-11 cursor-pointer place-items-center rounded-full bg-navy/72 text-paper focus-visible:ring-2 focus-visible:ring-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy motion-reduce:hidden"
+    >
+      <svg
+        aria-hidden="true"
+        width="14"
+        height="14"
+        viewBox="0 0 14 14"
+        fill="currentColor"
+        class="group-data-paused:hidden"
+      >
+        <rect x="2" y="1" width="3.5" height="12" rx="1" />
+        <rect x="8.5" y="1" width="3.5" height="12" rx="1" />
+      </svg>
+      <svg
+        aria-hidden="true"
+        width="14"
+        height="14"
+        viewBox="0 0 14 14"
+        fill="currentColor"
+        class="hidden group-data-paused:block"
+      >
+        <path d="M3.5 1.5v11L12.5 7z" />
+      </svg>
+    </button>
+  )}
+</div>
+
+<script>
+  const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+  const boxes = document.querySelectorAll<HTMLElement>("[data-media-video]");
+  const onScreen = new WeakSet<HTMLVideoElement>();
+  const pausedByPerson = new WeakSet<HTMLVideoElement>();
+
+  function setPaused(video: HTMLVideoElement, paused: boolean) {
+    if (paused) pausedByPerson.add(video);
+    else pausedByPerson.delete(video);
+    const button = video.parentElement?.querySelector("button");
+    if (!button) return;
+    button.toggleAttribute("data-paused", paused);
+    const label = paused ? button.dataset.playLabel : button.dataset.pauseLabel;
+    if (label) button.setAttribute("aria-label", label);
+  }
+
+  function sync(video: HTMLVideoElement) {
+    if (motion.matches && onScreen.has(video) && !pausedByPerson.has(video)) {
+      // Refused when the browser blocks autoplay (Low Power Mode, data saver): the poster stays,
+      // and the control offers to play, which a tap is allowed to do.
+      video.play().catch(() => setPaused(video, true));
+    } else {
+      video.pause();
+    }
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!(target instanceof HTMLVideoElement)) continue;
+      if (isIntersecting) onScreen.add(target);
+      else onScreen.delete(target);
+      sync(target);
+    }
+  });
+
+  const videos: HTMLVideoElement[] = [];
+  const autoplaying: HTMLVideoElement[] = [];
+  for (const box of boxes) {
+    const video = box.querySelector("video");
+    if (!video) continue;
+    videos.push(video);
+    if (!("autoplay" in box.dataset)) continue;
+    autoplaying.push(video);
+    observer.observe(video);
+    box.querySelector("button")?.addEventListener("click", () => {
+      setPaused(video, !pausedByPerson.has(video));
+      sync(video);
+    });
+  }
+
+  motion.addEventListener("change", () => {
+    // A page opened with reduced motion chose no source; choose again now that one matches.
+    for (const video of videos) {
+      if (motion.matches && video.networkState === video.NETWORK_NO_SOURCE) {
+        video.load();
+      }
+    }
+    autoplaying.forEach(sync);
+  });
+</script>

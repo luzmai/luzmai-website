@@ -17,6 +17,7 @@
     "format": "prettier --write .",
     "design": "node design/serve.mjs",
     "icons": "node scripts/icons.mjs",
+    "media": "bash scripts/media/build.sh",
     "astro": "astro",
     "postinstall": "git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks || true",
     "sync:rules": "bash scripts/sync-rules.sh",
