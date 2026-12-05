@@ -73,6 +73,17 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm check:built
+      # The production build, as Workers Builds makes it on main (src/analytics.ts): while
+      # analyticsLive is off, check:built expects no beacon.
+      - run: pnpm build && pnpm check:built
+        env:
+          WORKERS_CI_BRANCH: main
+      # The production build with the beacon forced on, so its path stays tested while the flag
+      # is off: check:built expects it on every indexable page.
+      - run: pnpm build && pnpm check:built
+        env:
+          WORKERS_CI_BRANCH: main
+          LUZMAI_ANALYTICS_LIVE: "1"
 
   # Branch protection requires this one check. It fails unless every job above succeeded,
   # including when one of them was skipped or cancelled.

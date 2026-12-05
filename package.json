@@ -24,7 +24,7 @@
     "sync:openspec": "bash scripts/sync-openspec.sh",
     "sync:stack-skills": "node scripts/sync-stack-skills.mjs",
     "check:reference": "bash scripts/check-reference-leak.sh",
-    "check:built": "node scripts/check-built-i18n.mjs",
+    "check:built": "node scripts/check-built-i18n.mjs && node scripts/check-built-analytics.mjs",
     "sync:agents": "pnpm -s sync:rules && pnpm -s sync:openspec && pnpm -s sync:stack-skills"
   },
   "packageManager": "pnpm@12.26.0",

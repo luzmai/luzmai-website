@@ -8,6 +8,7 @@
  * A page out of search (the styleguide) is Spanish only: no alternates and no language switch.
  */
 import { Font } from "astro:assets";
+import { analyticsEnabled, analyticsToken, beaconSrc } from "../analytics";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import {
@@ -75,5 +76,15 @@ const alternates = noindex
       <slot />
     </main>
     <Footer lang={lang} alternate={alternate} />
+    {/* The Cloudflare Web Analytics beacon, when src/analytics.ts turns it on (production only).
+        is:inline, so Astro leaves the external script as written instead of bundling it. */}
+    {analyticsEnabled && (
+      <script
+        is:inline
+        type="module"
+        src={beaconSrc}
+        data-cf-beacon={JSON.stringify({ token: analyticsToken })}
+      ></script>
+    )}
   </body>
 </html>
