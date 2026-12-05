@@ -1,5 +1,6 @@
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
+import { defaultLang, langs } from "./src/i18n/routing";
 
 export default defineConfig({
   site: "https://luzmai.com",
@@ -7,6 +8,15 @@ export default defineConfig({
   trailingSlash: "never",
   build: {
     format: "file",
+  },
+  // Spanish at the root, English under /en. No redirect by the browser's language: a person reads
+  // the URL they asked for, and the language switch is the way across.
+  i18n: {
+    locales: [...langs],
+    defaultLocale: defaultLang,
+    routing: {
+      prefixDefaultLocale: false,
+    },
   },
   // Lossless whitespace removal. Astro 7's default ('jsx') drops the space between two inline
   // elements on separate lines, which glues words together in copy that mixes tags.

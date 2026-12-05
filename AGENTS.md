@@ -55,6 +55,7 @@ Once the pull request is open, `/web-pr-review <number> --comment` runs the inde
 | `pnpm check`           | yes                                            |
 | `pnpm lint`            | yes                                            |
 | `pnpm build`           | yes                                            |
+| `pnpm check:built`     | yes, after the build: languages and `hreflang` |
 | `pnpm test`            | yes                                            |
 | `pnpm check:reference` | no: it needs `CLAUDE.local.md`; run it locally |
 

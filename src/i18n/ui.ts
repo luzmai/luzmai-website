@@ -1,9 +1,15 @@
 /*
- * The words of the header and the footer, by language. Spanish is the source; English is
- * `const en: Dictionary = { ... }`, so a missing key and an extra key both fail the build.
- * Every string is the design canvas's, word for word, except the two marked: those are the
- * admin's own words (luzmai-core, messages/es.json, `shell`), because the canvas has none.
+ * The words of the header and the footer, by language. Spanish is the source; `en` is typed as
+ * `Dictionary`, so a missing key and an extra key both fail the build, and
+ * tests/i18n-dictionaries.test.ts checks the same at run time. Every Spanish string is the design
+ * canvas's, word for word, except the two marked: those are the admin's own words (luzmai-core,
+ * messages/es.json, `shell`), because the canvas has none. English takes the admin's English
+ * (messages/en.json) and the glossary's English column where they hold the word.
+ *
+ * A page's own copy is not here: it lives in src/i18n/pages/<page>.ts, in the same shape.
  */
+import { localizePath, type Lang } from "./routing";
+
 const es = {
   // luzmai-core shell.skipToContent
   skipToContent: "Saltar al contenido",
@@ -32,23 +38,69 @@ const es = {
 type UiKey = keyof typeof es;
 type Dictionary = Record<UiKey, string>;
 
-export const ui = { es } satisfies Record<string, Dictionary>;
-
-export type Lang = keyof typeof ui;
-
-/* Paths have no trailing slash (astro.config.ts `trailingSlash: "never"`). */
-export const links = {
-  home: "/",
-  business: "/business",
-  assistant: "/assistant",
-  plans: "/#planes",
-  about: "/about",
-  signIn: "https://app.luzmai.com",
-  terms: "/terms",
-  privacy: "/privacy",
-  subprocessors: "/subprocessors",
-  support: "mailto:soporte@luzmai.com",
+const en: Dictionary = {
+  skipToContent: "Skip to content",
+  mainMenu: "Main menu",
+  navLabel: "Main",
+  logoHome: "Luzmai, home",
+  logoName: "Luzmai",
+  products: "Products",
+  business: "Luzmai Business",
+  businessSummary: "Online scheduling and booking",
+  assistant: "Luzmai Assistant",
+  assistantSummary: "Artificial intelligence assistant",
+  soon: "Soon",
+  plans: "Plans",
+  about: "About us",
+  signIn: "Sign in",
+  copyright: "© 2026 Luzmai",
+  terms: "Terms",
+  privacy: "Privacy",
+  subprocessors: "Sub-processors",
+  supportEmail: "soporte@luzmai.com",
+  // The hours as Intl writes them for en-US, the admin's English format.
+  supportHours: "Monday to Friday, 8:00 AM to 5:00 PM (Costa Rica time)",
 };
+
+export const ui = { es, en } satisfies Record<Lang, Dictionary>;
+
+/**
+ * Each language's own name, which the language switch shows in that language ("English" on a
+ * Spanish page). A language's name for itself is not translated.
+ */
+export const languageNames: Record<Lang, string> = {
+  es: "Español",
+  en: "English",
+};
+
+/**
+ * The id of the home page's plans section, which `plans` links to. It is part of the URL, so it
+ * is in the page's language.
+ */
+export const plansAnchor: Record<Lang, string> = {
+  es: "planes",
+  en: "plans",
+};
+
+/*
+ * Where the header and the footer link to, in a page's language. Sign-in, support, and the legal
+ * texts have one address for both languages.
+ */
+export function localizedLinks(lang: Lang) {
+  const home = localizePath("/", lang);
+  return {
+    home,
+    business: localizePath("/business", lang),
+    assistant: localizePath("/assistant", lang),
+    plans: `${home}#${plansAnchor[lang]}`,
+    about: localizePath("/about", lang),
+    signIn: "https://app.luzmai.com",
+    terms: "/terms",
+    privacy: "/privacy",
+    subprocessors: "/subprocessors",
+    support: "mailto:soporte@luzmai.com",
+  };
+}
 
 export function useTranslations(lang: Lang) {
   return (key: UiKey) => ui[lang][key];
