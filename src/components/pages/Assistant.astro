@@ -1,0 +1,181 @@
+---
+/*
+ * The Luzmai Assistant coming-soon page, in the language of its URL: src/pages/assistant.astro and
+ * src/pages/en/assistant.astro both render it. Layout from design/canvas/Assistant.dc.html; values
+ * from the tokens.
+ */
+import assistant from "../../i18n/pages/assistant";
+import { langFromPath } from "../../i18n/routing";
+import { localizedLinks, useTranslations } from "../../i18n/ui";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../Button.astro";
+import CheckList from "../CheckList.astro";
+import Eyebrow from "../Eyebrow.astro";
+import Pill from "../Pill.astro";
+import SectionHeader from "../SectionHeader.astro";
+import TypingDots from "../assistant/TypingDots.astro";
+
+const lang = langFromPath(Astro.url.pathname);
+const copy = assistant[lang];
+const t = useTranslations(lang);
+const links = localizedLinks(lang);
+---
+
+<BaseLayout title={copy.title}>
+  <section class="px-gutter pt-8 pb-section">
+    <div class="mx-auto grid max-w-page items-center gap-12 lg:grid-cols-11 lg:gap-x-16">
+      <div class="flex flex-col gap-6 lg:col-span-5">
+        <Eyebrow>
+          {copy.eyebrow}{" "}
+          <span class="ms-1 inline-flex align-middle">
+            <Pill caps>{t("soon")}</Pill>
+          </span>
+        </Eyebrow>
+        <h1 class="text-display text-slate">{copy.heading}</h1>
+        <p class="max-w-xl text-lead text-slate">{copy.lead}</p>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Button href={links.signUp}>{copy.cta}</Button>
+          <p class="text-small text-slate-soft">{copy.ctaNote}</p>
+        </div>
+      </div>
+
+      <div class="rounded-media bg-rose p-6 sm:p-12 lg:col-span-6">
+        <div
+          role="img"
+          aria-label={copy.conversation.label}
+          class="overflow-hidden rounded-card bg-paper"
+        >
+          {/* The picture's name says what it shows; its bubbles are not read one by one. */}
+          <div aria-hidden="true">
+            <div class="flex items-center gap-3 border-b border-line px-6 py-4">
+              <span class="flex size-9 flex-none items-center justify-center rounded-full bg-navy text-small font-medium text-paper">
+                {copy.conversation.initials}
+              </span>
+              <span class="flex flex-col">
+                <span class="text-body font-medium">
+                  {copy.conversation.business}
+                </span>
+                <span class="text-small text-slate-soft">
+                  {copy.conversation.role}
+                </span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-2 p-6 text-body">
+              <div class="max-w-4/5 self-start rounded-bubble rounded-bl-tail bg-mist px-4 py-3">
+                {copy.conversation.question}
+              </div>
+              <div class="max-w-4/5 self-end rounded-bubble rounded-br-tail bg-navy px-4 py-3 text-paper">
+                {copy.conversation.answer}
+              </div>
+              <div class="max-w-4/5 self-start rounded-bubble rounded-bl-tail bg-mist px-4 py-3">
+                {copy.conversation.choice}
+              </div>
+              <span class="flex self-end rounded-bubble rounded-br-tail bg-navy p-4">
+                <TypingDots />
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-mist px-gutter py-section">
+    <div class="mx-auto flex max-w-page flex-col gap-12">
+      <SectionHeader eyebrow={copy.ways.eyebrow} title={copy.ways.title} />
+      <div class="grid gap-6 lg:grid-cols-3">
+        {copy.ways.cards.map((card, index) => (
+          <div class="flex flex-col gap-4 rounded-card bg-paper p-8 shadow-card">
+            <svg
+              viewBox="0 0 34 10"
+              class="h-2.5 w-8.5 flex-none text-rose"
+              aria-hidden="true"
+              focusable="false"
+            >
+              {/* The 1-of-3 marker: the card's own dot is full, the other two at 25 %. */}
+              {[0, 1, 2].map((dot) => (
+                <circle
+                  cx={5 + dot * 12}
+                  cy="5"
+                  r="4"
+                  fill="currentColor"
+                  fill-opacity={dot === index ? 1 : 0.25}
+                />
+              ))}
+            </svg>
+            <h3 class="text-subtitle">{card.title}</h3>
+            <p class="text-body text-slate lg:min-h-18">{card.text}</p>
+            <div class="border-t border-line pt-4">
+              <CheckList items={card.items} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-navy px-gutter py-section text-paper" data-surface="dark">
+    <div class="mx-auto grid max-w-page items-center gap-12 lg:grid-cols-12 lg:gap-x-20">
+      <div class="flex flex-col gap-6 lg:col-span-7">
+        <Eyebrow surface="dark">{copy.agenda.eyebrow}</Eyebrow>
+        <h2 class="text-title">{copy.agenda.title}</h2>
+        <p class="text-lead text-mist">{copy.agenda.body}</p>
+      </div>
+      <div class="flex flex-col gap-6 rounded-card border border-paper/16 p-8 sm:p-10 lg:col-span-5">
+        <p class="text-label text-mist uppercase">{copy.agenda.mannersTitle}</p>
+        <ul class="flex flex-col gap-6 text-lead">
+          {copy.agenda.manners.map((manner) => (
+            <li class="flex items-baseline gap-3">
+              <span
+                aria-hidden="true"
+                class="size-2.5 flex-none -translate-y-0.5 rounded-full bg-mint"
+              />
+              <span>{manner}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-gutter pt-section">
+    <div class="mx-auto flex max-w-page flex-col gap-12">
+      <SectionHeader eyebrow={copy.later.eyebrow} title={copy.later.title} />
+      <div class="grid lg:grid-cols-2 lg:gap-x-10">
+        {copy.later.items.map((item) => (
+          <div class="flex flex-col gap-2 border-t border-line py-8">
+            <h3 class="text-subtitle">{item.title}</h3>
+            <p class="text-body text-slate">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="closing-heading" class="px-gutter py-section">
+    <div class="mx-auto flex max-w-260 flex-col gap-16">
+      <div class="flex flex-col items-center justify-center gap-12 lg:flex-row lg:gap-20">
+        <div
+          aria-hidden="true"
+          class="flex aspect-16/11 w-full max-w-120 items-center justify-center rounded-media bg-rose"
+        >
+          <span class="flex rounded-media rounded-bl-tail bg-paper px-8 py-6">
+            <TypingDots size="lg" tone="rose" />
+          </span>
+        </div>
+        <div class="flex w-full max-w-120 flex-col items-start gap-4">
+          <h2 id="closing-heading" class="text-title text-ink">
+            {copy.closing.heading}
+          </h2>
+          <p class="text-lead text-slate">{copy.closing.body}</p>
+          <div class="pt-4">
+            <Button href={links.signUp}>{copy.closing.cta}</Button>
+          </div>
+        </div>
+      </div>
+      <p class="border-t border-line pt-6 text-small text-slate">
+        {copy.closing.note}
+      </p>
+    </div>
+  </section>
+</BaseLayout>

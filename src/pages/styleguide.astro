@@ -2,7 +2,7 @@
 /*
  * Every shared component and variant, for review against the canvas's Componentes artboard. Not
  * for search engines and not in any sitemap. Section names are the components' file names; the
- * copy is the design's, from the Inicio and Componentes artboards.
+ * copy is the design's, from the Inicio, Componentes and Assistant artboards.
  */
 import storyImage from "../assets/media/story-hands-dough.jpg";
 import Button from "../components/Button.astro";
@@ -33,6 +33,7 @@ const copy = {
   productsEyebrow: "Productos",
   productsTitle: "Dos productos con un mismo propósito: devolverle tiempo.",
   plansEyebrow: "Planes",
+  oneAgendaEyebrow: "Una sola agenda",
   plansTitle: "Elija su plan según cuántas personas atienden.",
   plansLead:
     "Sin límite mensual de citas. Las cuentas de su equipo no tienen costo. Precios mensuales en dólares estadounidenses.",
@@ -164,10 +165,22 @@ const propsClass = "text-small text-slate";
         <h2 id="sg-eyebrow" class={nameClass}>
           Eyebrow
         </h2>
-        <div class="flex flex-wrap gap-8">
-          <Eyebrow>{copy.productsEyebrow}</Eyebrow>
-          <Eyebrow>{copy.plansEyebrow}</Eyebrow>
-          <Eyebrow>{copy.story.eyebrow}</Eyebrow>
+        <div class="grid gap-6 lg:grid-cols-2">
+          <div class="flex flex-col gap-4 rounded-panel border border-line p-8">
+            <div class="flex flex-wrap gap-8">
+              <Eyebrow>{copy.productsEyebrow}</Eyebrow>
+              <Eyebrow>{copy.plansEyebrow}</Eyebrow>
+              <Eyebrow>{copy.story.eyebrow}</Eyebrow>
+            </div>
+            <p class={propsClass}>surface="light"</p>
+          </div>
+          <div
+            data-surface="dark"
+            class="flex flex-col gap-4 rounded-panel bg-navy p-8"
+          >
+            <Eyebrow surface="dark">{copy.oneAgendaEyebrow}</Eyebrow>
+            <p class="text-small text-mist">surface="dark"</p>
+          </div>
         </div>
       </section>
 

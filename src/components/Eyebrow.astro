@@ -1,11 +1,22 @@
 ---
 /*
  * The label above a section's title: the logo's three dots (rose at 50, 75 and 100 %), then the
- * label in capitals.
+ * label in capitals. On a dark surface (navy) the label turns mint, as the canvas sets it there;
+ * slate would not show. The dots stay rose on both.
  */
+interface Props {
+  surface?: "light" | "dark";
+}
+
+const { surface = "light" } = Astro.props;
 ---
 
-<p class="flex items-center gap-2 text-label text-slate uppercase">
+<p
+  class:list={[
+    "flex items-center gap-2 text-label uppercase",
+    surface === "light" ? "text-slate" : "text-mint",
+  ]}
+>
   <svg
     viewBox="0 0 20 6"
     class="h-1.5 w-5 flex-none text-rose"
