@@ -20,17 +20,18 @@ pnpm dev            # http://localhost:4321
 pnpm build          # writes dist/
 pnpm check          # astro check (types and .astro diagnostics)
 pnpm lint           # Prettier check, then ESLint for .astro and .ts
+pnpm test           # Vitest: the design tokens agree with the design
 pnpm format         # Prettier write
 ```
 
-CI (`.github/workflows/ci.yml`) runs `check`, `lint` and `build` on every pull request and on `main`. The job `required` passes only when all of them pass; branch protection requires that single check.
+CI (`.github/workflows/ci.yml`) runs `check`, `lint`, `test` and `build` on every pull request and on `main`. The job `required` passes only when all of them pass; branch protection requires that single check.
 
 ## Agents
 
 Agents follow `AGENTS.md`. The rules are in `.rulesync/`; `pnpm sync:rules` generates the agent files from them, and the git hooks rerun it after a pull, a merge, or a branch switch.
 
 ```bash
-pnpm sync:rules       # rules, /web-* commands, MCP, /opsx:* commands, and the stack skills
+pnpm sync:agents      # rules and /web-* (sync:rules), /opsx:* (sync:openspec), stack skills (sync:stack-skills)
 pnpm check:reference  # needs the local CLAUDE.local.md
 ```
 
@@ -46,4 +47,4 @@ Deploying and DNS are not set up in this repository yet.
 
 ## Design
 
-The design source is a private Claude Design canvas, linked from the Linear issue LUZWEB-4. A snapshot of it will live in `design/` (LUZWEB-4).
+The design source is a private Claude Design canvas, linked from the Linear issue LUZWEB-4. Its snapshot, the assets, and the sync procedure are in `design/` (start with `design/README.md`). The design tokens are in `src/styles/tokens.css`.
