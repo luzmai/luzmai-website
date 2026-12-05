@@ -37,6 +37,6 @@ No unit test is added: `tests/i18n-dictionaries.test.ts` already reads every fil
 
 ## Risks / Trade-offs
 
-- [No meta description: Lighthouse SEO 91] → The description belongs to LUZWEB-12's SEO component and has no approved text. Measured and reported; not invented here.
+- [No meta description: Lighthouse SEO 90] → The description belongs to LUZWEB-12's SEO component and has no approved text. Measured and reported; not invented here.
 - [The English uses "will" where the Spanish uses the present] → The orchestrator's rule for this page: the assistant is never described as available now in English. The Spanish is the approved artboard copy, under the pill and the note. Listed in the pull request's string table.
 - [The dots stop after about 4.5 s; the closing's may have stopped before a person scrolls to it] → WCAG 2.2.2 wins over the artboard's endless loop; at rest the dots still read as a typing bubble.
