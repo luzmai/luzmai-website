@@ -60,6 +60,7 @@ pnpm exec wrangler preview    # a Preview named after the current branch
 
 - Preview URL: `<preview-name>-luzmai-website.luzmai.workers.dev`, always the latest deployment of that branch. Deployment URL: `<deployment-id>-luzmai-website.luzmai.workers.dev`, one deployment, never changes.
 - Production on workers.dev: `https://luzmai-website.luzmai.workers.dev`.
+- `wrangler.jsonc` carries an empty `"previews": {}` block. `wrangler preview` refuses to run without one; the site has no bindings, so nothing in it differs from production.
 - Previews are public. They stay on workers.dev and carry `X-Robots-Tag: noindex` (set in `_headers` for every `*.*.workers.dev` host). A Preview on a custom domain would need Cloudflare Access; we do not use one.
 - Free plan: 100 Previews per Worker, 100 deployments per Preview; the oldest are deleted automatically.
 
