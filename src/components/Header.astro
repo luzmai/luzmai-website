@@ -4,8 +4,8 @@
  * then, in this order, the language switch as a code ("EN" on a Spanish page), "Iniciar sesión"
  * (the soft button) and "Probar Luzmai" (the ink button). Below Tailwind's lg width the links
  * collapse behind one menu button, and "Probar Luzmai" stays beside it. The row never wraps: below
- * 388 px the logo takes its small size, and below 360 px "Probar Luzmai" moves to the end of the
- * menu.
+ * the xs width (379 px) the logo takes its small size, and below the 2xs width (345 px) "Probar
+ * Luzmai" moves to the end of the menu (src/styles/tokens.css has the measurements).
  * Both buttons follow the disclosure pattern: aria-expanded, Escape closes and returns focus, a
  * click outside closes. A link followed inside the header closes them too, so the stuck header
  * does not cover the place it leads to (/#planes).

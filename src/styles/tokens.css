@@ -73,10 +73,11 @@
 
   /* 8 px base: Tailwind's 4 px step stays. Every space is a multiple of 8, except inside a small
      piece (the three dots, an icon beside its text, a label), which also uses 4 and 12. */
-  /* Two phone widths for the header's row (Header.astro): from 360 px "Probar Luzmai" fits in the
-     bar, from 388 px the logo takes its full 38 px. */
-  --breakpoint-2xs: 22.5rem;
-  --breakpoint-xs: 24.25rem;
+  /* Two phone widths for the header's row (Header.astro), measured in Spanish, the longer
+     language, with about 2 px spare: from 345 px "Probar Luzmai" fits in the bar (the row needs
+     343 px), from 379 px the logo takes its full 36 px (the row needs 377 px). */
+  --breakpoint-2xs: 21.5625rem;
+  --breakpoint-xs: 23.6875rem;
 
   --spacing-gutter: 2rem;
   /* The space of every section, on every page: 96 px on a phone, 128 px from lg (below). */

@@ -3,8 +3,10 @@
  * The video carousel of Componentes ("Carrusel de videos"): silent videos stacked in one 16:13 box
  * that crossfade every 6 s, a dot button for each, and one pause button (WCAG 2.2.2).
  *
- * The dots are 6 px, close together, on a translucent navy pill that only wraps them. Each dot's
- * target is 24 px with a mouse (WCAG 2.5.8). Wherever a touch screen is present (any-pointer: coarse) each target is 44 px tall
+ * The dots are 6 px, close together, on a translucent navy pill that only wraps them. The pill sits
+ * as far from the media's left edge as from its bottom edge (26 px), as the pause button does
+ * (16 px): the row is 16 px in and the pill is centered on the 44 px button, so 10 px more on the
+ * left make the two equal. Each dot's target is 24 px with a mouse (WCAG 2.5.8). Wherever a touch screen is present (any-pointer: coarse) each target is 44 px tall
  * through its ::after, and as wide as the 24 px between the dots, so the pill does not grow. A dot at rest is
  * paper at 50 %: at least 3:1 against the pill over the brightest or the darkest frame. CSS does the
  * fade; the script below only says which slide is current and plays its video. Keyboard focus
@@ -66,7 +68,7 @@ const { slides, labels, class: className } = Astro.props;
   <div class="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 motion-reduce:hidden">
     <div
       data-surface="dark"
-      class="flex items-center rounded-full bg-navy/80 px-1"
+      class="ml-2.5 flex items-center rounded-full bg-navy/80 px-1"
     >
       {labels.slides.map((name, index) => (
         <button

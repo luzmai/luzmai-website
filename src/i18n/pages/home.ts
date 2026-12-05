@@ -23,11 +23,11 @@ const es = {
   meta: {
     title: "Luzmai — Que su negocio le devuelva tiempo",
     description:
-      "Su negocio en una agenda en línea, conectada a su herramienta de chat: citas, servicios y clientes. Prueba de 14 días, sin tarjeta.",
+      "Que su negocio le devuelva tiempo. Sus citas, sus servicios y sus clientes, en una sola agenda en línea. Prueba de 14 días, sin tarjeta.",
   },
   hero: {
     title: "Que su negocio le devuelva tiempo",
-    lead: "Su negocio en una agenda en línea, conectada a su herramienta de chat: citas, servicios y clientes.",
+    lead: "Sus citas, sus servicios y sus clientes, en una sola agenda en línea.",
     cta: "Probar Luzmai",
     trial: "Prueba de 14 días, sin tarjeta.",
   },
@@ -39,7 +39,7 @@ const es = {
     play: "Reanudar los videos",
   },
   products: {
-    title: "Dos productos con un mismo propósito: devolverle tiempo.",
+    title: "Un mismo propósito, devolverle tiempo.",
     business: {
       statement:
         "Su agenda, sus servicios, sus clientes y su equipo, en un solo lugar.",
@@ -81,11 +81,11 @@ const en: typeof es = {
   meta: {
     title: "Luzmai — Let your business give you back your time",
     description:
-      "Your business in one online schedule, connected to your chat tool: bookings, services, and customers. 14-day trial, no card needed.",
+      "Let your business give you back your time. Your bookings, your services, and your customers, in one online schedule. 14-day trial, no card needed.",
   },
   hero: {
     title: "Let your business give you back your time",
-    lead: "Your business in one online schedule, connected to your chat tool: bookings, services, and customers.",
+    lead: "Your bookings, your services, and your customers, in one online schedule.",
     cta: "Try Luzmai",
     trial: "14-day trial, no card needed.",
   },
@@ -97,7 +97,7 @@ const en: typeof es = {
     play: "Resume the videos",
   },
   products: {
-    title: "Two products with one purpose: to give you back your time.",
+    title: "One purpose: to give you back your time.",
     business: {
       statement:
         "Your schedule, your services, your customers, and your team, in one place.",
