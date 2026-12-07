@@ -4,9 +4,14 @@
  * then, in this order, the language switch as a code ("EN" on a Spanish page), "Iniciar sesión"
  * (the soft button) and "Probar Luzmai" (the ink button). Below Tailwind's lg width the links
  * collapse behind one menu button, and "Probar Luzmai" stays beside it. The row never wraps: below
- * the xs width (382 px) the logo takes its small size, and below the 2xs width (348 px) "Probar
- * Luzmai" moves to the end of the menu. Both were measured with the fallback font, the wider one
- * (src/styles/tokens.css).
+ * the xs width (358 px, measured with the fallback font, the wider one: src/styles/tokens.css)
+ * "Probar Luzmai" moves to the end of the menu.
+ * Beside the menu button, "Probar Luzmai" hides while the page's own call to try Luzmai (Button's
+ * pageCta) is in view below the header, so the phone does not show the same button twice; it
+ * appears once that button has scrolled away. One IntersectionObserver watches it. Hidden, it keeps
+ * its box (nothing shifts), takes no focus and is not read (visibility). Before the script runs it
+ * is already hidden on a page that has such a button, so it does not blink; without scripting it
+ * always shows. A page with no such button shows it always.
  * Both buttons follow the disclosure pattern: aria-expanded, Escape closes and returns focus, a
  * click outside closes. A link followed inside the header closes them too, so the stuck header
  * does not cover the place it leads to (/#planes).
@@ -67,7 +72,7 @@ const linkClass =
       <Logo animated />
     </a>
     <div class="ml-auto flex items-center gap-1 lg:hidden">
-      <span class="hidden 2xs:flex">
+      <span class="hidden xs:flex" data-header-cta>
         <Button href={links.signUp} size="sm">
           {t("tryLuzmai")}
         </Button>
@@ -194,7 +199,7 @@ const linkClass =
         <Button href={links.signIn} variant="soft" size="sm">
           {t("signIn")}
         </Button>
-        <span class="hidden max-2xs:flex lg:flex">
+        <span class="hidden max-xs:flex lg:flex">
           <Button href={links.signUp} size="sm">
             {t("tryLuzmai")}
           </Button>
@@ -224,7 +229,35 @@ const linkClass =
         "--header-height",
         `${header.offsetHeight}px`,
       );
-    new ResizeObserver(syncHeight).observe(header);
+    // The page's own call to try Luzmai is out of view when it is out of the viewport or under the
+    // header. The observer is made again whenever the header's height changes: the script can run
+    // before the styles apply (WebKit), when the header is still several rows tall.
+    const pageCta = document.querySelector("[data-page-cta]");
+    const headerCta = header.querySelector("[data-header-cta]");
+    let ctaObserver: IntersectionObserver | undefined;
+    let observedHeight = -1;
+    const watchPageCta = () => {
+      if (!pageCta || !headerCta || header.offsetHeight === observedHeight) {
+        return;
+      }
+      observedHeight = header.offsetHeight;
+      ctaObserver?.disconnect();
+      ctaObserver = new IntersectionObserver(
+        ([entry]) => {
+          headerCta.toggleAttribute(
+            "data-shown",
+            !(entry?.isIntersecting ?? false),
+          );
+        },
+        { rootMargin: `-${observedHeight}px 0px 0px 0px` },
+      );
+      ctaObserver.observe(pageCta);
+    };
+
+    new ResizeObserver(() => {
+      syncHeight();
+      watchPageCta();
+    }).observe(header);
 
     const setOpen = (button: HTMLButtonElement, open: boolean) => {
       const panel = panelOf(button);
@@ -319,3 +352,24 @@ const linkClass =
     }
   }
 </script>
+
+<style>
+  [data-header-cta] {
+    transition:
+      opacity 0.2s ease-out,
+      visibility 0.2s;
+  }
+
+  @media (scripting: enabled) {
+    :global(html:has([data-page-cta])) [data-header-cta]:not([data-shown]) {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-header-cta] {
+      transition: none;
+    }
+  }
+</style>

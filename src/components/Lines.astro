@@ -1,0 +1,21 @@
+---
+/*
+ * Text the copy sets in lines: each line its own block, so it breaks where the copy says. With
+ * `from="lg"` the lines break only from Tailwind's lg width and wrap as one text below it. A space
+ * sits between the lines, so the words never run together when they wrap as one, and a screen
+ * reader reads one sentence after the other, with no line break in the accessible name.
+ */
+interface Props {
+  lines: string[];
+  from?: "lg";
+}
+
+const { lines, from } = Astro.props;
+---
+
+{lines.map((line, index) => (
+  <>
+    {index > 0 && " "}
+    <span class={from === "lg" ? "lg:block" : "block"}>{line}</span>
+  </>
+))}

@@ -1,8 +1,9 @@
 ---
 /*
- * The label above a section's title: the logo's three dots (rose at 50, 75 and 100 %), then the
- * label in capitals. On a dark surface (navy) the label turns mint, as the canvas sets it there;
- * slate would not show. The dots stay rose on both.
+ * The label above a section's title, in capitals, with no mark before it: the logo's three dots
+ * read as a heavy bullet beside a small label, so they stay in the logo, the quote of /about and
+ * the typing dots only. On a dark surface (navy) the label turns mint, as the canvas sets it
+ * there; slate would not show. A pill may follow the label inside it ("Próximamente").
  */
 interface Props {
   surface?: "light" | "dark";
@@ -13,33 +14,9 @@ const { surface = "light" } = Astro.props;
 
 <p
   class:list={[
-    "flex items-center gap-2 text-label uppercase",
+    "text-label uppercase",
     surface === "light" ? "text-slate" : "text-mint",
   ]}
 >
-  <svg
-    viewBox="0 0 20 6"
-    class="h-1.5 w-5 flex-none text-rose"
-    aria-hidden="true"
-    focusable="false"
-  >
-    <circle
-      cx="3"
-      cy="3"
-      r="2.5"
-      fill="currentColor"
-      fill-opacity="0.5"
-    ></circle>
-    <circle
-      cx="10"
-      cy="3"
-      r="2.5"
-      fill="currentColor"
-      fill-opacity="0.75"
-    ></circle>
-    <circle cx="17" cy="3" r="2.5" fill="currentColor"></circle>
-  </svg>
-  <span>
-    <slot />
-  </span>
+  <slot />
 </p>

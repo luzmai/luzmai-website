@@ -15,6 +15,7 @@ import { localizedLinks } from "../../i18n/ui";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Button from "../Button.astro";
 import Eyebrow from "../Eyebrow.astro";
+import Lines from "../Lines.astro";
 import Video from "../media/Video.astro";
 
 const lang = langFromPath(Astro.url.pathname);
@@ -31,7 +32,9 @@ const links = localizedLinks(lang);
     <div class="mx-auto flex max-w-page flex-col gap-6">
       <Eyebrow>{copy.eyebrow}</Eyebrow>
       <h1 class="max-w-5xl text-display-xl">{copy.heading}</h1>
-      <p class="max-w-xl text-lead text-slate">{copy.lead}</p>
+      <p class="max-w-xl text-lead text-slate">
+        <Lines lines={copy.lead} />
+      </p>
     </div>
   </section>
 

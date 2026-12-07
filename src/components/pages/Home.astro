@@ -96,7 +96,9 @@ const assistant = copy.products.assistant;
         <h1 class="text-display text-slate">{copy.hero.title}</h1>
         <p class="max-w-90 text-lead text-slate">{copy.hero.lead}</p>
         <div class="flex flex-col items-start gap-3 lg:items-end">
-          <Button href={links.signUp}>{copy.hero.cta}</Button>
+          <Button href={links.signUp} pageCta>
+            {copy.hero.cta}
+          </Button>
           <p class="text-small text-slate-soft">{copy.hero.trial}</p>
         </div>
       </div>
@@ -176,6 +178,7 @@ const assistant = copy.products.assistant;
         eyebrow={t("about")}
         title={copy.story.title}
         body={copy.story.body}
+        closing={copy.story.closing}
         link={{ label: copy.story.link, href: links.about }}
         imageClass="object-[62%_55%]"
       />
