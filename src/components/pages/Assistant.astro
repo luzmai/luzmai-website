@@ -5,7 +5,7 @@
  * from the tokens.
  */
 import { Picture } from "astro:assets";
-import sunset from "../../assets/media/assistant-closing-sunset.jpg";
+import closingPhoto from "../../assets/media/assistant-closing-break.jpg";
 import assistant from "../../i18n/pages/assistant";
 import { langFromPath } from "../../i18n/routing";
 import { localizedLinks, useTranslations } from "../../i18n/ui";
@@ -40,7 +40,9 @@ const links = localizedLinks(lang);
         <h1 class="text-display text-slate">{copy.heading}</h1>
         <p class="max-w-xl text-lead text-slate">{copy.lead}</p>
         <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Button href={links.signUp}>{copy.cta}</Button>
+          <Button href={links.signUp} pageCta>
+            {copy.cta}
+          </Button>
           <p class="text-small text-slate-soft">{copy.ctaNote}</p>
         </div>
       </div>
@@ -163,7 +165,7 @@ const links = localizedLinks(lang);
       <div class="flex flex-col items-center justify-center gap-12 lg:flex-row lg:gap-20">
         {/* Decorative, in the box of the about page's closing video: 480 px wide at most. */}
         <Picture
-          src={sunset}
+          src={closingPhoto}
           alt=""
           formats={["avif", "webp"]}
           widths={[320, 480, 640, 960]}

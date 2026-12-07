@@ -23,11 +23,11 @@ const es = {
   meta: {
     title: "Luzmai — Que su negocio le devuelva tiempo",
     description:
-      "Que su negocio le devuelva tiempo. Sus citas, sus servicios y sus clientes, en una sola agenda en línea. Prueba de 14 días, sin tarjeta.",
+      "Que su negocio le devuelva tiempo. Su agenda en línea, hoy. Su asistente con inteligencia artificial, muy pronto. Prueba de 14 días, sin tarjeta.",
   },
   hero: {
     title: "Que su negocio le devuelva tiempo",
-    lead: "Sus citas, sus servicios y sus clientes, en una sola agenda en línea.",
+    lead: "Su agenda en línea, hoy. Su asistente con inteligencia artificial, muy pronto.",
     cta: "Probar Luzmai",
     trial: "Prueba de 14 días, sin tarjeta.",
   },
@@ -70,8 +70,9 @@ const es = {
     },
   },
   story: {
-    title: "Todo buen producto nace de una buena historia.",
-    body: "Luzmai lleva el nombre de Luz María: repostera, comerciante, madre y emprendedora, siempre al servicio de los demás. Esta es la nuestra. Esperamos que la de su negocio también lo sea.",
+    title: ["Todo buen producto", "nace de una buena historia."],
+    body: "Luzmai lleva el nombre de Luz María: repostera, comerciante, madre y emprendedora, siempre al servicio de los demás.",
+    closing: ["Esta es la nuestra.", "Escribamos juntos la de su negocio."],
     link: "Leer la historia de Luz María",
     alt: "Manos de una abuela que amasan sobre la mesa de la cocina",
   },
@@ -81,11 +82,11 @@ const en: typeof es = {
   meta: {
     title: "Luzmai — Let your business give you back your time",
     description:
-      "Let your business give you back your time. Your bookings, your services, and your customers, in one online schedule. 14-day trial, no card needed.",
+      "Let your business give you back your time. Your online schedule, today. Your AI assistant, coming soon. 14-day trial, no card needed.",
   },
   hero: {
     title: "Let your business give you back your time",
-    lead: "Your bookings, your services, and your customers, in one online schedule.",
+    lead: "Your online schedule, today. Your AI assistant, coming soon.",
     cta: "Try Luzmai",
     trial: "14-day trial, no card needed.",
   },
@@ -128,8 +129,9 @@ const en: typeof es = {
     },
   },
   story: {
-    title: "Every good product starts with a good story.",
-    body: "Luzmai is named after Luz María: baker, merchant, mother, and entrepreneur, always serving others. This is ours. We hope your business's story is one too.",
+    title: ["Every good product", "is born from a good story."],
+    body: "Luzmai is named after Luz María: baker, merchant, mother, and entrepreneur, always serving others.",
+    closing: ["This is ours.", "Let's write yours together."],
     link: "Read Luz María's story",
     alt: "A grandmother's hands kneading dough on the kitchen table",
   },

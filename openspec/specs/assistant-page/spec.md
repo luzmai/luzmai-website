@@ -81,7 +81,7 @@ Every string a person reads on the page SHALL come from the page's copy file (or
 
 ### Requirement: FR-6 The eyebrow reads on a dark surface
 
-The shared `Eyebrow` SHALL accept `surface: "dark"`, which sets its label in mint and keeps the rose dots; without the prop it SHALL render as before.
+The shared `Eyebrow` SHALL accept `surface: "dark"`, which sets its label in mint; without the prop the label SHALL be slate. On both surfaces the label SHALL have no dots before it.
 
 #### Scenario: AC-10 Eyebrow on navy
 

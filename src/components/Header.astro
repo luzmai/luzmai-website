@@ -4,9 +4,16 @@
  * then, in this order, the language switch as a code ("EN" on a Spanish page), "Iniciar sesión"
  * (the soft button) and "Probar Luzmai" (the ink button). Below Tailwind's lg width the links
  * collapse behind one menu button, and "Probar Luzmai" stays beside it. The row never wraps: below
- * the xs width (382 px) the logo takes its small size, and below the 2xs width (348 px) "Probar
- * Luzmai" moves to the end of the menu. Both were measured with the fallback font, the wider one
- * (src/styles/tokens.css).
+ * the xs width (358 px, measured with the fallback font, the wider one: src/styles/tokens.css)
+ * "Probar Luzmai" moves to the end of the menu.
+ * Beside the menu button, on a page with its own call to try Luzmai (Button's pageCta), "Probar
+ * Luzmai" shows only once that button has scrolled out above the header: while it is in view, or
+ * still below the screen (a short screen), the header's stays hidden, so the phone never shows the
+ * same button twice and the header's appears on scroll. One IntersectionObserver watches it. Hidden,
+ * it keeps its box (nothing shifts), takes no focus and is not read (visibility); if it has the
+ * focus when it should hide, it hides once the focus leaves it. Before the script runs it is
+ * already hidden on such a page, so it does not blink; without scripting it always shows. On a page
+ * with no such button it always shows.
  * Both buttons follow the disclosure pattern: aria-expanded, Escape closes and returns focus, a
  * click outside closes. A link followed inside the header closes them too, so the stuck header
  * does not cover the place it leads to (/#planes).
@@ -18,6 +25,11 @@
  * which an IntersectionObserver reports, with no scroll listener. The header's height goes to
  * --header-height on <html>, which global.css's scroll-padding reads, so an anchor and the focused
  * element are never under it (WCAG 2.4.11), whatever its height.
+ * From lg, once scrolled, the bar gets shorter: its row's padding goes from 24 to 12 px (97 to
+ * 73 px). The space it gives up becomes the header's bottom margin over the same 0.2 s, so the
+ * header keeps its full height in the page's flow and nothing below it moves (no layout shift, and
+ * no feedback at the scroll threshold); the page shows through that margin, which takes no clicks.
+ * --header-height follows the painted bar. Without the script the bar keeps its full height.
  */
 import { pagePath, type Lang } from "../i18n/routing";
 import {
@@ -52,12 +64,12 @@ const linkClass =
   class="pointer-events-none absolute top-0 left-0 size-px"
 ></div>
 <header
-  class="sticky top-0 z-10 border-b border-transparent bg-paper px-gutter transition-colors data-scrolled:border-line max-lg:max-h-dvh max-lg:overflow-y-auto"
+  class="sticky top-0 z-10 border-b border-transparent bg-paper px-gutter transition-[margin-bottom,border-color] duration-200 ease-out data-scrolled:border-line max-lg:max-h-dvh max-lg:overflow-y-auto lg:data-scrolled:mb-6"
   data-site-header
 >
   <nav
     aria-label={t("navLabel")}
-    class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-3 gap-y-2 py-6 lg:gap-x-8"
+    class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-3 gap-y-2 py-6 transition-[padding] duration-200 ease-out lg:gap-x-8 lg:in-data-scrolled:py-3"
   >
     <a
       href={links.home}
@@ -67,7 +79,7 @@ const linkClass =
       <Logo animated />
     </a>
     <div class="ml-auto flex items-center gap-1 lg:hidden">
-      <span class="hidden 2xs:flex">
+      <span class="hidden xs:flex" data-header-cta>
         <Button href={links.signUp} size="sm">
           {t("tryLuzmai")}
         </Button>
@@ -194,7 +206,7 @@ const linkClass =
         <Button href={links.signIn} variant="soft" size="sm">
           {t("signIn")}
         </Button>
-        <span class="hidden max-2xs:flex lg:flex">
+        <span class="hidden max-xs:flex lg:flex">
           <Button href={links.signUp} size="sm">
             {t("tryLuzmai")}
           </Button>
@@ -224,7 +236,57 @@ const linkClass =
         "--header-height",
         `${header.offsetHeight}px`,
       );
-    new ResizeObserver(syncHeight).observe(header);
+    // The header's button shows once the page's own button is above the header's bottom edge, and
+    // not while that one is in view or still below the screen. The observed area starts at the
+    // header's bottom edge and runs far below the screen, so "below the screen" also counts as
+    // inside it: a jump from past the button straight to above it (Home, a link to the top) still
+    // crosses the area's edge and reports. The observer is made again whenever the header's height
+    // changes: the script can run before the styles apply (WebKit), when the header is still
+    // several rows tall. From lg the button beside the menu button is not shown, so nothing is
+    // watched there (the bar's height changes on every frame of its shrink); crossing back below
+    // lg watches again. A button with the focus is not hidden under it.
+    const wide = window.matchMedia("(width >= 64rem)");
+    const pageCta = document.querySelector("[data-page-cta]");
+    const headerCta = header.querySelector("[data-header-cta]");
+    let ctaObserver: IntersectionObserver | undefined;
+    let observedHeight = -1;
+    let ctaShown = false;
+    const applyCta = () => {
+      if (!headerCta) return;
+      if (!ctaShown && headerCta.contains(document.activeElement)) return;
+      headerCta.toggleAttribute("data-shown", ctaShown);
+    };
+    headerCta?.addEventListener("focusout", applyCta);
+    const watchPageCta = () => {
+      if (wide.matches) {
+        ctaObserver?.disconnect();
+        ctaObserver = undefined;
+        observedHeight = -1;
+        return;
+      }
+      if (!pageCta || !headerCta || header.offsetHeight === observedHeight) {
+        return;
+      }
+      observedHeight = header.offsetHeight;
+      ctaObserver?.disconnect();
+      ctaObserver = new IntersectionObserver(
+        (entries) => {
+          const entry = entries.at(-1);
+          if (!entry) return;
+          const top = entry.rootBounds?.top ?? observedHeight;
+          ctaShown =
+            !entry.isIntersecting && entry.boundingClientRect.bottom <= top;
+          applyCta();
+        },
+        { rootMargin: `-${observedHeight}px 0px 100000px 0px` },
+      );
+      ctaObserver.observe(pageCta);
+    };
+
+    new ResizeObserver(() => {
+      syncHeight();
+      watchPageCta();
+    }).observe(header);
 
     const setOpen = (button: HTMLButtonElement, open: boolean) => {
       const panel = panelOf(button);
@@ -287,9 +349,9 @@ const linkClass =
     const menuButton = toggles.find(
       (button) => button.getAttribute("aria-controls") === "site-menu",
     );
-    const wide = window.matchMedia("(width >= 64rem)");
     wide.addEventListener("change", (event) => {
       if (event.matches && menuButton) setOpen(menuButton, false);
+      watchPageCta();
     });
 
     // The phone's menu closes when the focus moves out of the header, as "Productos" does out of
@@ -319,3 +381,24 @@ const linkClass =
     }
   }
 </script>
+
+<style>
+  [data-header-cta] {
+    transition:
+      opacity 0.2s ease-out,
+      visibility 0.2s;
+  }
+
+  @media (scripting: enabled) {
+    :global(html:has([data-page-cta])) [data-header-cta]:not([data-shown]) {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-header-cta] {
+      transition: none;
+    }
+  }
+</style>

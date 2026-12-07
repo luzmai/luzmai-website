@@ -5,7 +5,7 @@
 # Usage: pnpm media. docs/media.md explains the choices; this file holds the commands.
 #
 #   MEDIA_MASTERS  folder with the Pexels videos (default ../recursos/videos)
-#   MEDIA_PHOTOS   folder with story-hands-dough.jpg and the Pexels sunset photo
+#   MEDIA_PHOTOS   folder with story-hands-dough.jpg and the Pexels photo of the Assistant's closing
 #                  (default: the parent of MEDIA_MASTERS)
 #
 # Relative paths are read from the repository root. Needs ffmpeg with libx264, libvpx-vp9 and
@@ -41,7 +41,7 @@ clips=(
   "about-closing   4087104-uhd_3840_2160_25fps.mp4 9.12  8   3142:2160:349:0 960  660  9.12   1000k 800k"
 )
 story="$photos/story-hands-dough.jpg"
-sunset="$photos/pexels-april-cortuna-2148393910-38911300.jpg"
+closing="$photos/pexels-arina-krasnikova-5951380.jpg"
 luz="design/assets/luz-maria.jpg"
 
 # Every input is checked before anything is encoded, so a missing master never leaves half a set.
@@ -51,7 +51,7 @@ for clip in "${clips[@]}"; do
   [[ -f "$masters/$master" ]] || { echo "media: missing master $masters/$master (set MEDIA_MASTERS)" >&2; missing=1; }
 done
 [[ -f "$story" ]] || { echo "media: missing $story (set MEDIA_PHOTOS)" >&2; missing=1; }
-[[ -f "$sunset" ]] || { echo "media: missing $sunset (set MEDIA_PHOTOS)" >&2; missing=1; }
+[[ -f "$closing" ]] || { echo "media: missing $closing (set MEDIA_PHOTOS)" >&2; missing=1; }
 [[ -f "$luz" ]] || { echo "media: missing $luz" >&2; missing=1; }
 (( missing == 0 )) || exit 1
 
@@ -103,12 +103,13 @@ echo "media: story-hands-dough"
 "${ff[@]}" -i "$story" -frames:v 1 -vf "scale=2400:-2:flags=lanczos" \
   -q:v 4 "${clean[@]}" -f image2 -c:v mjpeg "$out/story-hands-dough.jpg"
 
-# The Assistant's closing photo: the 3024 x 4032 portrait cut to the 16:11 box of the about video,
-# full width, from y = 1400, so the tree's top, the sun and the hills are inside; then 1920 x 1320.
-# astro:assets makes the AVIF and JPEG widths from it at build.
-echo "media: assistant-closing-sunset"
-"${ff[@]}" -i "$sunset" -frames:v 1 -vf "crop=3024:2079:0:1400,scale=1920:1320:flags=lanczos" \
-  -q:v 3 "${clean[@]}" -f image2 -c:v mjpeg "$out/assistant-closing-sunset.jpg"
+# The Assistant's closing photo: the 2336 x 3500 portrait cut to the 16:11 box of the about video,
+# full width, from y = 960, so the laptop, his head and his hands behind it are inside; the box is
+# too short for the top of his hair and the whole of his hands both, and the hands win. Then
+# 1920 x 1320. astro:assets makes the AVIF and WebP widths from it at build.
+echo "media: assistant-closing-break"
+"${ff[@]}" -i "$closing" -frames:v 1 -vf "crop=2336:1606:0:960,scale=1920:1320:flags=lanczos" \
+  -q:v 3 "${clean[@]}" -f image2 -c:v mjpeg "$out/assistant-closing-break.jpg"
 
 # Luz María's photo (the founder's, used only on /about) is already web-sized. Its EXIF and IPTC
 # go; its Display P3 profile stays, or the colors shift. exiftool copies the JPEG data untouched;

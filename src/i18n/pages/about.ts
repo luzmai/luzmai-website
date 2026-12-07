@@ -15,7 +15,7 @@ const es = {
   },
   eyebrow: "Nosotros",
   heading: "Todo buen producto nace de una buena historia.",
-  lead: "Esta es la nuestra. Esperamos que la de su negocio también lo sea.",
+  lead: ["Esta es la nuestra.", "Escribamos juntos la de su negocio."],
   founder: {
     photoAlt: "Luz María en la puerta de su casa, con delantal",
     statement:
@@ -65,7 +65,7 @@ const en: typeof es = {
   },
   eyebrow: "About us",
   heading: "Every good product is born from a good story.",
-  lead: "This is ours. We hope your business's story is a good one too.",
+  lead: ["This is ours.", "Let's write yours together."],
   founder: {
     photoAlt: "Luz María in the doorway of her house, wearing an apron",
     statement:

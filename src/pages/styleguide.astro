@@ -114,8 +114,9 @@ const copy = {
   ],
   story: {
     eyebrow: "Nosotros",
-    title: "Todo buen producto nace de una buena historia.",
-    body: "Luzmai lleva el nombre de Luz María: repostera, comerciante, madre y emprendedora, siempre al servicio de los demás. Esta es la nuestra. Esperamos que la de su negocio también lo sea.",
+    title: ["Todo buen producto", "nace de una buena historia."],
+    body: "Luzmai lleva el nombre de Luz María: repostera, comerciante, madre y emprendedora, siempre al servicio de los demás.",
+    closing: ["Esta es la nuestra.", "Escribamos juntos la de su negocio."],
     link: "Leer la historia de Luz María",
     alt: "Manos de una abuela que amasan sobre la mesa de la cocina",
   },
@@ -181,6 +182,12 @@ const propsClass = "text-small text-slate";
               <Eyebrow>{copy.productsEyebrow}</Eyebrow>
               <Eyebrow>{copy.plansEyebrow}</Eyebrow>
               <Eyebrow>{copy.story.eyebrow}</Eyebrow>
+              <Eyebrow>
+                {copy.assistant.name}{" "}
+                <span class="ms-1 inline-flex align-middle">
+                  <Pill caps>{copy.soon}</Pill>
+                </span>
+              </Eyebrow>
             </div>
             <p class={propsClass}>surface="light"</p>
           </div>
@@ -364,6 +371,7 @@ const propsClass = "text-small text-slate";
           eyebrow={copy.story.eyebrow}
           title={copy.story.title}
           body={copy.story.body}
+          closing={copy.story.closing}
           link={{ label: copy.story.link, href: links.about }}
         />
       </section>

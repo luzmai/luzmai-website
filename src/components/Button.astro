@@ -5,15 +5,20 @@
  * "soft" is the header's light button, on paper only: rose at 15 % behind ink text. Rose as text
  * on paper is 3.0:1, below the 4.5:1 text needs, so rose is the background and the text is ink.
  *
- * "sm" is the header's size, 40 px tall with 20 px sides (16 px on a narrow phone, below the xs
- * width, so the phone's row fits), in weight 400 like the header's links; "md", the content's, is
- * 500. Its target still reaches 44 px: the ::after reaches 2 px above and below the button.
+ * "sm" is the header's size, 40 px tall with 20 px sides, in weight 400 like the header's links;
+ * "md", the content's, is 500. Its target still reaches 44 px: the ::after reaches 2 px above and
+ * below the button.
  */
 type Props = {
   href: string;
   size?: "md" | "sm";
   /** Fills the width of its container, as the button of a plan card does. */
   wide?: boolean;
+  /**
+   * The page's own call to try Luzmai, in its hero. On a phone, the header's "Probar Luzmai"
+   * shows only once this one has scrolled out above the header (Header.astro). One per page.
+   */
+  pageCta?: boolean;
 } & (
   | { variant?: "primary" | "secondary"; surface?: "light" | "dark" }
   | { variant: "soft"; surface?: "light" }
@@ -25,6 +30,7 @@ const {
   surface = "light",
   size = "md",
   wide = false,
+  pageCta = false,
 } = Astro.props;
 
 const styles = {
@@ -45,11 +51,12 @@ const tone =
 
 <a
   href={href}
+  data-page-cta={pageCta ? "" : undefined}
   class:list={[
     "inline-flex items-center justify-center rounded-control text-center text-body transition-colors",
     size === "md"
       ? "min-h-12 px-6 font-medium"
-      : "relative min-h-10 px-4 font-normal after:absolute after:inset-x-0 after:-inset-y-0.5 xs:px-5",
+      : "relative min-h-10 px-5 font-normal after:absolute after:inset-x-0 after:-inset-y-0.5",
     tone,
     { "w-full": wide },
   ]}

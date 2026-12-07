@@ -6,16 +6,16 @@ Credits for the stock files: `docs/credits.md`.
 
 ## The files
 
-| File                           | What                                         | Size and format                                                                                                |
-| ------------------------------ | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `hero-01-work.{webm,mp4}`      | Home hero, slide 1 (Pexels 7393133)          | 1280 × 1040 (16:13), 7 s, no audio. WebM VP9 and MP4 H.264 with `faststart`                                    |
-| `hero-02-pause.{webm,mp4}`     | Home hero, slide 2 (Pexels 4115528)          | 1280 × 1040, 8 s, same formats                                                                                 |
-| `hero-03-family.{webm,mp4}`    | Home hero, slide 3 (Pexels 6970193)          | 1280 × 1040, 8 s, same formats                                                                                 |
-| `about-closing.{webm,mp4}`     | About, closing section (Pexels 4087104)      | 960 × 660 (16:11), 8 s, same formats                                                                           |
-| `<video>-poster.{avif,jpg}`    | The poster of each video                     | The video's size. The design's still of that clip, cropped like the video                                      |
-| `story-hands-dough.jpg`        | Home, story section (Pexels 19987144)        | 2400 px wide; `<Picture>` makes the served sizes                                                               |
-| `assistant-closing-sunset.jpg` | Assistant, closing section (Pexels 38911300) | 1920 × 1320 (16:11), cut from the portrait master on the sun and the hills; `<Picture>` makes the served sizes |
-| `luz-maria.jpg`                | About only                                   | 800 × 1204, as the founder provided it, metadata stripped, Display P3 profile kept                             |
+| File                          | What                                        | Size and format                                                                                                             |
+| ----------------------------- | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `hero-01-work.{webm,mp4}`     | Home hero, slide 1 (Pexels 7393133)         | 1280 × 1040 (16:13), 7 s, no audio. WebM VP9 and MP4 H.264 with `faststart`                                                 |
+| `hero-02-pause.{webm,mp4}`    | Home hero, slide 2 (Pexels 4115528)         | 1280 × 1040, 8 s, same formats                                                                                              |
+| `hero-03-family.{webm,mp4}`   | Home hero, slide 3 (Pexels 6970193)         | 1280 × 1040, 8 s, same formats                                                                                              |
+| `about-closing.{webm,mp4}`    | About, closing section (Pexels 4087104)     | 960 × 660 (16:11), 8 s, same formats                                                                                        |
+| `<video>-poster.{avif,jpg}`   | The poster of each video                    | The video's size. The design's still of that clip, cropped like the video                                                   |
+| `story-hands-dough.jpg`       | Home, story section (Pexels 19987144)       | 2400 px wide; `<Picture>` makes the served sizes                                                                            |
+| `assistant-closing-break.jpg` | Assistant, closing section (Pexels 5951380) | 1920 × 1320 (16:11), cut from the portrait master on the laptop, his head and his hands; `<Picture>` makes the served sizes |
+| `luz-maria.jpg`               | About only                                  | 800 × 1204, as the founder provided it, metadata stripped, Display P3 profile kept                                          |
 
 Every file stays under 25 MiB, the most Workers static assets serve. A hero is about 1 to 1.3 MB per format, a poster about 20 to 45 KB in AVIF and 45 to 100 KB in JPEG.
 
@@ -26,7 +26,7 @@ pnpm media                                    # masters in ../recursos/videos
 MEDIA_MASTERS=/path/to/videos pnpm media      # elsewhere
 ```
 
-`scripts/media/build.sh` holds every ffmpeg command and the table of clips: master, start, length, crop and poster frame. A re-crop or a new clip is one line there, then `pnpm media` and a commit of the outputs. The masters never enter the repository. `MEDIA_PHOTOS` points at the folder with `story-hands-dough.jpg` and the sunset photo's master (default: the parent of `MEDIA_MASTERS`). It checks that every master and photo exists before it encodes anything. It needs ffmpeg with libx264, libvpx-vp9 and libsvtav1, and exiftool or the `sharp` dev dependency for Luz María's photo: exiftool strips the metadata without touching the image; sharp re-encodes it once at quality 90. Both keep its Display P3 profile, which ffmpeg would drop. Two runs on the same masters with the same tools write the same bytes.
+`scripts/media/build.sh` holds every ffmpeg command and the table of clips: master, start, length, crop and poster frame. A re-crop or a new clip is one line there, then `pnpm media` and a commit of the outputs. The masters never enter the repository. `MEDIA_PHOTOS` points at the folder with `story-hands-dough.jpg` and the master of the Assistant's closing photo (default: the parent of `MEDIA_MASTERS`). It checks that every master and photo exists before it encodes anything. It needs ffmpeg with libx264, libvpx-vp9 and libsvtav1, and exiftool or the `sharp` dev dependency for Luz María's photo: exiftool strips the metadata without touching the image; sharp re-encodes it once at quality 90. Both keep its Display P3 profile, which ffmpeg would drop. Two runs on the same masters with the same tools write the same bytes.
 
 How the numbers were chosen:
 
@@ -113,7 +113,7 @@ import story from "../assets/media/story-hands-dough.jpg";
 - **`widths` and `sizes`.** `widths` lists the files Astro builds; `sizes` tells the browser how wide the image shows at each breakpoint, so it picks the smallest file that is sharp. Write `sizes` from the page's layout: a wrong one downloads too much or too little.
 - **`width` and `height`.** Always explicit, in the image's aspect, so the page reserves the space before the image loads (no layout shift).
 - **`loading`.** Lazy by default. An image that is the first paint of a page takes `loading="eager"` and `fetchpriority="high"`.
-- **Crop.** A box with another aspect crops with `object-cover` and `object-position` from the design (the story photo: 62 % 55 %; Luz María: 50 % 30 %). The sunset photo is cut to its 16:11 box in `scripts/media/build.sh`, so the page shows the whole file.
+- **Crop.** A box with another aspect crops with `object-cover` and `object-position` from the design (the story photo: 62 % 55 %; Luz María: 50 % 30 %). The Assistant's closing photo is cut to its 16:11 box in `scripts/media/build.sh`, so the page shows the whole file.
 - **`alt`.** Says what the photo shows, in Spanish, from the design. Luz María's photo is used only on /about.
 
 The logo is the Logo component (LUZWEB-6).
