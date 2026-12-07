@@ -15,8 +15,8 @@ type Props = {
   /** Fills the width of its container, as the button of a plan card does. */
   wide?: boolean;
   /**
-   * The page's own call to try Luzmai, in its first screen. While it is in view, the header's
-   * "Probar Luzmai" hides on a phone (Header.astro). One per page.
+   * The page's own call to try Luzmai, in its hero. On a phone, the header's "Probar Luzmai"
+   * shows only once this one has scrolled out above the header (Header.astro). One per page.
    */
   pageCta?: boolean;
 } & (

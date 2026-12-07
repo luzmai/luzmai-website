@@ -6,12 +6,14 @@
  * collapse behind one menu button, and "Probar Luzmai" stays beside it. The row never wraps: below
  * the xs width (358 px, measured with the fallback font, the wider one: src/styles/tokens.css)
  * "Probar Luzmai" moves to the end of the menu.
- * Beside the menu button, "Probar Luzmai" hides while the page's own call to try Luzmai (Button's
- * pageCta) is in view below the header, so the phone does not show the same button twice; it
- * appears once that button has scrolled away. One IntersectionObserver watches it. Hidden, it keeps
- * its box (nothing shifts), takes no focus and is not read (visibility). Before the script runs it
- * is already hidden on a page that has such a button, so it does not blink; without scripting it
- * always shows. A page with no such button shows it always.
+ * Beside the menu button, on a page with its own call to try Luzmai (Button's pageCta), "Probar
+ * Luzmai" shows only once that button has scrolled out above the header: while it is in view, or
+ * still below the screen (a short screen), the header's stays hidden, so the phone never shows the
+ * same button twice and the header's appears on scroll. One IntersectionObserver watches it. Hidden,
+ * it keeps its box (nothing shifts), takes no focus and is not read (visibility); if it has the
+ * focus when it should hide, it hides once the focus leaves it. Before the script runs it is
+ * already hidden on such a page, so it does not blink; without scripting it always shows. On a page
+ * with no such button it always shows.
  * Both buttons follow the disclosure pattern: aria-expanded, Escape closes and returns focus, a
  * click outside closes. A link followed inside the header closes them too, so the stuck header
  * does not cover the place it leads to (/#planes).
@@ -229,13 +231,24 @@ const linkClass =
         "--header-height",
         `${header.offsetHeight}px`,
       );
-    // The page's own call to try Luzmai is out of view when it is out of the viewport or under the
-    // header. The observer is made again whenever the header's height changes: the script can run
-    // before the styles apply (WebKit), when the header is still several rows tall.
+    // The header's button shows once the page's own button is above the header's bottom edge, and
+    // not while that one is in view or still below the screen. The observed area starts at the
+    // header's bottom edge and runs far below the screen, so "below the screen" also counts as
+    // inside it: a jump from past the button straight to above it (Home, a link to the top) still
+    // crosses the area's edge and reports. The observer is made again whenever the header's height
+    // changes: the script can run before the styles apply (WebKit), when the header is still
+    // several rows tall. A button with the focus is not hidden under it.
     const pageCta = document.querySelector("[data-page-cta]");
     const headerCta = header.querySelector("[data-header-cta]");
     let ctaObserver: IntersectionObserver | undefined;
     let observedHeight = -1;
+    let ctaShown = false;
+    const applyCta = () => {
+      if (!headerCta) return;
+      if (!ctaShown && headerCta.contains(document.activeElement)) return;
+      headerCta.toggleAttribute("data-shown", ctaShown);
+    };
+    headerCta?.addEventListener("focusout", applyCta);
     const watchPageCta = () => {
       if (!pageCta || !headerCta || header.offsetHeight === observedHeight) {
         return;
@@ -243,13 +256,15 @@ const linkClass =
       observedHeight = header.offsetHeight;
       ctaObserver?.disconnect();
       ctaObserver = new IntersectionObserver(
-        ([entry]) => {
-          headerCta.toggleAttribute(
-            "data-shown",
-            !(entry?.isIntersecting ?? false),
-          );
+        (entries) => {
+          const entry = entries.at(-1);
+          if (!entry) return;
+          const top = entry.rootBounds?.top ?? observedHeight;
+          ctaShown =
+            !entry.isIntersecting && entry.boundingClientRect.bottom <= top;
+          applyCta();
         },
-        { rootMargin: `-${observedHeight}px 0px 0px 0px` },
+        { rootMargin: `-${observedHeight}px 0px 100000px 0px` },
       );
       ctaObserver.observe(pageCta);
     };
