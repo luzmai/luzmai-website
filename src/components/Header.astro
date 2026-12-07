@@ -25,6 +25,11 @@
  * which an IntersectionObserver reports, with no scroll listener. The header's height goes to
  * --header-height on <html>, which global.css's scroll-padding reads, so an anchor and the focused
  * element are never under it (WCAG 2.4.11), whatever its height.
+ * From lg, once scrolled, the bar gets shorter: its row's padding goes from 24 to 12 px (97 to
+ * 73 px). The space it gives up becomes the header's bottom margin over the same 0.2 s, so the
+ * header keeps its full height in the page's flow and nothing below it moves (no layout shift, and
+ * no feedback at the scroll threshold); the page shows through that margin, which takes no clicks.
+ * --header-height follows the painted bar. Without the script the bar keeps its full height.
  */
 import { pagePath, type Lang } from "../i18n/routing";
 import {
@@ -59,12 +64,12 @@ const linkClass =
   class="pointer-events-none absolute top-0 left-0 size-px"
 ></div>
 <header
-  class="sticky top-0 z-10 border-b border-transparent bg-paper px-gutter transition-colors data-scrolled:border-line max-lg:max-h-dvh max-lg:overflow-y-auto"
+  class="sticky top-0 z-10 border-b border-transparent bg-paper px-gutter transition-all duration-200 ease-out data-scrolled:border-line max-lg:max-h-dvh max-lg:overflow-y-auto lg:data-scrolled:mb-6"
   data-site-header
 >
   <nav
     aria-label={t("navLabel")}
-    class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-3 gap-y-2 py-6 lg:gap-x-8"
+    class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-3 gap-y-2 py-6 transition-all duration-200 ease-out lg:gap-x-8 lg:in-data-scrolled:py-3"
   >
     <a
       href={links.home}
