@@ -25,12 +25,14 @@ const withoutPageCta = [
 
 const pageCtas = (html: string) => html.match(/data-page-cta[\s>=]/g) ?? [];
 
+/** The inside of every section label (Eyebrow), found by its data-eyebrow hook. */
 const eyebrows = (html: string) =>
-  [
-    ...html.matchAll(
-      /<p class="text-label uppercase[^"]*"[^>]*>([\s\S]*?)<\/p>/g,
-    ),
-  ].map(([, inner]) => inner);
+  [...html.matchAll(/<p\b[^>]*\bdata-eyebrow\b[^>]*>([\s\S]*?)<\/p>/g)].map(
+    ([, inner]) => inner ?? "",
+  );
+
+/** The three dots in any form a label ever had: an svg, its circles, their opacities. */
+const dots = /<svg|<circle|fill-opacity/;
 
 describe("the page's own call to try Luzmai", () => {
   it.each(withPageCta)("is marked exactly once on %s", (page) => {
@@ -43,17 +45,26 @@ describe("the page's own call to try Luzmai", () => {
 });
 
 describe("section labels", () => {
-  const pages = [...withPageCta, ...withoutPageCta, "styleguide.html"];
+  const withLabels = [
+    ...withPageCta,
+    "about.html",
+    "en/about.html",
+    "styleguide.html",
+  ];
 
-  it("are found on the pages that use them", () => {
-    expect(
-      pages.flatMap((page) => eyebrows(readDist(page))).length,
-    ).toBeGreaterThan(10);
+  it.each(withLabels)("are found on %s", (page) => {
+    expect(eyebrows(readDist(page)).length).toBeGreaterThan(0);
   });
 
-  it.each(pages)("have no svg on %s", (page) => {
-    expect(
-      eyebrows(readDist(page)).filter((inner) => inner.includes("<svg")),
-    ).toEqual([]);
+  it.each(withLabels)("have no dots on %s", (page) => {
+    const labels = eyebrows(readDist(page));
+
+    expect(labels.filter((inner) => dots.test(inner))).toEqual([]);
+  });
+
+  it.each(withLabels)("start with their words on %s", (page) => {
+    const labels = eyebrows(readDist(page));
+
+    expect(labels.filter((inner) => inner.trim().startsWith("<"))).toEqual([]);
   });
 });
