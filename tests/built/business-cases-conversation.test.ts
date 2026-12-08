@@ -18,6 +18,7 @@ const pages: [string, Lang][] = [
 const text = (html: string) =>
   html
     .replace(/<[^>]+>/g, " ")
+    .replace(/&#39;/g, "'")
     .replace(/\s+/g, " ")
     .trim();
 
@@ -46,6 +47,17 @@ const items = (inside: string) => {
 
 const cases = (html: string) => items(list(html, "data-cases"));
 
+/** What a screen reader hears of some markup: the parts hidden from it removed. */
+const spoken = (html: string) =>
+  html.replace(/<(\w+)\b[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/\1>/g, " ");
+
+/** The markup of the problem section after the cases' list, up to the section's end. */
+const afterCases = (html: string) => {
+  const open = html.search(/<ol\b[^>]*\bdata-cases\b/);
+  const end = html.indexOf("</ol>", open) + "</ol>".length;
+  return open < 0 ? "" : html.slice(end, html.indexOf("</section>", end));
+};
+
 const figure = (html: string) =>
   /<figure\b[^>]*>([\s\S]*?)<\/figure>/.exec(html)?.[1] ?? "";
 
@@ -62,15 +74,28 @@ describe("the two cases", () => {
   });
 
   it.each(pages)(
-    "are followed by Luzmai Assistant, soon, on %s",
+    "are followed by the Luzmai Assistant line on %s",
     (page, lang) => {
-      const html = readDist(page);
-      const link = lang === "es" ? 'href="/assistant"' : 'href="/en/assistant"';
+      expect(text(afterCases(readDist(page)))).toContain(
+        business[lang].problem.assistant.text,
+      );
+    },
+  );
 
-      expect([
-        text(html).includes(business[lang].problem.assistant.text),
-        html.includes(link),
-      ]).toEqual([true, true]);
+  it.each(pages)(
+    "are followed by the one link to Luzmai Assistant on %s",
+    (page, lang) => {
+      const after = afterCases(readDist(page));
+      const found = [
+        ...after.matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g),
+      ].map(([, href, inside]) => ({ href, name: text(spoken(inside ?? "")) }));
+
+      expect(found).toEqual([
+        {
+          href: lang === "es" ? "/assistant" : "/en/assistant",
+          name: business[lang].problem.assistant.cta,
+        },
+      ]);
     },
   );
 });
@@ -109,16 +134,31 @@ describe("the example conversation", () => {
     },
   );
 
-  it.each(pages)("ends with the booking confirmed on %s", (page, lang) => {
-    const last = messages(readDist(page)).at(-1) ?? "";
+  it.each(pages)(
+    "names who the chat is with before the messages on %s",
+    (page, lang) => {
+      const copy = business[lang].conversation;
+      const header = figure(readDist(page)).split("<ol")[0] ?? "";
 
-    expect(text(last)).toContain(business[lang].conversation.confirmation);
-  });
+      expect(text(spoken(header))).toBe(
+        [copy.label, copy.business, copy.role].join(" "),
+      );
+    },
+  );
+
+  it.each(pages)(
+    "ends with the bot confirming the booking in plain text on %s",
+    (page, lang) => {
+      const last = messages(readDist(page)).at(-1) ?? "";
+
+      expect(text(last)).toContain(business[lang].conversation.confirmation);
+    },
+  );
 });
 
 describe("the flow beside it", () => {
   it.each(pages)(
-    "goes from the chat tool through the three operations to the agenda on %s",
+    "goes from the chat tool through the three operations to the booking in the agenda on %s",
     (page, lang) => {
       const copy = business[lang].chat;
       const flow = items(list(readDist(page), "data-flow"));
@@ -126,7 +166,12 @@ describe("the flow beside it", () => {
       expect(flow.map(text)).toEqual([
         copy.tool,
         [copy.operationsTitle, ...copy.operations].join(" "),
-        copy.agenda,
+        [
+          copy.agenda,
+          copy.booking.service,
+          copy.booking.when,
+          business[lang].agenda.confirmed,
+        ].join(" "),
       ]);
     },
   );

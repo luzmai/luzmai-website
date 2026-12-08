@@ -1,16 +1,17 @@
 ---
 /*
  * An example conversation in a business's chat tool: the customer asks for a booking, the tool's
- * bot (not Luzmai) shows the services and then the free times, and the booking is confirmed. Drawn
+ * bot (not Luzmai) shows the services and then the free times, and confirms the booking in plain
+ * text: Luzmai's own interface stays out of the business's chat. Drawn
  * in the Assistant hero's chat card (customer on mist at the left, the business on navy at the
  * right), with no third-party screen or logo.
  *
- * To assistive technology it is a figure named by its visible caption, holding an ordered list of
- * the messages, each opened by who says it. It does not move.
+ * To assistive technology it is a figure named by its visible caption: the card's header (who the
+ * chat is with), then an ordered list of the messages, each opened by who says it. It does not
+ * move.
  */
 import business from "../../i18n/pages/business";
 import type { Lang } from "../../i18n/routing";
-import Pill from "../Pill.astro";
 
 interface Props {
   lang: Lang;
@@ -18,7 +19,6 @@ interface Props {
 
 const { lang } = Astro.props;
 const copy = business[lang].conversation;
-const confirmed = business[lang].agenda.confirmed;
 
 const messages = [
   { from: "customer", text: copy.ask },
@@ -26,7 +26,7 @@ const messages = [
   { from: "customer", text: copy.serviceChoice },
   { from: "bot", text: copy.timesQuestion, options: copy.times },
   { from: "customer", text: copy.timeChoice },
-  { from: "bot", text: copy.confirmation, confirmed: true },
+  { from: "bot", text: copy.confirmation },
 ];
 ---
 
@@ -35,11 +35,11 @@ const messages = [
     {copy.label}
   </figcaption>
   <div class="overflow-hidden rounded-card bg-paper text-ink">
-    <div
-      aria-hidden="true"
-      class="flex items-center gap-3 border-b border-line px-6 py-4"
-    >
-      <span class="flex size-9 flex-none items-center justify-center rounded-full bg-navy text-small font-medium text-paper">
+    <div class="flex items-center gap-3 border-b border-line px-6 py-4">
+      <span
+        aria-hidden="true"
+        class="flex size-9 flex-none items-center justify-center rounded-full bg-navy text-small font-medium text-paper"
+      >
         {copy.initials}
       </span>
       <span class="flex flex-col">
@@ -68,11 +68,6 @@ const messages = [
                   </li>
                 ))}
               </ul>
-            )}
-            {message.confirmed && (
-              <span aria-hidden="true">
-                <Pill>{confirmed}</Pill>
-              </span>
             )}
           </li>
         ),
