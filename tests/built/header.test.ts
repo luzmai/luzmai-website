@@ -37,6 +37,16 @@ const positions = (text: string, parts: string[]) =>
 const inOrder = (at: number[]) =>
   at.every((position, i) => position > -1 && position > (at[i - 1] ?? -1));
 
+/** The class lists of the header's language switches, in source order. */
+const switchClasses = (header: string) =>
+  [...header.matchAll(/<a\b[^>]*\bdata-lang-switch\b[^>]*>/g)].map(([tag]) =>
+    (/\bclass="([^"]*)"/.exec(tag)?.[1] ?? "").split(/\s+/),
+  );
+
+/** A display utility, with or without variants: "max-lg:in-data-menu-open:inline-flex". */
+const display =
+  /^(?:[\w-]+:)*(?:hidden|block|inline|inline-block|flex|inline-flex|grid|contents)$/;
+
 describe.each(["es", "en"] as const)("the header in %s", (lang) => {
   const { logo, plans } = words[lang];
 
@@ -52,6 +62,48 @@ describe.each(["es", "en"] as const)("the header in %s", (lang) => {
       expect(header.slice(logoEnd)).toMatch(
         /^<\/a>\s*<a\b[^>]*\bdata-lang-switch\b/,
       );
+    },
+  );
+
+  it.each(pages[lang])(
+    "keeps the phone's language switch hidden from lg on %s",
+    (page) => {
+      const [phone = []] = switchClasses(headerOf(readDist(page)));
+
+      expect({
+        first: phone[0],
+        shown: phone.filter(
+          (name) =>
+            display.test(name) &&
+            name !== "hidden" &&
+            !name.startsWith("max-lg:"),
+        ),
+      }).toEqual({ first: "hidden", shown: [] });
+    },
+  );
+
+  it.each(pages[lang])(
+    "puts the wide row's language switch in the group shown only from lg on %s",
+    (page) => {
+      const header = headerOf(readDist(page));
+      const wide = header.indexOf(
+        "data-lang-switch",
+        header.indexOf("data-lang-switch") + 1,
+      );
+      const group =
+        header
+          .slice(0, wide)
+          .match(/<div\b[^>]*>/g)
+          ?.at(-1) ?? "";
+      const groupClass = (/\bclass="([^"]*)"/.exec(group)?.[1] ?? "").split(
+        /\s+/,
+      );
+      const [, own = []] = switchClasses(header);
+
+      expect({
+        group: ["hidden", "lg:flex"].every((name) => groupClass.includes(name)),
+        ownHidden: own.some((name) => /(?:^|:)hidden$/.test(name)),
+      }).toEqual({ group: true, ownHidden: false });
     },
   );
 

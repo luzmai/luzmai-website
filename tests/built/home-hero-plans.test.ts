@@ -78,6 +78,21 @@ describe("the home hero's lead", () => {
     },
   );
 
+  it.each(homes)(
+    "avoids a lone last word, with balance where pretty is unsupported, on %s",
+    (page) => {
+      const html = readDist(page);
+      const tag = /<\/h1>[\s\S]*?(<p\b[^>]*>)/.exec(html)?.[1] ?? "";
+      const names = (/\bclass="([^"]*)"/.exec(tag)?.[1] ?? "").split(/\s+/);
+
+      expect(
+        ["text-pretty", "not-supports-[text-wrap:pretty]:text-balance"].every(
+          (name) => names.includes(name),
+        ),
+      ).toBe(true);
+    },
+  );
+
   it.each(homes)("reads as one paragraph on %s", (page, lang) => {
     expect(text(lead(readDist(page)))).toBe(home[lang].hero.lead.join(" "));
   });
