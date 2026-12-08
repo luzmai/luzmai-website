@@ -8,8 +8,8 @@ import { dist, readDist } from "./dist";
 
 /*
  * The home hero's title is three fixed lines: one block span each, a plain space between them and
- * no <br>, so a screen reader reads one sentence. Its lead is one paragraph of two block lines, one
- * per sentence. Beside it, the "Funciona con" row is a list named
+ * no <br>, so a screen reader reads one sentence. Its lead is one sentence in one paragraph, at the
+ * lead size. Beside it, the "Funciona con" row is a list named
  * by its label. The plans band, on Home and Business, carries the carousel's controls and labels for
  * the widths below lg, and starts on the featured plan (Plus).
  *
@@ -64,26 +64,28 @@ const lead = (html: string) =>
     "'",
   );
 
+/** The class names of the lead's paragraph. */
+const leadClasses = (html: string) => {
+  const tag = /<\/h1>[\s\S]*?(<p\b[^>]*>)/.exec(html)?.[1] ?? "";
+  return (/\bclass="([^"]*)"/.exec(tag)?.[1] ?? "").split(/\s+/);
+};
+
 describe("the home hero's lead", () => {
   it.each(homes)(
-    "is two line blocks, one per sentence, on %s",
+    "is its one sentence, with no element inside, on %s",
     (page, lang) => {
-      const lines = [
-        ...lead(readDist(page)).matchAll(
-          /<span class="[^"]*\bblock\b[^"]*">([^<]*)<\/span>/g,
-        ),
-      ].map(([, line]) => line);
-
-      expect(lines).toEqual(home[lang].hero.lead);
+      expect(lead(readDist(page)).trim()).toBe(home[lang].hero.lead);
     },
   );
+
+  it.each(homes)("is set at the lead size on %s", (page) => {
+    expect(leadClasses(readDist(page))).toContain("text-lead");
+  });
 
   it.each(homes)(
     "avoids a lone last word, with balance where pretty is unsupported, on %s",
     (page) => {
-      const html = readDist(page);
-      const tag = /<\/h1>[\s\S]*?(<p\b[^>]*>)/.exec(html)?.[1] ?? "";
-      const names = (/\bclass="([^"]*)"/.exec(tag)?.[1] ?? "").split(/\s+/);
+      const names = leadClasses(readDist(page));
 
       expect(
         ["text-pretty", "not-supports-[text-wrap:pretty]:text-balance"].every(
@@ -92,10 +94,6 @@ describe("the home hero's lead", () => {
       ).toBe(true);
     },
   );
-
-  it.each(homes)("reads as one paragraph on %s", (page, lang) => {
-    expect(text(lead(readDist(page)))).toBe(home[lang].hero.lead.join(" "));
-  });
 });
 
 /** The items of the hero's works-with list, found by its label. */
