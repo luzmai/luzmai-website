@@ -18,12 +18,25 @@
   }
 
   /* The sticky header never covers an anchor or the focused element (WCAG 2.4.11). Header.astro
-     keeps --header-height at the header's real height (a second row, an open menu); 8 px more
-     clear the 4 px focus ring. Without the script, 96 px is the header's one-row height. */
+     keeps --header-height at the painted bar's height; 8 px more clear the 4 px focus ring.
+     Without the script, 96 px is the header's one-row height. A scroll padding on <html>, so
+     Space and Page Down also step by the screen less the bar, and no line slides under it. */
   html {
-    scroll-padding-top: calc(
+    --header-clearance: calc(
       var(--header-height, calc(var(--spacing) * 24)) + var(--spacing) * 2
     );
+    scroll-padding-top: var(--header-clearance);
+  }
+  /* The header's own controls sit inside that padded strip, so the focus landing on one (Shift+Tab
+     back to the header, Escape returning to the menu button) would scroll the page. A negative
+     scroll margin of the same size tells the browser they are already in view. Inside the open
+     phone menu the panel is its own scroller, so its links take no margin there. The padding itself
+     stays while the menu is open: WebKit scrolls the page whenever the padding changes. */
+  [data-site-header] * {
+    scroll-margin-top: calc(var(--header-clearance) * -1);
+  }
+  html[data-menu-open] #site-menu * {
+    scroll-margin-top: 0;
   }
 }
 

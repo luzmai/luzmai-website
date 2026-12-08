@@ -27,6 +27,8 @@ Every page, in both languages, meets **WCAG 2.2 level AA**. It is a requirement,
 - **With a mouse only** (no coarse pointer), the two dense controls may have a smaller target, never under the WCAG 2.5.8 minimum of 24 px: the footer's links (32 px rows) and the carousel dots (24 px). Every other target stays 44 with a mouse too.
 - Everything works with the keyboard alone, in a logical order, with no trap. The focus ring is always visible (`:focus-visible`) and never hidden by a sticky header (WCAG 2.4.11).
 - A disclosure or menu is a `button` with `aria-expanded`. Escape closes it and focus returns to the button.
+- A menu that covers the screen (the phone's menu) makes the rest of the page `inert` and keeps it from scrolling while it is open, so the focus stays in the menu; its top row is the header's own row, so nothing moves when it opens.
+- The space kept clear under the sticky header is a scroll padding on `<html>`, so Space and Page Down step by the screen less the bar. The header's own controls take a negative scroll margin of the same size, so the focus landing in the stuck header never scrolls the page. The padding does not change while the phone's menu is open: WebKit scrolls the page when it does.
 - A carousel has controls with names, a pause button, and does not move focus by itself.
 
 ## Motion

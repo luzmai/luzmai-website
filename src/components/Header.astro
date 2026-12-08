@@ -1,11 +1,15 @@
 ---
 /*
- * The site's header: the logo, "Productos" (a disclosure with the two products), Planes, Nosotros,
- * then, in this order, the language switch as a code ("EN" on a Spanish page), "Iniciar sesión"
- * (the soft button) and "Probar Luzmai" (the ink button). Below Tailwind's lg width the links
- * collapse behind one menu button, and "Probar Luzmai" stays beside it. The row never wraps: below
- * the xs width (358 px, measured with the fallback font, the wider one: src/styles/tokens.css)
- * "Probar Luzmai" moves to the end of the menu.
+ * The site's header. From Tailwind's lg width it is one row in three parts: at the left the logo
+ * with the language switch beside it, as a code ("EN" on a Spanish page) and a direct link, not a
+ * dropdown, since there are two languages; in the center "Productos" (a disclosure with the two
+ * products), Precios and Nosotros; at the right "Iniciar sesión" (the soft button) and "Probar
+ * Luzmai" (the ink button). The two side groups share the free width equally, so the navigation
+ * sits in the middle.
+ *
+ * Below lg the bar holds the logo, "Probar Luzmai" and one menu button. The row never wraps: below
+ * the xs width (358 px, measured with the fallback font, the wider one: src/styles/tokens.css) the
+ * bar's "Probar Luzmai" hides, and the menu's own stays the way to it.
  * Beside the menu button, on a page with its own call to try Luzmai (Button's pageCta), "Probar
  * Luzmai" shows only once that button has scrolled out above the header: while it is in view, or
  * still below the screen (a short screen), the header's stays hidden, so the phone never shows the
@@ -14,22 +18,33 @@
  * focus when it should hide, it hides once the focus leaves it. Before the script runs it is
  * already hidden on such a page, so it does not blink; without scripting it always shows. On a page
  * with no such button it always shows.
- * Both buttons follow the disclosure pattern: aria-expanded, Escape closes and returns focus, a
- * click outside closes. A link followed inside the header closes them too, so the stuck header
- * does not cover the place it leads to (/#planes).
+ *
+ * The phone's menu is a full-screen panel on paper. The bar stays its top row, where it was, so
+ * nothing jumps: the logo, the language switch beside it (shown only while the menu is open), and
+ * the menu button, now a close button. The bar's "Probar Luzmai" leaves the row (the panel has its
+ * own, and the language needs the room); the close button stays put at the right. Under it:
+ * "Probar Luzmai", large and centered; "Iniciar sesión" as quiet text; then the navigation as
+ * large rounded rows, the two products among them.
+ * While it is open the rest of the page is inert (no focus, not read, no clicks) and does not
+ * scroll, so the focus stays in the header. From lg the panel is `display: contents`: its list is
+ * the row's center and its own two buttons are not shown.
+ * Both disclosures (the menu, "Productos") follow the pattern: aria-expanded, Escape closes and
+ * returns focus to the button, a click outside closes. A link followed inside the header closes
+ * them too, so the stuck header does not cover the place it leads to (/#planes).
  * "Productos" also closes when the focus leaves it, the phone's menu when the focus leaves the
- * header, and the phone's menu resets at the lg width.
+ * header, and the phone's menu closes at the lg width.
  *
  * The header stays at the top while the page scrolls (sticky, on paper). Its bottom line shows
  * only once the page has scrolled: a 1 px sentinel at the top of the document leaves the viewport,
  * which an IntersectionObserver reports, with no scroll listener. The header's height goes to
- * --header-height on <html>, which global.css's scroll-padding reads, so an anchor and the focused
+ * --header-height on <html>, which global.css's scroll margin reads, so an anchor and the focused
  * element are never under it (WCAG 2.4.11), whatever its height.
- * From lg, once scrolled, the bar gets shorter: its row's padding goes from 24 to 12 px (97 to
- * 73 px). The space it gives up becomes the header's bottom margin over the same 0.2 s, so the
- * header keeps its full height in the page's flow and nothing below it moves (no layout shift, and
- * no feedback at the scroll threshold); the page shows through that margin, which takes no clicks.
- * --header-height follows the painted bar. Without the script the bar keeps its full height.
+ * Once scrolled, at every width, the bar gets shorter: its row's padding goes from 24 to 12 px (93
+ * to 69 px on a phone, 97 to 73 px from lg). The space it gives up becomes the header's bottom
+ * margin over the same 0.2 s, so the header keeps its full height in the page's flow and nothing
+ * below it moves (no layout shift, and no feedback at the scroll threshold); the page shows through
+ * that margin, which takes no clicks. --header-height follows the painted bar. Without the script
+ * the bar keeps its full height.
  */
 import { pagePath, type Lang } from "../i18n/routing";
 import {
@@ -54,8 +69,26 @@ const links = localizedLinks(lang);
 const path = pagePath(Astro.url.pathname);
 const current = (href: string) => (path === href ? "page" : undefined);
 
+// A row of the phone's menu; from lg, a plain link of the header's row.
 const linkClass =
-  "-mx-2 inline-flex min-h-12 w-full items-center rounded-control px-2 text-ink hover:text-slate lg:w-auto";
+  "flex min-h-14 w-full items-center rounded-control bg-mist px-6 text-ink hover:bg-line lg:-mx-2 lg:inline-flex lg:min-h-12 lg:w-auto lg:bg-transparent lg:px-2 lg:hover:bg-transparent lg:hover:text-slate";
+// The two products: rows of the phone's menu, and the options of "Productos" from lg. They are
+// written twice, once in each list, so the phone's menu is one flat list of links, not a list
+// inside a list behind a hidden button.
+const products = [
+  {
+    href: links.business,
+    name: t("business"),
+    summary: t("businessSummary"),
+    soon: false,
+  },
+  {
+    href: links.assistant,
+    name: t("assistant"),
+    summary: t("assistantSummary"),
+    soon: true,
+  },
+];
 ---
 
 <div
@@ -64,22 +97,36 @@ const linkClass =
   class="pointer-events-none absolute top-0 left-0 size-px"
 ></div>
 <header
-  class="sticky top-0 z-10 border-b border-transparent bg-paper px-gutter transition-[margin-bottom,border-color] duration-200 ease-out data-scrolled:border-line max-lg:max-h-dvh max-lg:overflow-y-auto lg:data-scrolled:mb-6"
+  class="sticky top-0 z-10 border-b border-transparent bg-paper px-gutter transition-[margin-bottom,border-color] duration-200 ease-out data-scrolled:mb-6 data-scrolled:border-line"
   data-site-header
 >
   <nav
     aria-label={t("navLabel")}
-    class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-3 gap-y-2 py-6 transition-[padding] duration-200 ease-out lg:gap-x-8 lg:in-data-scrolled:py-3"
+    class="mx-auto flex max-w-page items-center gap-x-3 py-6 transition-[padding] duration-200 ease-out in-data-scrolled:py-3 lg:gap-x-8"
   >
-    <a
-      href={links.home}
-      aria-label={t("logoHome")}
-      class="inline-flex min-h-11 items-center rounded-control"
-    >
-      <Logo animated />
-    </a>
+    <div class="flex items-center gap-2 lg:flex-1 lg:gap-3">
+      <a
+        href={links.home}
+        aria-label={t("logoHome")}
+        class="inline-flex min-h-11 items-center rounded-control"
+      >
+        <Logo animated />
+      </a>
+      {alternate && (
+        <a
+          href={alternate.href}
+          lang={alternate.lang}
+          hreflang={alternate.lang}
+          data-lang-switch
+          class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-control text-small font-medium text-ink underline decoration-slate-soft/60 underline-offset-4 hover:text-slate hover:decoration-slate max-lg:hidden max-lg:in-data-menu-open:inline-flex"
+        >
+          {languageCodes[alternate.lang]}
+          <span class="sr-only">{languageNames[alternate.lang]}</span>
+        </a>
+      )}
+    </div>
     <div class="ml-auto flex items-center gap-1 lg:hidden">
-      <span class="hidden xs:flex" data-header-cta>
+      <span class="flex max-xs:hidden in-data-menu-open:hidden" data-header-cta>
         <Button href={links.signUp} size="sm">
           {t("tryLuzmai")}
         </Button>
@@ -117,102 +164,114 @@ const linkClass =
         </svg>
       </button>
     </div>
-    <ul
+    <div
       id="site-menu"
-      class="hidden w-full flex-col pb-4 text-body data-open:flex lg:flex lg:w-auto lg:flex-row lg:items-center lg:gap-8 lg:pb-0"
+      class="fixed inset-x-0 top-(--header-height) bottom-0 hidden flex-col overflow-y-auto overscroll-contain bg-paper px-gutter pt-8 pb-12 max-lg:data-open:flex lg:contents"
     >
-      <li class="relative">
-        <button
-          type="button"
-          aria-expanded="false"
-          aria-controls="products-menu"
-          class="group -mx-2 inline-flex min-h-12 w-full items-center gap-2 rounded-control px-2 text-ink hover:text-slate lg:w-auto"
-        >
-          {t("products")}
-          <svg
-            viewBox="0 0 24 24"
-            class="size-3.5 transition-transform group-aria-expanded:rotate-180"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path d="M6 9l6 6 6-6"></path>
-          </svg>
-        </button>
-        <ul
-          id="products-menu"
-          class="mb-2 hidden flex-col rounded-card border border-line bg-paper p-2 shadow-card data-open:flex lg:absolute lg:top-full lg:-left-6 lg:mt-1 lg:mb-0 lg:w-84"
-        >
-          <li>
-            <a
-              href={links.business}
-              aria-current={current(links.business)}
-              class="flex flex-col gap-1 rounded-control p-4 text-ink hover:bg-mist"
-            >
-              <span class="font-medium">{t("business")}</span>
-              <span class="text-small text-slate">{t("businessSummary")}</span>
-            </a>
-          </li>
-          <li>
-            <a
-              href={links.assistant}
-              aria-current={current(links.assistant)}
-              class="flex flex-col gap-1 rounded-control p-4 text-ink hover:bg-mist"
-            >
-              <span class="flex flex-wrap items-center gap-2 font-medium">
-                {t("assistant")}
-                <Pill caps size="sm">
-                  {t("soon")}
-                </Pill>
-              </span>
-              <span class="text-small text-slate">{t("assistantSummary")}</span>
-            </a>
-          </li>
-        </ul>
-      </li>
-      <li>
-        <a href={links.plans} class={linkClass}>
-          {t("plans")}
-        </a>
-      </li>
-      <li>
-        <a
-          href={links.about}
-          aria-current={current(links.about)}
-          class={linkClass}
-        >
-          {t("about")}
-        </a>
-      </li>
-      {alternate && (
-        <li>
-          <a
-            href={alternate.href}
-            lang={alternate.lang}
-            hreflang={alternate.lang}
-            data-lang-switch
-            class:list={[linkClass, "lg:min-w-11 lg:justify-center"]}
-          >
-            {languageCodes[alternate.lang]}
-            <span class="sr-only">{languageNames[alternate.lang]}</span>
-          </a>
-        </li>
-      )}
-      <li class="flex flex-wrap items-center gap-3 pt-2 lg:pt-0">
-        <Button href={links.signIn} variant="soft" size="sm">
-          {t("signIn")}
-        </Button>
-        <span class="hidden max-xs:flex lg:flex">
-          <Button href={links.signUp} size="sm">
+      <div class="flex flex-col items-center gap-2 lg:hidden">
+        <div class="w-full max-w-80">
+          <Button href={links.signUp} wide>
             {t("tryLuzmai")}
           </Button>
-        </span>
-      </li>
-    </ul>
+        </div>
+        <a
+          href={links.signIn}
+          class="inline-flex min-h-11 items-center rounded-control px-4 text-body text-ink hover:text-slate"
+        >
+          {t("signIn")}
+        </a>
+      </div>
+      <ul class="mt-8 flex flex-col gap-2 text-body lg:mt-0 lg:flex-row lg:items-center lg:gap-8">
+        {products.map((product) => (
+          <li class="lg:hidden">
+            <a
+              href={product.href}
+              aria-current={current(product.href)}
+              class="flex flex-col gap-1 rounded-control bg-mist px-6 py-4 text-ink hover:bg-line"
+            >
+              <span class="flex flex-wrap items-center gap-2 font-medium">
+                {product.name}
+                {product.soon && (
+                  <Pill caps size="sm">
+                    {t("soon")}
+                  </Pill>
+                )}
+              </span>
+              <span class="text-small text-slate">{product.summary}</span>
+            </a>
+          </li>
+        ))}
+        <li class="relative max-lg:hidden">
+          <button
+            type="button"
+            aria-expanded="false"
+            aria-controls="products-menu"
+            class="group -mx-2 inline-flex min-h-12 items-center gap-2 rounded-control px-2 whitespace-nowrap text-ink hover:text-slate"
+          >
+            {t("products")}
+            <svg
+              viewBox="0 0 24 24"
+              class="size-3.5 transition-transform group-aria-expanded:rotate-180"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M6 9l6 6 6-6"></path>
+            </svg>
+          </button>
+          <ul
+            id="products-menu"
+            class="absolute top-full -left-6 mt-1 hidden w-84 flex-col rounded-card border border-line bg-paper p-2 shadow-card data-open:flex"
+          >
+            {products.map((product) => (
+              <li>
+                <a
+                  href={product.href}
+                  aria-current={current(product.href)}
+                  class="flex flex-col gap-1 rounded-control p-4 text-ink hover:bg-mist"
+                >
+                  <span class="flex flex-wrap items-center gap-2 font-medium">
+                    {product.name}
+                    {product.soon && (
+                      <Pill caps size="sm">
+                        {t("soon")}
+                      </Pill>
+                    )}
+                  </span>
+                  <span class="text-small text-slate">{product.summary}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </li>
+        <li>
+          <a href={links.plans} class={linkClass}>
+            {t("plans")}
+          </a>
+        </li>
+        <li>
+          <a
+            href={links.about}
+            aria-current={current(links.about)}
+            class={linkClass}
+          >
+            {t("about")}
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="hidden items-center justify-end gap-3 lg:flex lg:flex-1">
+      <Button href={links.signIn} variant="soft" size="sm">
+        {t("signIn")}
+      </Button>
+      <Button href={links.signUp} size="sm">
+        {t("tryLuzmai")}
+      </Button>
+    </div>
   </nav>
 </header>
 
@@ -228,6 +287,9 @@ const linkClass =
       document.getElementById(button.getAttribute("aria-controls") ?? "");
     const isOpen = (button: HTMLButtonElement) =>
       button.getAttribute("aria-expanded") === "true";
+    const menuButton = toggles.find(
+      (button) => button.getAttribute("aria-controls") === "site-menu",
+    );
 
     // A ResizeObserver reports a new height only before the next paint. A panel that closes as the
     // focus moves sets the height at once, so the scroll to the newly focused element uses it.
@@ -242,9 +304,9 @@ const linkClass =
     // inside it: a jump from past the button straight to above it (Home, a link to the top) still
     // crosses the area's edge and reports. The observer is made again whenever the header's height
     // changes: the script can run before the styles apply (WebKit), when the header is still
-    // several rows tall. From lg the button beside the menu button is not shown, so nothing is
-    // watched there (the bar's height changes on every frame of its shrink); crossing back below
-    // lg watches again. A button with the focus is not hidden under it.
+    // several rows tall, and the bar shrinks once scrolled. From lg the button beside the menu
+    // button is not shown, so nothing is watched there; crossing back below lg watches again. A
+    // button with the focus is not hidden under it.
     const wide = window.matchMedia("(width >= 64rem)");
     const pageCta = document.querySelector("[data-page-cta]");
     const headerCta = header.querySelector("[data-header-cta]");
@@ -288,10 +350,26 @@ const linkClass =
       watchPageCta();
     }).observe(header);
 
+    // The open phone menu covers the page: everything outside the header is inert, and the page
+    // does not scroll behind it. A classic scrollbar keeps its gutter, so the bar does not move
+    // sideways when it goes. The mark is on <html>, which global.css reads for the panel's scroll
+    // margin.
+    const html = document.documentElement;
+    const coverPage = (open: boolean) => {
+      html.toggleAttribute("data-menu-open", open);
+      Array.from(document.body.children)
+        .filter((element) => element !== header)
+        .forEach((element) => element.toggleAttribute("inert", open));
+      const gutter = window.innerWidth > html.clientWidth;
+      html.style.overflow = open ? "hidden" : "";
+      html.style.scrollbarGutter = open && gutter ? "stable" : "";
+    };
+
     const setOpen = (button: HTMLButtonElement, open: boolean) => {
       const panel = panelOf(button);
       button.setAttribute("aria-expanded", String(open));
       panel?.toggleAttribute("data-open", open);
+      if (button === menuButton) coverPage(open);
       if (!open) {
         // Closing a panel also closes the disclosures inside it.
         toggles
@@ -308,7 +386,8 @@ const linkClass =
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape") return;
       // The innermost open disclosure closes first, and its button takes the focus back. A hidden
-      // button (the phone's menu on a wide screen) is skipped: it cannot take the focus.
+      // button (the phone's menu on a wide screen, "Productos" in the phone's menu) is skipped: it
+      // cannot take the focus.
       const open = toggles
         .filter((button) => isOpen(button) && button.checkVisibility())
         .at(-1);
@@ -334,7 +413,7 @@ const linkClass =
     // relatedTarget (a click on the page, Safari not focusing a clicked link) is left to the click
     // handler, so a click inside the panel still lands.
     toggles
-      .filter((button) => button.getAttribute("aria-controls") !== "site-menu")
+      .filter((button) => button !== menuButton)
       .forEach((button) => {
         const item = button.closest("li");
         item?.addEventListener("focusout", (event) => {
@@ -345,10 +424,7 @@ const linkClass =
       });
 
     // From Tailwind's lg width the links show in a row and the menu button hides: an open phone
-    // menu would otherwise stay open, with "Productos" in it, behind a button no one can see.
-    const menuButton = toggles.find(
-      (button) => button.getAttribute("aria-controls") === "site-menu",
-    );
+    // menu would otherwise stay open, and keep the page inert, behind a button no one can see.
     wide.addEventListener("change", (event) => {
       if (event.matches && menuButton) setOpen(menuButton, false);
       watchPageCta();

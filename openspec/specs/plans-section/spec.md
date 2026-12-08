@@ -22,11 +22,11 @@ The section SHALL show Basic, Plus (mint border, "Para equipos" / "For teams"), 
 
 ### Requirement: FR-2 Links and anchor
 
-The section's id SHALL be the plans anchor of the page's language (`planes` / `plans`), so the header's "Planes" link lands on it. The Basic and Plus buttons ("Probar Luzmai" / "Try Luzmai") SHALL link to `https://app.luzmai.com/sign-up`; the Premium button to the Assistant page in the page's language.
+The section's id SHALL be the plans anchor of the page's language (`planes` / `plans`), so the header's "Precios" / "Pricing" link lands on it. The Basic and Plus buttons ("Probar Luzmai" / "Try Luzmai") SHALL link to `https://app.luzmai.com/sign-up`; the Premium button to the Assistant page in the page's language.
 
 #### Scenario: AC-3 Anchor
 
-- **WHEN** a person follows "Planes" in the header of `/`
+- **WHEN** a person follows "Precios" in the header of `/`
 - **THEN** the page scrolls to the section with id `planes` (`plans` on `/en`)
 
 #### Scenario: AC-4 Sign-up
