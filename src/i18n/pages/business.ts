@@ -3,11 +3,10 @@
  * typed as `typeof es`, no `as const`.
  *
  * Spanish is the Business artboard's (design/canvas/Main.dc.html), word for word, lists included
- * (from its `text/x-dc` block), except the meta description, the hero's lead, `problem`, `chat`
- * and `conversation`: the owner's decision of 2026-12-07 (LUZWEB-23) names the two cases (a bot in
- * the business's chat tool, or its team answering), makes the chat tool conditional, and draws an
- * example conversation, written against docs/claims-and-words.md rules 16, 17 and 19 and §1, until
- * the artboard is redrawn. In Luzmai's own voice a free time is "cupo" ("cupos libres"), as the
+ * (from its `text/x-dc` block), except the meta description. The two cases (a bot in the
+ * business's chat tool, or its team answering), the conditional chat tool, and the example
+ * conversation are the owner's decision of 2026-12-07, written against docs/claims-and-words.md
+ * rules 16, 17 and 19 and §1. In Luzmai's own voice a free time is "cupo" ("cupos libres"), as the
  * glossary and the admin's "Cupos libres" say; "horario" is a resource's weekly hours. The example
  * conversation is the business's bot, in the business's own words. "Sus datos" is docs/claims-and-words.md's wording (rules 2, 3, 4,
  * 14, 15, 18); English carries the same claims, no stronger. The hero's label ("Luzmai Business")
