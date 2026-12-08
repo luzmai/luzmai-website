@@ -72,8 +72,23 @@ const current = (href: string) => (path === href ? "page" : undefined);
 // A row of the phone's menu; from lg, a plain link of the header's row.
 const linkClass =
   "flex min-h-14 w-full items-center rounded-control bg-mist px-6 text-ink hover:bg-line lg:-mx-2 lg:inline-flex lg:min-h-12 lg:w-auto lg:bg-transparent lg:px-2 lg:hover:bg-transparent lg:hover:text-slate";
-const productClass =
-  "flex flex-col gap-1 rounded-control bg-mist px-6 py-4 text-ink hover:bg-line lg:bg-transparent lg:p-4 lg:hover:bg-mist";
+// The two products: rows of the phone's menu, and the options of "Productos" from lg. They are
+// written twice, once in each list, so the phone's menu is one flat list of links, not a list
+// inside a list behind a hidden button.
+const products = [
+  {
+    href: links.business,
+    name: t("business"),
+    summary: t("businessSummary"),
+    soon: false,
+  },
+  {
+    href: links.assistant,
+    name: t("assistant"),
+    summary: t("assistantSummary"),
+    soon: true,
+  },
+];
 ---
 
 <div
@@ -167,12 +182,31 @@ const productClass =
         </a>
       </div>
       <ul class="mt-8 flex flex-col gap-2 text-body lg:mt-0 lg:flex-row lg:items-center lg:gap-8">
-        <li class="relative">
+        {products.map((product) => (
+          <li class="lg:hidden">
+            <a
+              href={product.href}
+              aria-current={current(product.href)}
+              class="flex flex-col gap-1 rounded-control bg-mist px-6 py-4 text-ink hover:bg-line"
+            >
+              <span class="flex flex-wrap items-center gap-2 font-medium">
+                {product.name}
+                {product.soon && (
+                  <Pill caps size="sm">
+                    {t("soon")}
+                  </Pill>
+                )}
+              </span>
+              <span class="text-small text-slate">{product.summary}</span>
+            </a>
+          </li>
+        ))}
+        <li class="relative max-lg:hidden">
           <button
             type="button"
             aria-expanded="false"
             aria-controls="products-menu"
-            class="group -mx-2 inline-flex min-h-12 items-center gap-2 rounded-control px-2 whitespace-nowrap text-ink hover:text-slate max-lg:hidden"
+            class="group -mx-2 inline-flex min-h-12 items-center gap-2 rounded-control px-2 whitespace-nowrap text-ink hover:text-slate"
           >
             {t("products")}
             <svg
@@ -191,37 +225,27 @@ const productClass =
           </button>
           <ul
             id="products-menu"
-            class="flex flex-col gap-2 lg:absolute lg:top-full lg:-left-6 lg:mt-1 lg:hidden lg:w-84 lg:gap-0 lg:rounded-card lg:border lg:border-line lg:bg-paper lg:p-2 lg:shadow-card lg:data-open:flex"
+            class="absolute top-full -left-6 mt-1 hidden w-84 flex-col rounded-card border border-line bg-paper p-2 shadow-card data-open:flex"
           >
-            <li>
-              <a
-                href={links.business}
-                aria-current={current(links.business)}
-                class={productClass}
-              >
-                <span class="font-medium">{t("business")}</span>
-                <span class="text-small text-slate">
-                  {t("businessSummary")}
-                </span>
-              </a>
-            </li>
-            <li>
-              <a
-                href={links.assistant}
-                aria-current={current(links.assistant)}
-                class={productClass}
-              >
-                <span class="flex flex-wrap items-center gap-2 font-medium">
-                  {t("assistant")}
-                  <Pill caps size="sm">
-                    {t("soon")}
-                  </Pill>
-                </span>
-                <span class="text-small text-slate">
-                  {t("assistantSummary")}
-                </span>
-              </a>
-            </li>
+            {products.map((product) => (
+              <li>
+                <a
+                  href={product.href}
+                  aria-current={current(product.href)}
+                  class="flex flex-col gap-1 rounded-control p-4 text-ink hover:bg-mist"
+                >
+                  <span class="flex flex-wrap items-center gap-2 font-medium">
+                    {product.name}
+                    {product.soon && (
+                      <Pill caps size="sm">
+                        {t("soon")}
+                      </Pill>
+                    )}
+                  </span>
+                  <span class="text-small text-slate">{product.summary}</span>
+                </a>
+              </li>
+            ))}
           </ul>
         </li>
         <li>
@@ -328,10 +352,11 @@ const productClass =
 
     // The open phone menu covers the page: everything outside the header is inert, and the page
     // does not scroll behind it. A classic scrollbar keeps its gutter, so the bar does not move
-    // sideways when it goes.
+    // sideways when it goes. The mark is on <html>, which global.css reads for the panel's scroll
+    // margin.
     const html = document.documentElement;
     const coverPage = (open: boolean) => {
-      header.toggleAttribute("data-menu-open", open);
+      html.toggleAttribute("data-menu-open", open);
       Array.from(document.body.children)
         .filter((element) => element !== header)
         .forEach((element) => element.toggleAttribute("inert", open));

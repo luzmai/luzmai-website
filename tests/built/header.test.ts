@@ -24,7 +24,7 @@ const headerOf = (html: string) =>
 /** Where each part first appears in the text, a string as written or a word as a link's text. */
 const positions = (text: string, parts: string[]) =>
   parts.map((part) =>
-    part.startsWith("<") || part.startsWith("href=")
+    part.startsWith("<") || part.includes("=")
       ? text.indexOf(part)
       : text.search(new RegExp(`>\\s*${part}\\b`)),
   );
@@ -66,6 +66,26 @@ describe.each(["es", "en"] as const)("the header in %s", (lang) => {
             "Luzmai Business",
             "Luzmai Assistant",
             plans,
+          ]),
+        ),
+      ).toBe(true);
+    },
+  );
+
+  it.each(pages[lang])(
+    "lists both products as rows of the menu, before the Productos dropdown, on %s",
+    (page) => {
+      const header = headerOf(readDist(page));
+      const list = header.slice(
+        header.indexOf("<ul", header.indexOf('id="site-menu"')),
+      );
+
+      expect(
+        inOrder(
+          positions(list, [
+            "Luzmai Business",
+            "Luzmai Assistant",
+            'id="products-menu"',
           ]),
         ),
       ).toBe(true);
