@@ -8,7 +8,8 @@ import { dist, readDist } from "./dist";
 
 /*
  * The home hero's title is three fixed lines: one block span each, a plain space between them and
- * no <br>, so a screen reader reads one sentence. Beside it, the "Funciona con" row is a list named
+ * no <br>, so a screen reader reads one sentence. Its lead is one paragraph of two block lines, one
+ * per sentence. Beside it, the "Funciona con" row is a list named
  * by its label. The plans band, on Home and Business, carries the carousel's controls and labels for
  * the widths below lg, and starts on the featured plan (Plus).
  *
@@ -53,6 +54,32 @@ describe("the home hero's title", () => {
 
   it.each(homes)("reads as one sentence on %s", (page, lang) => {
     expect(text(h1(readDist(page)))).toBe(home[lang].hero.title.join(" "));
+  });
+});
+
+/** The hero's lead: the first paragraph after the title, with Astro's escaped apostrophe read back. */
+const lead = (html: string) =>
+  (/<\/h1>[\s\S]*?<p\b[^>]*>([\s\S]*?)<\/p>/.exec(html)?.[1] ?? "").replaceAll(
+    "&#39;",
+    "'",
+  );
+
+describe("the home hero's lead", () => {
+  it.each(homes)(
+    "is two line blocks, one per sentence, on %s",
+    (page, lang) => {
+      const lines = [
+        ...lead(readDist(page)).matchAll(
+          /<span class="[^"]*\bblock\b[^"]*">([^<]*)<\/span>/g,
+        ),
+      ].map(([, line]) => line);
+
+      expect(lines).toEqual(home[lang].hero.lead);
+    },
+  );
+
+  it.each(homes)("reads as one paragraph on %s", (page, lang) => {
+    expect(text(lead(readDist(page)))).toBe(home[lang].hero.lead.join(" "));
   });
 });
 

@@ -2,10 +2,11 @@ import { describe, expect, it } from "vitest";
 import { readDist } from "./dist";
 
 /*
- * The order of the header (Header.astro), read from the built pages. From lg: the logo with the
- * language switch beside it, the navigation, then "Iniciar sesión" and "Probar Luzmai". The phone's
- * menu panel opens with "Probar Luzmai" and "Iniciar sesión", then the navigation. Focus follows
- * the source, so the source holds the order a person reads.
+ * The order of the header (Header.astro), read from the built pages. From lg: the logo, the
+ * navigation, then the language switch, "Iniciar sesión" and "Probar Luzmai". On a phone the
+ * switch sits beside the logo in the menu's top row, and the menu panel opens with "Probar Luzmai"
+ * and "Iniciar sesión", then the navigation. Focus follows the source, so the source holds the
+ * order a person reads.
  */
 const pages = {
   es: ["index.html", "about.html", "business.html", "assistant.html"],
@@ -21,10 +22,13 @@ const signIn = 'href="https://app.luzmai.com"';
 const headerOf = (html: string) =>
   /<header\b[\s\S]*?<\/header>/.exec(html)?.[0] ?? "";
 
-/** Where each part first appears in the text, a string as written or a word as a link's text. */
+/**
+ * Where each part first appears in the text: a tag, an attribute or a data- mark as written, or a
+ * word as a link's text.
+ */
 const positions = (text: string, parts: string[]) =>
   parts.map((part) =>
-    part.startsWith("<") || part.includes("=")
+    part.startsWith("<") || part.includes("=") || part.startsWith("data-")
       ? text.indexOf(part)
       : text.search(new RegExp(`>\\s*${part}\\b`)),
   );
@@ -37,7 +41,7 @@ describe.each(["es", "en"] as const)("the header in %s", (lang) => {
   const { logo, plans } = words[lang];
 
   it.each(pages[lang])(
-    "puts the language switch right after the logo on %s",
+    "puts the phone's language switch right after the logo on %s",
     (page) => {
       const header = headerOf(readDist(page));
       const logoEnd = header.indexOf(
@@ -93,12 +97,14 @@ describe.each(["es", "en"] as const)("the header in %s", (lang) => {
   );
 
   it.each(pages[lang])(
-    "ends the wide row with sign-in, then the call to try Luzmai, on %s",
+    "ends the wide row with the language switch, sign-in, then the call to try Luzmai, on %s",
     (page) => {
       const header = headerOf(readDist(page));
       const afterNav = header.slice(header.lastIndexOf("</ul>"));
 
-      expect(inOrder(positions(afterNav, [signIn, signUp]))).toBe(true);
+      expect(
+        inOrder(positions(afterNav, ["data-lang-switch", signIn, signUp])),
+      ).toBe(true);
     },
   );
 
