@@ -4,7 +4,17 @@
  * conditions that hold for every plan. One section with its own copy (src/i18n/sections/plans.ts),
  * shown as it is on the home page and the Business page. Its id is the plans anchor the header's
  * "Planes" links to. It has no outer margin: the page sets the space around it.
+ *
+ * From lg the plans are a grid of three. Below lg they are a carousel: one row that scrolls
+ * sideways edge to edge, with native scroll snap holding the current card in the center and its
+ * neighbours peeking at both sides. The spacers before and after the cards (the track's ::before
+ * and ::after) let the first and the last card reach the center too. The cards stay equal in
+ * height, every card's button stays in the tab order, and without JavaScript the row still scrolls
+ * by swipe. The script below starts the row on the featured plan, shows the controls (in the video
+ * carousel's look: round navy buttons and the dots on their navy pill) and keeps them current, and
+ * centers a card that takes keyboard focus. With reduced motion nothing scrolls smoothly.
  */
+import type { ComponentProps } from "astro/types";
 import { formatPrice } from "../../i18n/format";
 import type { Lang } from "../../i18n/routing";
 import plans, { planNames, planPrices } from "../../i18n/sections/plans";
@@ -23,49 +33,252 @@ const t = useTranslations(lang);
 const links = localizedLinks(lang);
 const usd = (amount: number) => formatPrice(amount, lang);
 const { basic, plus, extraPerson } = planPrices;
+
+const cards: ComponentProps<typeof PlanCard>[] = [
+  {
+    name: planNames.basic,
+    description: copy.basic.description,
+    price: usd(basic.price),
+    priceSuffix: copy.perMonth,
+    priceDetail: copy.withTax(usd(basic.total)),
+    cta: { label: t("tryLuzmai"), href: links.signUp },
+    featuresIntro: copy.basic.featuresIntro,
+    features: copy.basic.features,
+  },
+  {
+    name: planNames.plus,
+    tone: "featured",
+    pill: { label: copy.plus.pill, tone: "ink" },
+    description: copy.plus.description,
+    price: usd(plus.price),
+    priceSuffix: copy.perMonth,
+    priceDetail: copy.withTax(usd(plus.total)),
+    cta: { label: t("tryLuzmai"), href: links.signUp },
+    featuresIntro: copy.plus.featuresIntro,
+    features: [
+      ...copy.plus.features,
+      copy.plus.extraPerson(usd(extraPerson.price), usd(extraPerson.total)),
+    ],
+  },
+  {
+    name: planNames.premium,
+    tone: "premium",
+    pill: { label: t("soon"), tone: "mint", caps: true },
+    description: copy.premium.description,
+    price: copy.premium.price,
+    priceDetail: copy.premium.priceDetail,
+    cta: { label: copy.premium.cta, href: links.assistant },
+    featuresIntro: copy.premium.featuresIntro,
+    features: copy.premium.features,
+  },
+];
+const start = Math.max(
+  0,
+  cards.findIndex((card) => card.tone === "featured"),
+);
 ---
 
 <section id={plansAnchor[lang]} class="bg-mist px-gutter">
   <div class="mx-auto flex max-w-page flex-col gap-12 py-section">
     <SectionHeader eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
-    <div class="grid gap-6 lg:grid-cols-3">
-      <PlanCard
-        name={planNames.basic}
-        description={copy.basic.description}
-        price={usd(basic.price)}
-        priceSuffix={copy.perMonth}
-        priceDetail={copy.withTax(usd(basic.total))}
-        cta={{ label: t("tryLuzmai"), href: links.signUp }}
-        featuresIntro={copy.basic.featuresIntro}
-        features={copy.basic.features}
-      />
-      <PlanCard
-        name={planNames.plus}
-        tone="featured"
-        pill={{ label: copy.plus.pill, tone: "ink" }}
-        description={copy.plus.description}
-        price={usd(plus.price)}
-        priceSuffix={copy.perMonth}
-        priceDetail={copy.withTax(usd(plus.total))}
-        cta={{ label: t("tryLuzmai"), href: links.signUp }}
-        featuresIntro={copy.plus.featuresIntro}
-        features={[
-          ...copy.plus.features,
-          copy.plus.extraPerson(usd(extraPerson.price), usd(extraPerson.total)),
-        ]}
-      />
-      <PlanCard
-        name={planNames.premium}
-        tone="premium"
-        pill={{ label: t("soon"), tone: "mint", caps: true }}
-        description={copy.premium.description}
-        price={copy.premium.price}
-        priceDetail={copy.premium.priceDetail}
-        cta={{ label: copy.premium.cta, href: links.assistant }}
-        featuresIntro={copy.premium.featuresIntro}
-        features={copy.premium.features}
-      />
+    <div
+      data-plans
+      data-label={copy.eyebrow}
+      data-role-description={copy.carousel.roleDescription}
+      class="flex flex-col gap-8"
+    >
+      <div
+        data-plans-track
+        data-start={start}
+        class="grid gap-6 lg:grid-cols-3 max-lg:-mx-gutter max-lg:-my-2 max-lg:flex max-lg:snap-x max-lg:snap-mandatory max-lg:gap-4 max-lg:overflow-x-auto max-lg:py-2 max-lg:[scrollbar-width:none] max-lg:[--plan:min(100%_-_2*var(--spacing-gutter),--spacing(96))] max-lg:*:w-(--plan) max-lg:*:shrink-0 max-lg:*:snap-center max-lg:before:w-[calc((100%_-_var(--plan))/2_-_--spacing(4))] max-lg:before:shrink-0 max-lg:after:w-[calc((100%_-_var(--plan))/2_-_--spacing(4))] max-lg:after:shrink-0"
+      >
+        {cards.map((card) => (
+          <PlanCard {...card} />
+        ))}
+      </div>
+      <div
+        data-plans-controls
+        class="invisible flex items-center justify-center gap-4 data-ready:visible lg:hidden"
+      >
+        <button
+          type="button"
+          aria-label={copy.carousel.previous}
+          data-plans-step="-1"
+          class="grid size-11 cursor-pointer place-items-center rounded-full bg-navy text-paper aria-disabled:cursor-default aria-disabled:bg-navy/40"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="size-5"
+          >
+            <path d="M19 12H5M11 6l-6 6 6 6"></path>
+          </svg>
+        </button>
+        <div class="flex items-center rounded-full bg-navy/80 px-1">
+          {cards.map((card, index) => (
+            <button
+              type="button"
+              aria-label={copy.carousel.show(card.name)}
+              aria-current={index === start ? "true" : "false"}
+              data-plans-dot
+              data-position={copy.carousel.position(index + 1, cards.length)}
+              class="group relative grid h-6 w-6 cursor-pointer place-items-center rounded-full any-pointer-coarse:after:absolute any-pointer-coarse:after:inset-x-0 any-pointer-coarse:after:-inset-y-2.5"
+            >
+              <span class="block size-1.5 rounded-full bg-paper/50 transition-[width] duration-300 group-aria-[current=true]:w-4.5 group-aria-[current=true]:bg-paper" />
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          aria-label={copy.carousel.next}
+          data-plans-step="1"
+          class="grid size-11 cursor-pointer place-items-center rounded-full bg-navy text-paper aria-disabled:cursor-default aria-disabled:bg-navy/40"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="size-5"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </button>
+      </div>
+      <p data-plans-status aria-live="polite" class="sr-only"></p>
     </div>
     <PlanFootnotes label={copy.conditionsLabel} items={copy.conditions} />
   </div>
 </section>
+
+<script>
+  // Tailwind's lg: from 64rem the plans are a grid and none of this applies.
+  const narrow = window.matchMedia("(width < 64rem)");
+  const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-plans]")) {
+    const track = root.querySelector<HTMLElement>("[data-plans-track]");
+    const controls = root.querySelector<HTMLElement>("[data-plans-controls]");
+    const status = root.querySelector<HTMLElement>("[data-plans-status]");
+    if (!track || !controls || !status) continue;
+    const cards = Array.from(track.children).filter(
+      (child) => child instanceof HTMLElement,
+    );
+    const dots = Array.from(
+      root.querySelectorAll<HTMLButtonElement>("[data-plans-dot]"),
+    );
+    const steps = Array.from(
+      root.querySelectorAll<HTMLButtonElement>("[data-plans-step]"),
+    );
+    let current = Number(track.dataset.start ?? 0);
+    let announced = current;
+    let announceTimer: number | undefined;
+
+    /** How far a card's center is from the row's center. */
+    const offset = (index: number) => {
+      const card = cards[index];
+      if (!card) return 0;
+      const cardBox = card.getBoundingClientRect();
+      const trackBox = track.getBoundingClientRect();
+      return (
+        cardBox.left + cardBox.width / 2 - (trackBox.left + trackBox.width / 2)
+      );
+    };
+
+    const center = (index: number, smooth: boolean) => {
+      track.scrollBy({
+        left: offset(index),
+        behavior: smooth && motion.matches ? "smooth" : "instant",
+      });
+    };
+
+    const mark = (index: number) => {
+      current = index;
+      dots.forEach((dot, each) =>
+        dot.setAttribute("aria-current", String(each === index)),
+      );
+      steps.forEach((step) => {
+        const target = index + Number(step.dataset.plansStep);
+        step.setAttribute(
+          "aria-disabled",
+          String(target < 0 || target >= cards.length),
+        );
+      });
+    };
+
+    const nearest = () =>
+      cards.reduce(
+        (best, _card, index) =>
+          Math.abs(offset(index)) < Math.abs(offset(best)) ? index : best,
+        0,
+      );
+
+    // The position is said once the row settles, so a swipe across two cards is heard once.
+    track.addEventListener(
+      "scroll",
+      () => {
+        if (!narrow.matches) return;
+        const index = nearest();
+        if (index !== current) mark(index);
+        window.clearTimeout(announceTimer);
+        announceTimer = window.setTimeout(() => {
+          if (current === announced) return;
+          announced = current;
+          status.textContent = dots[current]?.dataset.position ?? "";
+        }, 300);
+      },
+      { passive: true },
+    );
+
+    steps.forEach((step) =>
+      step.addEventListener("click", () => {
+        if (step.getAttribute("aria-disabled") === "true") return;
+        center(current + Number(step.dataset.plansStep), true);
+      }),
+    );
+
+    dots.forEach((dot, index) =>
+      dot.addEventListener("click", () => center(index, true)),
+    );
+
+    track.addEventListener("focusin", (event) => {
+      if (!narrow.matches || !(event.target instanceof Node)) return;
+      const target = event.target;
+      const index = cards.findIndex((card) => card.contains(target));
+      if (index >= 0) center(index, true);
+    });
+
+    // The carousel's name and role exist only while it is one; from lg the cards are a grid.
+    const setUp = () => {
+      if (narrow.matches) {
+        root.setAttribute("role", "region");
+        root.setAttribute(
+          "aria-roledescription",
+          root.dataset.roleDescription ?? "",
+        );
+        root.setAttribute("aria-label", root.dataset.label ?? "");
+        center(current, false);
+        mark(current);
+      } else {
+        root.removeAttribute("role");
+        root.removeAttribute("aria-roledescription");
+        root.removeAttribute("aria-label");
+      }
+    };
+
+    // WebKit may run this before the stylesheet applies, when the row is not a row yet; the
+    // cards are measured once the page has loaded.
+    if (document.readyState === "complete") setUp();
+    else window.addEventListener("load", setUp, { once: true });
+    controls.toggleAttribute("data-ready", true);
+    narrow.addEventListener("change", setUp);
+  }
+</script>

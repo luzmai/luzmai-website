@@ -41,6 +41,14 @@
   --text-display--line-height: 1.03;
   --text-display--letter-spacing: -0.025em;
   --text-display--font-weight: 300;
+  /* The home hero's title, set in three lines that never wrap: the display size, or less where its
+     longest line would not fit the width of the hero's text column (100cqi; the column is a
+     container). The longest is "Let your business", 7.3 em in Inter Tight and in its fallback;
+     7.5 em leaves room for both. A new title is measured again (320 to 1440 px, both fonts). */
+  --text-display-lines: min(var(--text-display), 100cqi / 7.5);
+  --text-display-lines--line-height: var(--text-display--line-height);
+  --text-display-lines--letter-spacing: var(--text-display--letter-spacing);
+  --text-display-lines--font-weight: var(--text-display--font-weight);
   /* Section titles, the story title, and a plan's price. */
   --text-title: clamp(2.125rem, 4vw, 3.25rem);
   --text-title--line-height: 1.05;

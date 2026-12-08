@@ -2,10 +2,10 @@
 
 Every page, in both languages, checked once before luzmai.com points at this site and once after (LUZWEB-15). The budget is the one in `.rulesync/rules/performance-media.md`: 90 or above in all four Lighthouse categories, mobile and desktop.
 
-| Half               | Where                                                                                                                          | Status                        |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------- |
-| Before the cutover | `https://luzmai-website.luzmai.workers.dev` (production, `main` at `990ba7b`), and the same build under `wrangler dev` for SEO | Done, 2026-12-05 (this page)  |
-| After the cutover  | `https://luzmai.com`                                                                                                           | Waits for the cutover (below) |
+| Half               | Where                                                                                                                          | Status                                                              |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| Before the cutover | `https://luzmai-website.luzmai.workers.dev` (production, `main` at `990ba7b`), and the same build under `wrangler dev` for SEO | Done, 2026-12-05 (this page), except the "Funciona con" row (below) |
+| After the cutover  | `https://luzmai.com`                                                                                                           | Waits for the cutover (below)                                       |
 
 ## Before the cutover
 
@@ -177,6 +177,16 @@ None found. Text was compared word for word (the artboards' `text/x-dc` lists in
 | English pages    | Lines wrap in other places; on `/en/business` at 390 the trial line sits beside the button | English is longer or shorter; the layout is the same                                                                                |
 
 Not visible, for the record: "Probar Luzmai" links to `https://app.luzmai.com/sign-up` (the artboards: the app's root), the Business header's "Planes" goes to `/#planes` like every page, and the chapter titles, "Tres operaciones" and "Cómo se comporta" use headings and lists where the artboards use `p` and `div` (#10, #12, #13).
+
+### The hero's "Funciona con" row
+
+**Open: to be done before the cutover** (added 2026-12-07). Each tool in the home hero's "Funciona con" / "Works with" row (ManyChat, n8n, Make; `src/i18n/pages/home.ts`) is verified with a working recipe against the production API: list services, free times, create booking. A tool that fails is removed from the row, in Spanish and English.
+
+| Tool     | Recipe | Result |
+| -------- | ------ | ------ |
+| ManyChat | –      | Open   |
+| n8n      | –      | Open   |
+| Make     | –      | Open   |
 
 ## After the cutover
 

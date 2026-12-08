@@ -7,6 +7,9 @@
  * Prices are in `planPrices`, not in the words: one number for both languages, written by
  * `formatPrice` in the page's language. The two sentences that hold a price are functions of the
  * formatted prices. Plan names are names, the same in both languages (the glossary).
+ *
+ * `carousel` names the controls the cards get below lg, where they are a carousel: the buttons,
+ * one per plan, and the position a screen reader hears when the centered plan changes.
  */
 import type { Lang } from "../routing";
 
@@ -61,6 +64,13 @@ const es = {
     featuresIntro: "Todo lo de Plus, más:",
     features: ["Luzmai Assistant", "Varios negocios con una sola cuenta"],
   },
+  carousel: {
+    roleDescription: "carrusel",
+    previous: "Ver plan anterior",
+    next: "Ver plan siguiente",
+    show: (name: string) => `Ver plan ${name}`,
+    position: (current: number, total: number) => `Plan ${current} de ${total}`,
+  },
   conditionsLabel: "Condiciones",
   conditions: [
     "Prueba de 14 días, sin tarjeta.",
@@ -101,6 +111,13 @@ const en: typeof es = {
     cta: "Learn about Luzmai Assistant",
     featuresIntro: "Everything in Plus, and:",
     features: ["Luzmai Assistant", "Several businesses with one account"],
+  },
+  carousel: {
+    roleDescription: "carousel",
+    previous: "Show the previous plan",
+    next: "Show the next plan",
+    show: (name: string) => `Show the ${name} plan`,
+    position: (current: number, total: number) => `Plan ${current} of ${total}`,
   },
   conditionsLabel: "Conditions",
   conditions: [
