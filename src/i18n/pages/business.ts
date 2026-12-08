@@ -3,10 +3,13 @@
  * typed as `typeof es`, no `as const`.
  *
  * Spanish is the Business artboard's (design/canvas/Main.dc.html), word for word, lists included
- * (from its `text/x-dc` block), except `problem`, `chat` and `conversation`: the owner's decision of
- * 2026-12-07 (LUZWEB-23) names the two cases (a bot in the business's chat tool, or its team
- * answering) and draws an example conversation, written against docs/claims-and-words.md rules 16,
- * 17 and 19 and §1, until the artboard is redrawn. "Sus datos" is docs/claims-and-words.md's wording (rules 2, 3, 4,
+ * (from its `text/x-dc` block), except the meta description, the hero's lead, `problem`, `chat`
+ * and `conversation`: the owner's decision of 2026-12-07 (LUZWEB-23) names the two cases (a bot in
+ * the business's chat tool, or its team answering), makes the chat tool conditional, and draws an
+ * example conversation, written against docs/claims-and-words.md rules 16, 17 and 19 and §1, until
+ * the artboard is redrawn. In Luzmai's own voice a free time is "cupo" ("cupos libres"), as the
+ * glossary and the admin's "Cupos libres" say; "horario" is a resource's weekly hours. The example
+ * conversation is the business's bot, in the business's own words. "Sus datos" is docs/claims-and-words.md's wording (rules 2, 3, 4,
  * 14, 15, 18); English carries the same claims, no stronger. The hero's label ("Luzmai Business")
  * comes from src/i18n/ui.ts and the plans band from src/i18n/sections/plans.ts.
  *
@@ -19,11 +22,11 @@ const es = {
   meta: {
     title: "Luzmai Business — Agenda en línea y reserva de citas",
     description:
-      "Agenda en línea y reserva de citas para negocios que atienden con cita, conectada a la herramienta de chat que ya usa. Prueba de 14 días, sin tarjeta.",
+      "Agenda en línea y reserva de citas para negocios que atienden con cita. Si ya usa una herramienta de chat, se conecta a ella. Prueba de 14 días, sin tarjeta.",
   },
   hero: {
     title: "Su agenda, sus clientes y su equipo, en orden.",
-    lead: "Agenda en línea y reserva de citas para negocios que atienden con cita. Sus servicios, sus clientes y su equipo en un solo lugar, conectados a la herramienta de chat que ya usa.",
+    lead: "Agenda en línea y reserva de citas para negocios que atienden con cita. Sus servicios, sus clientes y su equipo en un solo lugar. Si ya usa una herramienta de chat, se conecta a ella.",
     cta: "Probar Luzmai",
     trial: "Prueba de 14 días, sin tarjeta.",
   },
@@ -46,15 +49,15 @@ const es = {
     // The one sentence of the page that names WhatsApp, Instagram and Facebook: where customers
     // write, never something Luzmai connects to (docs/claims-and-words.md, rules 16 and 19).
     where: "Le escriben por WhatsApp, Instagram o Facebook.",
-    body: "Luzmai no recibe esos mensajes. Le da una sola agenda, con sus servicios y sus horarios libres, a quien responde: un bot en su herramienta de chat, o su equipo.",
+    body: "Luzmai no recibe esos mensajes. Le da una sola agenda, con sus servicios y sus cupos libres, a quien responde: un bot en su herramienta de chat, o su equipo.",
     cases: [
       {
         title: "Si su chat ya tiene un bot",
-        text: "Su herramienta de chat, como ManyChat, n8n o Make, muestra sus servicios y los horarios libres, y crea la cita en su agenda por su cuenta.",
+        text: "Su herramienta de chat, como ManyChat, n8n o Make, muestra sus servicios y los cupos libres, y crea la cita en su agenda por su cuenta.",
       },
       {
         title: "Si su equipo responde",
-        text: "Todos ven los mismos horarios libres y crean las citas en la misma agenda, para que nadie ofrezca dos veces el mismo horario.",
+        text: "Todos ven los mismos cupos libres y crean las citas en la misma agenda, para que nadie ofrezca dos veces el mismo cupo.",
       },
     ],
     assistant: {
@@ -95,7 +98,7 @@ const es = {
   chat: {
     eyebrow: "Para su herramienta de chat",
     title: "La conversación se queda en su chat. La agenda, en Luzmai.",
-    body: "Su herramienta de chat recibe los mensajes y lleva la conversación. Luzmai le da sus ofertas y sus horarios libres, y crea la cita en su agenda.",
+    body: "Su herramienta de chat recibe los mensajes y lleva la conversación. Luzmai le da sus ofertas y sus cupos libres, y crea la cita en su agenda.",
     steps: [
       {
         title: "Cree un token y copie las tres direcciones",
@@ -113,7 +116,7 @@ const es = {
     flowLabel: "Del chat a su agenda",
     tool: "Su herramienta de chat",
     operationsTitle: "Tres operaciones",
-    operations: ["Listar ofertas", "Consultar horarios libres", "Crear cita"],
+    operations: ["Listar ofertas", "Consultar cupos libres", "Crear cita"],
     agenda: "Su agenda en Luzmai",
     note: "Una cita es la misma, la cree su equipo en el panel o su herramienta de chat.",
   },
@@ -130,7 +133,7 @@ const es = {
     serviceQuestion: "¡Hola! Con gusto. ¿Qué servicio desea?",
     services: ["Corte de cabello", "Manicura", "Tinte"],
     serviceChoice: "Corte de cabello.",
-    timesQuestion: "Mañana hay estos horarios libres:",
+    timesQuestion: "Mañana tengo estos horarios disponibles:",
     times: ["11:30", "14:00", "16:30"],
     timeChoice: "A las 14:00, por favor.",
     confirmation:
@@ -178,11 +181,11 @@ const en: typeof es = {
   meta: {
     title: "Luzmai Business — Online scheduling and booking",
     description:
-      "Online scheduling and booking for appointment-led businesses, connected to the chat tool you already use. 14-day trial, no card needed.",
+      "Online scheduling and booking for appointment-led businesses. If you already use a chat tool, it connects to it. 14-day trial, no card needed.",
   },
   hero: {
     title: "Your schedule, your customers, and your team, in order.",
-    lead: "Online scheduling and booking for appointment-led businesses. Your services, your customers, and your team in one place, connected to the chat tool you already use.",
+    lead: "Online scheduling and booking for appointment-led businesses. Your services, your customers, and your team in one place. If you already use a chat tool, it connects to it.",
     cta: "Try Luzmai",
     trial: "14-day trial, no card needed.",
   },
