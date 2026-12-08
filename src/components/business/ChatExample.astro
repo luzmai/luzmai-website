@@ -1,0 +1,82 @@
+---
+/*
+ * An example conversation in a business's chat tool: the customer asks for a booking, the tool's
+ * bot (not Luzmai) shows the services and then the free times, and the booking is confirmed. Drawn
+ * in the Assistant hero's chat card (customer on mist at the left, the business on navy at the
+ * right), with no third-party screen or logo.
+ *
+ * To assistive technology it is a figure named by its visible caption, holding an ordered list of
+ * the messages, each opened by who says it. It does not move.
+ */
+import business from "../../i18n/pages/business";
+import type { Lang } from "../../i18n/routing";
+import Pill from "../Pill.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = business[lang].conversation;
+const confirmed = business[lang].agenda.confirmed;
+
+const messages = [
+  { from: "customer", text: copy.ask },
+  { from: "bot", text: copy.serviceQuestion, options: copy.services },
+  { from: "customer", text: copy.serviceChoice },
+  { from: "bot", text: copy.timesQuestion, options: copy.times },
+  { from: "customer", text: copy.timeChoice },
+  { from: "bot", text: copy.confirmation, confirmed: true },
+];
+---
+
+<figure class="flex min-w-0 flex-col gap-4" aria-labelledby="chat-example">
+  <figcaption id="chat-example" class="text-label text-mist uppercase">
+    {copy.label}
+  </figcaption>
+  <div class="overflow-hidden rounded-card bg-paper text-ink">
+    <div
+      aria-hidden="true"
+      class="flex items-center gap-3 border-b border-line px-6 py-4"
+    >
+      <span class="flex size-9 flex-none items-center justify-center rounded-full bg-navy text-small font-medium text-paper">
+        {copy.initials}
+      </span>
+      <span class="flex flex-col">
+        <span class="text-body font-medium">{copy.business}</span>
+        <span class="text-small text-slate-soft">{copy.role}</span>
+      </span>
+    </div>
+    <ol role="list" class="flex flex-col gap-2 p-4 text-body sm:p-6">
+      {messages.map((message) =>
+        message.from === "customer" ? (
+          <li class="max-w-4/5 self-start rounded-bubble rounded-bl-tail bg-mist px-4 py-3">
+            <span class="sr-only">{copy.customer}: </span>
+            {message.text}
+          </li>
+        ) : (
+          <li class="flex max-w-4/5 flex-col items-start gap-3 self-end rounded-bubble rounded-br-tail bg-navy px-4 py-3 text-paper">
+            <span>
+              <span class="sr-only">{copy.bot}: </span>
+              {message.text}
+            </span>
+            {message.options && (
+              <ul role="list" class="flex flex-wrap gap-2">
+                {message.options.map((option) => (
+                  <li class="rounded-full border border-mint px-3 py-1 text-small whitespace-nowrap">
+                    {option}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {message.confirmed && (
+              <span aria-hidden="true">
+                <Pill>{confirmed}</Pill>
+              </span>
+            )}
+          </li>
+        ),
+      )}
+    </ol>
+  </div>
+</figure>

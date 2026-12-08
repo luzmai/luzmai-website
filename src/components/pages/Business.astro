@@ -2,8 +2,9 @@
 /*
  * The Business page, in the language of its URL: src/pages/business.astro and
  * src/pages/en/business.astro both render it. The Business artboard (design/canvas/Main.dc.html),
- * top to bottom: the hero with the agenda example, the problem, what it includes, the chat tool
- * band, the plans, the data facts, and the closing panel.
+ * top to bottom: the hero with the agenda example, who answers (the two cases), what it includes,
+ * the chat tool band (an example conversation beside the flow, then the steps), the plans, the
+ * data facts, and the closing panel.
  */
 import business from "../../i18n/pages/business";
 import { langFromPath } from "../../i18n/routing";
@@ -11,8 +12,10 @@ import { localizedLinks, plansAnchor, useTranslations } from "../../i18n/ui";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Button from "../Button.astro";
 import Eyebrow from "../Eyebrow.astro";
+import Pill from "../Pill.astro";
 import SectionHeader from "../SectionHeader.astro";
 import AgendaExample from "../business/AgendaExample.astro";
+import ChatExample from "../business/ChatExample.astro";
 import Plans from "../sections/Plans.astro";
 import { softwareApplication } from "../../seo/structured-data";
 
@@ -79,18 +82,43 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
       <div class="flex min-w-0 flex-col gap-6">
         <Eyebrow>{copy.problem.eyebrow}</Eyebrow>
         <h2 class="text-title text-ink">{copy.problem.title}</h2>
-        <p class="text-lead text-slate">{copy.problem.body}</p>
+        <p class="text-lead text-slate">
+          {copy.problem.where} {copy.problem.body}
+        </p>
       </div>
-      <ol class="flex min-w-0 flex-col justify-end">
-        {copy.problem.items.map((item, index) => (
-          <li class="flex items-baseline gap-6 border-b border-line py-7">
-            <span class="text-small font-medium text-slate">
-              {number(index)}
+      <div class="flex min-w-0 flex-col justify-end">
+        <ol data-cases>
+          {copy.problem.cases.map((item, index) => (
+            <li class="flex items-baseline gap-6 border-b border-line py-7">
+              <span class="text-small font-medium text-slate">
+                {number(index)}
+              </span>
+              <span class="flex flex-col gap-2">
+                <h3 class="text-subtitle text-ink">{item.title}</h3>
+                <p class="text-body text-slate">{item.text}</p>
+              </span>
+            </li>
+          ))}
+        </ol>
+        <div class="flex flex-col items-start gap-3 pt-7">
+          <p class="flex flex-wrap items-center gap-x-3 gap-y-2 text-body text-slate">
+            <Pill caps>{t("soon")}</Pill>
+            <span>{copy.problem.assistant.text}</span>
+          </p>
+          <a
+            href={links.assistant}
+            class="group inline-flex min-h-12 items-center gap-3 rounded-control text-body font-medium text-ink hover:text-slate"
+          >
+            {copy.problem.assistant.cta}
+            <span
+              aria-hidden="true"
+              class="flex size-10 flex-none items-center justify-center rounded-full bg-ink text-paper transition-transform group-hover:translate-x-1"
+            >
+              →
             </span>
-            <span class="text-subtitle text-ink">{item}</span>
-          </li>
-        ))}
-      </ol>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -129,47 +157,97 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
   </section>
 
   <section class="bg-navy px-gutter text-paper" data-surface="dark">
-    <div class="mx-auto grid max-w-page items-center gap-12 py-section lg:grid-cols-12 lg:gap-20">
-      <div class="flex min-w-0 flex-col gap-6 lg:col-span-7">
+    <div class="mx-auto flex max-w-page flex-col gap-12 py-section">
+      <div class="flex max-w-text min-w-0 flex-col gap-6">
         <Eyebrow surface="dark">{copy.chat.eyebrow}</Eyebrow>
         <h2 class="text-title">{copy.chat.title}</h2>
         <p class="text-lead text-mist">{copy.chat.body}</p>
-        <ol class="mt-2 flex flex-col">
-          {copy.chat.steps.map((step, index) => (
-            <li class="flex gap-6 border-t border-paper/16 py-5">
-              <span class="pt-1 text-small font-medium text-rose">
-                {number(index)}
-              </span>
-              <span class="flex flex-col gap-1">
-                <span class="text-lead">{step.title}</span>
-                <span class="text-body text-mist">{step.text}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
       </div>
-      <div class="flex min-w-0 flex-col gap-5 rounded-card border border-paper/16 p-8 lg:col-span-5 lg:p-10">
-        <h3 class="text-label text-mist uppercase">
-          {copy.chat.operationsTitle}
-        </h3>
-        <ul class="flex flex-col gap-5">
-          {copy.chat.operations.map((operation, index) => (
-            <li class="flex items-center gap-3 text-lead">
-              <span
+      <div class="grid gap-12 lg:grid-cols-12 lg:gap-20">
+        <div class="min-w-0 lg:col-span-7">
+          <ChatExample lang={lang} />
+        </div>
+        {/* The flow, top to bottom: the chat tool calls the three operations, which answer from
+            and write to the agenda. The arrows are decoration; the order is the list's. */}
+        <div class="flex min-w-0 flex-col gap-4 lg:col-span-5">
+          <p class="text-label text-mist uppercase" id="chat-flow">
+            {copy.chat.flowLabel}
+          </p>
+          <ol role="list" aria-labelledby="chat-flow" data-flow>
+            <li class="rounded-card border border-paper/16 px-6 py-5 text-lead">
+              {copy.chat.tool}
+            </li>
+            <li>
+              <svg
                 aria-hidden="true"
-                class:list={[
-                  "size-2.5 flex-none rounded-full",
-                  operationDots[index],
-                ]}
-              ></span>
-              {operation}
+                viewBox="0 0 24 24"
+                class="mx-auto my-2 size-6 text-mint"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                focusable="false"
+              >
+                <path d="M12 4v16M6 14l6 6 6-6"></path>
+              </svg>
+              <div class="flex flex-col gap-5 rounded-card border border-paper/16 p-6 lg:p-8">
+                <p class="text-label text-mist uppercase">
+                  {copy.chat.operationsTitle}
+                </p>
+                <ul role="list" class="flex flex-col gap-4">
+                  {copy.chat.operations.map((operation, index) => (
+                    <li class="flex items-center gap-3 text-lead">
+                      <span
+                        aria-hidden="true"
+                        class:list={[
+                          "size-2.5 flex-none rounded-full",
+                          operationDots[index],
+                        ]}
+                      />
+                      {operation}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </li>
-          ))}
-        </ul>
-        <p class="mt-2 border-t border-paper/16 pt-5 text-body text-mist">
-          {copy.chat.note}
-        </p>
+            <li>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                class="mx-auto my-2 size-6 text-mint"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                focusable="false"
+              >
+                <path d="M12 4v16M6 14l6 6 6-6"></path>
+              </svg>
+              <div class="rounded-card bg-paper px-6 py-5 text-lead text-ink">
+                {copy.chat.agenda}
+              </div>
+            </li>
+          </ol>
+          <p class="border-t border-paper/16 pt-5 text-body text-mist">
+            {copy.chat.note}
+          </p>
+        </div>
       </div>
+      <ol class="grid lg:grid-cols-3 lg:gap-x-10">
+        {copy.chat.steps.map((step, index) => (
+          <li class="flex gap-6 border-t border-paper/16 py-5">
+            <span class="pt-1 text-small font-medium text-rose">
+              {number(index)}
+            </span>
+            <span class="flex flex-col gap-1">
+              <span class="text-lead">{step.title}</span>
+              <span class="text-body text-mist">{step.text}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
