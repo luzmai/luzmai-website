@@ -2,9 +2,10 @@
  * The words of the header and the footer, by language. Spanish is the source; `en` is typed as
  * `Dictionary`, so a missing key and an extra key both fail `pnpm check` (CI), and
  * tests/i18n-dictionaries.test.ts checks the same at run time. Every Spanish string is the design
- * canvas's, word for word, except the two marked: those are the admin's own words (luzmai-core,
- * messages/es.json, `shell`), because the canvas has none. English takes the admin's English
- * (messages/en.json) and the glossary's English column where they hold the word.
+ * canvas's, word for word, except the three marked: two are the admin's own words (luzmai-core,
+ * messages/es.json, `shell`), because the canvas has none, and one is the owner's. English takes
+ * the admin's English (messages/en.json) and the glossary's English column where they hold the
+ * word.
  *
  * A page's own copy is not here: it lives in src/i18n/pages/<page>.ts, in the same shape.
  */
@@ -24,7 +25,8 @@ const es = {
   assistant: "Luzmai Assistant",
   assistantSummary: "Asistente con inteligencia artificial",
   soon: "Próximamente",
-  plans: "Planes",
+  // The owner's word for the link to the plans (2026-12-07); the section keeps its own title.
+  plans: "Precios",
   about: "Nosotros",
   signIn: "Iniciar sesión",
   // The call to try the app: the header's button and the plans' buttons, one label.
@@ -52,7 +54,7 @@ const en: Dictionary = {
   assistant: "Luzmai Assistant",
   assistantSummary: "AI assistant",
   soon: "Soon",
-  plans: "Plans",
+  plans: "Pricing",
   about: "About us",
   signIn: "Sign in",
   tryLuzmai: "Try Luzmai",
