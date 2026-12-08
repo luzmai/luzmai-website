@@ -1,0 +1,243 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import home from "../../src/i18n/pages/home";
+import type { Lang } from "../../src/i18n/routing";
+import plans, { planNames } from "../../src/i18n/sections/plans";
+import { dist, readDist } from "./dist";
+
+/*
+ * The home hero's title is three fixed lines: one block span each, a plain space between them and
+ * no <br>, so a screen reader reads one sentence. Beside it, the "Funciona con" row is a list named
+ * by its label. The plans band, on Home and Business, carries the carousel's controls and labels for
+ * the widths below lg, and starts on the featured plan (Plus).
+ *
+ * CI has no browser, so what these pages do (three lines at every width, a centered card, the
+ * controls) is measured in the pull request that changes them. The guards at the end fail when a
+ * piece that behaviour rests on is removed: the hero's container and the cqi size, the snap
+ * classes and their CSS, and the carousel's script.
+ */
+const homes: [string, Lang][] = [
+  ["index.html", "es"],
+  ["en.html", "en"],
+];
+const withPlans: [string, Lang][] = [
+  ...homes,
+  ["business.html", "es"],
+  ["en/business.html", "en"],
+];
+
+const h1 = (html: string) =>
+  /<h1\b[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1] ?? "";
+const text = (html: string) =>
+  html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+const attribute = (tag: string, name: string) =>
+  new RegExp(`\\b${name}="([^"]*)"`).exec(tag)?.[1];
+
+describe("the home hero's title", () => {
+  it.each(homes)("is three line spans on %s", (page, lang) => {
+    const inner = h1(readDist(page));
+    const lines = [
+      ...inner.matchAll(/<span class="block">([^<]*)<\/span>/g),
+    ].map(([, line]) => line);
+
+    expect(lines).toEqual(home[lang].hero.title);
+  });
+
+  it.each(homes)("has no line break element on %s", (page) => {
+    expect(h1(readDist(page))).not.toMatch(/<br/);
+  });
+
+  it.each(homes)("reads as one sentence on %s", (page, lang) => {
+    expect(text(h1(readDist(page)))).toBe(home[lang].hero.title.join(" "));
+  });
+});
+
+/** The items of the hero's works-with list, found by its label. */
+const worksWith = (html: string, lang: Lang) => {
+  const list = new RegExp(
+    `<ul\\b[^>]*\\baria-label="${home[lang].hero.worksWith.label}"[^>]*>([\\s\\S]*?)</ul>`,
+  ).exec(html)?.[1];
+  return [...(list ?? "").matchAll(/<li>([^<]*)<\/li>/g)].map(
+    ([, item]) => item,
+  );
+};
+
+describe("the home hero's works-with row", () => {
+  it.each(homes)("lists the tools under its label on %s", (page, lang) => {
+    expect(worksWith(readDist(page), lang)).toEqual(
+      home[lang].hero.worksWith.tools,
+    );
+  });
+
+  it.each(homes)("names no Meta product on %s", (page, lang) => {
+    expect(worksWith(readDist(page), lang).join(" ")).not.toMatch(
+      /whatsapp|instagram|messenger|facebook|meta/i,
+    );
+  });
+});
+
+describe("the plans carousel", () => {
+  const tags = (html: string, hook: string) =>
+    html.match(new RegExp(`<[a-z]+\\b[^>]*\\b${hook}(?![\\w-])[^>]*>`, "g")) ??
+    [];
+
+  it.each(withPlans)("starts on the featured plan on %s", (page) => {
+    const [track] = tags(readDist(page), "data-plans-track");
+
+    expect(attribute(track ?? "", "data-start")).toBe("1");
+  });
+
+  it.each(withPlans)(
+    "names its previous and next buttons on %s",
+    (page, lang) => {
+      const steps = tags(readDist(page), "data-plans-step").map((tag) =>
+        attribute(tag, "aria-label"),
+      );
+
+      expect(steps).toEqual([
+        plans[lang].carousel.previous,
+        plans[lang].carousel.next,
+      ]);
+    },
+  );
+
+  it.each(withPlans)(
+    "has one named dot per plan, with its position, on %s",
+    (page, lang) => {
+      const names = Object.values(planNames);
+      const dots = tags(readDist(page), "data-plans-dot").map((tag) => ({
+        label: attribute(tag, "aria-label"),
+        current: attribute(tag, "aria-current"),
+        position: attribute(tag, "data-position"),
+      }));
+
+      expect(dots).toEqual(
+        names.map((name, index) => ({
+          label: plans[lang].carousel.show(name),
+          current: String(index === 1),
+          position: plans[lang].carousel.position(index + 1, names.length),
+        })),
+      );
+    },
+  );
+
+  it.each(withPlans)("has a polite live region on %s", (page) => {
+    const [status] = tags(readDist(page), "data-plans-status");
+
+    expect(attribute(status ?? "", "aria-live")).toBe("polite");
+  });
+
+  it.each(withPlans)("names its region and role on %s", (page, lang) => {
+    const [root] = tags(readDist(page), "data-plans");
+
+    expect({
+      label: attribute(root ?? "", "data-label"),
+      role: attribute(root ?? "", "data-role-description"),
+    }).toEqual({
+      label: plans[lang].eyebrow,
+      role: plans[lang].carousel.roleDescription,
+    });
+  });
+});
+
+/** Every stylesheet of the build, as one text. */
+const css = () => {
+  const assets = join(dist, "_astro");
+  return readdirSync(assets)
+    .filter((file) => file.endsWith(".css"))
+    .map((file) => readFileSync(join(assets, file), "utf8"))
+    .join("\n");
+};
+
+/** The classes of the first tag that carries `hook`. */
+const classesOf = (html: string, hook: string) =>
+  (
+    new RegExp(`<[a-z]+\\b[^>]*\\b${hook}(?![\\w-])[^>]*>`).exec(html)?.[0] ??
+    ""
+  )
+    .match(/\bclass="([^"]*)"/)?.[1]
+    ?.split(/\s+/) ?? [];
+
+describe("guards for what CI cannot see", () => {
+  it.each(homes)("keeps the hero title's column a container on %s", (page) => {
+    const column =
+      /<div class="([^"]*)">\s*<h1 class="[^"]*\btext-display-lines\b/.exec(
+        readDist(page),
+      )?.[1];
+
+    expect(column?.split(/\s+/)).toContain("@container");
+  });
+
+  it("keeps the container and the title's size in the CSS", () => {
+    const styles = css();
+
+    expect({
+      container: /\.\\@container\{container-type:inline-size\}/.test(styles),
+      size: /--text-display-lines:min\(var\(--text-display\),\s*100cqi\s*\/\s*[\d.]+\)/.test(
+        styles,
+      ),
+      utility:
+        /\.text-display-lines\{font-size:var\(--text-display-lines\)/.test(
+          styles,
+        ),
+    }).toEqual({ container: true, size: true, utility: true });
+  });
+
+  it.each(homes)("names the works-with list a list on %s", (page, lang) => {
+    const [list] =
+      readDist(page).match(
+        new RegExp(
+          `<ul\\b[^>]*\\baria-label="${home[lang].hero.worksWith.label}"[^>]*>`,
+        ),
+      ) ?? [];
+
+    expect(attribute(list ?? "", "role")).toBe("list");
+  });
+
+  it.each(withPlans)("keeps the snap classes on the row on %s", (page) => {
+    expect(classesOf(readDist(page), "data-plans-track")).toEqual(
+      expect.arrayContaining([
+        "max-lg:flex",
+        "max-lg:overflow-x-auto",
+        "max-lg:snap-x",
+        "max-lg:snap-mandatory",
+        "max-lg:*:snap-center",
+        "max-lg:*:snap-always",
+        "max-lg:data-moving:*:snap-normal",
+      ]),
+    );
+  });
+
+  it("keeps the snap rules in the CSS", () => {
+    const styles = css();
+
+    expect({
+      type: styles.includes(
+        "scroll-snap-type:x var(--tw-scroll-snap-strictness)",
+      ),
+      mandatory: styles.includes("--tw-scroll-snap-strictness:mandatory"),
+      align: styles.includes("scroll-snap-align:center"),
+      always: styles.includes("scroll-snap-stop:always"),
+    }).toEqual({ type: true, mandatory: true, align: true, always: true });
+  });
+
+  it.each(withPlans)("ships the carousel's script on %s", (page) => {
+    const scripts = [
+      ...readDist(page).matchAll(/<script type="module">([\s\S]*?)<\/script>/g),
+    ].map(([, body]) => body ?? "");
+    const carousel = scripts.find((body) =>
+      body.includes("[data-plans-track]"),
+    );
+
+    expect({
+      found: carousel !== undefined,
+      centers: carousel?.includes("scrollTo") ?? false,
+      ready: carousel?.includes("data-ready") ?? false,
+      fragment: carousel?.includes("scrollIntoView") ?? false,
+    }).toEqual({ found: true, centers: true, ready: true, fragment: true });
+  });
+});

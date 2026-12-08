@@ -16,6 +16,11 @@
  * Spanish is the Inicio artboard's (design/canvas/Home.dc.html), word for word. The product
  * names, "Productos", "Nosotros", and "Próximamente" come from src/i18n/ui.ts; the plans band
  * from src/i18n/sections/plans.ts.
+ *
+ * The hero's title is its three lines, which hold at every width (src/components/Lines.astro).
+ * `worksWith` names the tools that call Luzmai Business's operations, as names: no official logo
+ * of theirs may be shown in the site's one tone (docs/credits.md). The English meta description
+ * leaves out the title's sentence, which its <title> already says, to stay within 160 characters.
  */
 import type { Lang } from "../routing";
 
@@ -23,11 +28,15 @@ const es = {
   meta: {
     title: "Luzmai — Que su negocio le devuelva tiempo",
     description:
-      "Que su negocio le devuelva tiempo. Su agenda en línea, hoy. Su asistente con inteligencia artificial, muy pronto. Prueba de 14 días, sin tarjeta.",
+      "Que su negocio le devuelva tiempo. Su agenda en línea, conectada a su chat. Sus clientes reservan desde donde ya le escriben. Prueba de 14 días, sin tarjeta.",
   },
   hero: {
-    title: "Que su negocio le devuelva tiempo",
-    lead: "Su agenda en línea, hoy. Su asistente con inteligencia artificial, muy pronto.",
+    title: ["Que su negocio", "le devuelva", "tiempo"],
+    lead: "Su agenda en línea, conectada a su chat. Sus clientes reservan desde donde ya le escriben.",
+    worksWith: {
+      label: "Funciona con",
+      tools: ["ManyChat", "n8n", "Make"],
+    },
     cta: "Probar Luzmai",
     trial: "Prueba de 14 días, sin tarjeta.",
   },
@@ -82,11 +91,15 @@ const en: typeof es = {
   meta: {
     title: "Luzmai — Let your business give you back your time",
     description:
-      "Let your business give you back your time. Your online schedule, today. Your AI assistant, coming soon. 14-day trial, no card needed.",
+      "Your online schedule, connected to your chat. Your customers book where they already message you. 14-day trial, no card needed.",
   },
   hero: {
-    title: "Let your business give you back your time",
-    lead: "Your online schedule, today. Your AI assistant, coming soon.",
+    title: ["Let your business", "give you back", "your time"],
+    lead: "Your online schedule, connected to your chat. Your customers book where they already message you.",
+    worksWith: {
+      label: "Works with",
+      tools: ["ManyChat", "n8n", "Make"],
+    },
     cta: "Try Luzmai",
     trial: "14-day trial, no card needed.",
   },

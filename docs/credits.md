@@ -16,3 +16,15 @@ All of them are from Pexels, under the [Pexels License](https://www.pexels.com/l
 Each video's author and profile link were read from the `creator` field of its Pexels page on 2026-12-05, and the Assistant's closing photo's on 2026-12-07. The video links and the Assistant's closing photo's use the bare Pexels id.
 
 Not stock, so not listed above: `luz-maria.jpg` is a family photograph of Luz María, provided by Luzmai's founder and used only on /about.
+
+## Tool names in the home hero
+
+The home hero's "Funciona con" / "Works with" row names ManyChat, n8n and Make as text, in the site's type and colours, with no logo. Each company's own brand page was read on 2026-12-07 to see whether its logo may be shown in one tone of the site's palette:
+
+| Tool     | Source                                                                                                                               | Terms read                                                                                                                                                 | Shown as |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| ManyChat | [manychat.com/press](https://manychat.com/press)                                                                                     | No logo file or brand guideline could be found on ManyChat's own site (the press page refuses automated reading); third-party logo sites are not a source. | Name     |
+| n8n      | [n8n.io/press](https://n8n.io/press/), [guidelines.n8n.design/logo](https://guidelines.n8n.design/logo)                              | Official files in pink, black and white only. "Please use the official n8n brand assets." Nothing allows another colour.                                   | Name     |
+| Make     | [Brand guidelines (PDF)](https://www.make.com/en/brand-guidelines.pdf), [affiliate assets](https://www.make.com/en/affiliate-assets) | "Never recreate, adjust, recolour, rotate or otherwise alter our logo." In a third-party context only the black or the white logo, at least 96 px wide.    | Name     |
+
+The names are the products' own, used to say what works with Luzmai Business, as `src/i18n/pages/business.ts` already does. If a company later publishes a logo the site may show in one tone, its file, source and terms are added here with it.

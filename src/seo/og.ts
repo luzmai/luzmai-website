@@ -25,7 +25,7 @@ interface OgCard {
 export function ogCard(page: OgPage, lang: Lang): OgCard {
   switch (page) {
     case "home":
-      return { headline: home[lang].hero.title };
+      return { headline: home[lang].hero.title.join(" ") };
     case "business":
       return {
         eyebrow: ui[lang].business,

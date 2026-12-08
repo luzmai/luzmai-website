@@ -24,6 +24,7 @@ import { langFromPath } from "../../i18n/routing";
 import { localizedLinks, useTranslations } from "../../i18n/ui";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Button from "../Button.astro";
+import Lines from "../Lines.astro";
 import Pill from "../Pill.astro";
 import ProductCard from "../ProductCard.astro";
 import SectionHeader from "../SectionHeader.astro";
@@ -92,9 +93,27 @@ const assistant = copy.products.assistant;
 >
   <section class="px-gutter">
     <div class="mx-auto grid max-w-page gap-12 pt-8 pb-section lg:grid-cols-[4fr_7fr] lg:items-end lg:gap-16">
-      <div class="flex min-w-0 flex-col items-start gap-6 lg:items-end lg:text-right">
-        <h1 class="text-display text-slate">{copy.hero.title}</h1>
-        <p class="max-w-90 text-lead text-slate">{copy.hero.lead}</p>
+      <div class="@container flex min-w-0 flex-col items-start gap-6 lg:items-end lg:text-right">
+        <h1 class="text-display-lines text-slate">
+          <Lines lines={copy.hero.title} />
+        </h1>
+        <div class="flex flex-col items-start gap-3 lg:items-end">
+          <p class="max-w-90 text-lead text-slate">{copy.hero.lead}</p>
+          <div class="flex flex-wrap gap-x-3 gap-y-1 text-small lg:justify-end">
+            <span aria-hidden="true" class="text-slate-soft">
+              {copy.hero.worksWith.label}
+            </span>
+            <ul
+              role="list"
+              aria-label={copy.hero.worksWith.label}
+              class="flex flex-wrap gap-x-3 font-medium text-slate"
+            >
+              {copy.hero.worksWith.tools.map((tool) => (
+                <li>{tool}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
         <div class="flex flex-col items-start gap-3 lg:items-end">
           <Button href={links.signUp} pageCta>
             {copy.hero.cta}
