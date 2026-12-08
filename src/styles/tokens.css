@@ -54,7 +54,7 @@
   --text-title--line-height: 1.05;
   --text-title--letter-spacing: -0.02em;
   --text-title--font-weight: 300;
-  /* What a product card says, and the story text of /about. */
+  /* The story text of /about. */
   --text-statement: clamp(1.625rem, 2.8vw, 2.375rem);
   --text-statement--line-height: 1.15;
   --text-statement--letter-spacing: -0.01em;
