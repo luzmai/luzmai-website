@@ -1,5 +1,5 @@
 > **This is a copy. Do not edit it by hand.**
-> Source: `luzmai/luzmai-core`, `docs/design/claims-and-words.md`, read at commit `128a50f3ad1a4eea7d66bc9535f14f83a55a247d` (the file last changed in `128a50f3ad1a4eea7d66bc9535f14f83a55a247d`, 2026-12-07). Copied on 2026-12-07.
+> Source: `luzmai/luzmai-core`, `docs/design/claims-and-words.md`, read at commit `a001884ea1df75187ac2cd0019ca0074a31d6733` (the file last changed in `a001884ea1df75187ac2cd0019ca0074a31d6733`, 2026-12-07). Copied on 2026-12-07.
 > On this site it wins over any page copy, the design canvas's included. When the source changes, copy it again, whole, with a new header, in its own pull request (`.rulesync/rules/claims.md`).
 > Paths and links below are the source repository's.
 
@@ -52,6 +52,7 @@ That is the sentence of the Terms (§2). A public text may shorten it. It may no
 | 16 | **Luzmai is not the chat, the assistant, or the cashier.** It does not receive WhatsApp, Instagram, or Facebook messages, is not a chat tool, and collects no payment for the business. The chat tool is the business's own provider. Luzmai Assistant, a separate product not yet released, may be named on the public site as an AI assistant that is coming soon, and only with "muy pronto" beside it; the phrase never describes Luzmai Business. | "Conecte su herramienta de chat." "Su asistente con inteligencia artificial, muy pronto." (Luzmai Assistant only) | "chatbot", "responde por WhatsApp", "asistente con inteligencia artificial", "cobre sus citas" | Terms §2, §4; dictamen Q17; Product Owner decision of 2026-12-05 for Luzmai Assistant (LUZWEB-21) | Fact |
 | 17 | **No promised result.** Luzmai does not guarantee that customers attend, or a commercial result. | "Recordatorios por correo antes de cada cita." | "elimine las inasistencias", "llene su agenda", "garantizado" | Terms §15 | Fact |
 | 18 | **A contract written on Costa Rican law is a fair argument.** A public data processing agreement on Ley 8968, accepted with the Terms. No superlative: the comparison read twenty companies, not the market. | "Contrato de Encargo escrito sobre la Ley 8968 de Costa Rica." | "el único", "el primero", "ningún otro" | dictamen, Part 2, "Cómo vende un SaaS extranjero"; market §1.2, point 1 | Medium |
+| 19 | **"Works with" names only what is verified.** A tool is named, or its logo shown, only after a working recipe against the production API (list services, free times, create booking). The row names the business's chat or automation tool, never the network behind it: no WhatsApp, Instagram, Messenger, or Meta name or logo. A logo is the company's own file, used as its brand rules allow, with no link. | "Funciona con ManyChat, n8n y Make" (each verified before launch) | "Funciona con cualquier chat", "integración con WhatsApp", a WhatsApp or Instagram logo, "integración oficial", "partner" | Business View §1.5 and §1.6 (ManyChat is the first consumer; n8n and Make call the same contract); rule 16; Product Owner decision of 2026-12-07 (LUZWEB-22) | Fact |
 
 ## 3. Words
 
@@ -69,7 +70,7 @@ That is the sentence of the Terms (§2). A public text may shorten it. It may no
 No rule was written for these. A text that needs one asks first.
 
 * **Advertising law.** The research did not read the norms on misleading or comparative advertising (Ley 7472 and its regulation beyond the articles cited above). Rules 2, 3, and 17 rest on what the Terms state, not on an advertising norm.
-* **Testimonials, logos of customers, and numbers of users.**
+* **Testimonials, logos of customers, and numbers of users.** The logos of the tools that call the API are rule 19.
 * **Cookies and analytics on the public site** (dictamen, Part 6, point 11: not verified).
 * **Luzmai's own mails to an owner** about the trial and the plan. Ley 8642 art. 44 was read for a business's mails to its customers, not for these.
 * **A "soon" item in the menu**, such as Payments.
