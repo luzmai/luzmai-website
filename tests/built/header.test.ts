@@ -2,10 +2,11 @@ import { describe, expect, it } from "vitest";
 import { readDist } from "./dist";
 
 /*
- * The order of the header (Header.astro), read from the built pages. From lg: the logo with the
- * language switch beside it, the navigation, then "Iniciar sesión" and "Probar Luzmai". The phone's
- * menu panel opens with "Probar Luzmai" and "Iniciar sesión", then the navigation. Focus follows
- * the source, so the source holds the order a person reads.
+ * The order of the header (Header.astro), read from the built pages. From lg: the logo, the
+ * navigation, then the language switch, "Iniciar sesión" and "Probar Luzmai". On a phone the
+ * switch sits beside the logo in the menu's top row, and the menu panel opens with "Probar Luzmai"
+ * and "Iniciar sesión", then the navigation. Focus follows the source, so the source holds the
+ * order a person reads.
  */
 const pages = {
   es: ["index.html", "about.html", "business.html", "assistant.html"],
@@ -21,10 +22,13 @@ const signIn = 'href="https://app.luzmai.com"';
 const headerOf = (html: string) =>
   /<header\b[\s\S]*?<\/header>/.exec(html)?.[0] ?? "";
 
-/** Where each part first appears in the text, a string as written or a word as a link's text. */
+/**
+ * Where each part first appears in the text: a tag, an attribute or a data- mark as written, or a
+ * word as a link's text.
+ */
 const positions = (text: string, parts: string[]) =>
   parts.map((part) =>
-    part.startsWith("<") || part.includes("=")
+    part.startsWith("<") || part.includes("=") || part.startsWith("data-")
       ? text.indexOf(part)
       : text.search(new RegExp(`>\\s*${part}\\b`)),
   );
@@ -33,11 +37,21 @@ const positions = (text: string, parts: string[]) =>
 const inOrder = (at: number[]) =>
   at.every((position, i) => position > -1 && position > (at[i - 1] ?? -1));
 
+/** The class lists of the header's language switches, in source order. */
+const switchClasses = (header: string) =>
+  [...header.matchAll(/<a\b[^>]*\bdata-lang-switch\b[^>]*>/g)].map(([tag]) =>
+    (/\bclass="([^"]*)"/.exec(tag)?.[1] ?? "").split(/\s+/),
+  );
+
+/** A display utility, with or without variants: "max-lg:in-data-menu-open:inline-flex". */
+const display =
+  /^(?:[\w-]+:)*(?:hidden|block|inline|inline-block|flex|inline-flex|grid|contents)$/;
+
 describe.each(["es", "en"] as const)("the header in %s", (lang) => {
   const { logo, plans } = words[lang];
 
   it.each(pages[lang])(
-    "puts the language switch right after the logo on %s",
+    "puts the phone's language switch right after the logo on %s",
     (page) => {
       const header = headerOf(readDist(page));
       const logoEnd = header.indexOf(
@@ -48,6 +62,48 @@ describe.each(["es", "en"] as const)("the header in %s", (lang) => {
       expect(header.slice(logoEnd)).toMatch(
         /^<\/a>\s*<a\b[^>]*\bdata-lang-switch\b/,
       );
+    },
+  );
+
+  it.each(pages[lang])(
+    "keeps the phone's language switch hidden from lg on %s",
+    (page) => {
+      const [phone = []] = switchClasses(headerOf(readDist(page)));
+
+      expect({
+        first: phone[0],
+        shown: phone.filter(
+          (name) =>
+            display.test(name) &&
+            name !== "hidden" &&
+            !name.startsWith("max-lg:"),
+        ),
+      }).toEqual({ first: "hidden", shown: [] });
+    },
+  );
+
+  it.each(pages[lang])(
+    "puts the wide row's language switch in the group shown only from lg on %s",
+    (page) => {
+      const header = headerOf(readDist(page));
+      const wide = header.indexOf(
+        "data-lang-switch",
+        header.indexOf("data-lang-switch") + 1,
+      );
+      const group =
+        header
+          .slice(0, wide)
+          .match(/<div\b[^>]*>/g)
+          ?.at(-1) ?? "";
+      const groupClass = (/\bclass="([^"]*)"/.exec(group)?.[1] ?? "").split(
+        /\s+/,
+      );
+      const [, own = []] = switchClasses(header);
+
+      expect({
+        group: ["hidden", "lg:flex"].every((name) => groupClass.includes(name)),
+        ownHidden: own.some((name) => /(?:^|:)hidden$/.test(name)),
+      }).toEqual({ group: true, ownHidden: false });
     },
   );
 
@@ -93,12 +149,14 @@ describe.each(["es", "en"] as const)("the header in %s", (lang) => {
   );
 
   it.each(pages[lang])(
-    "ends the wide row with sign-in, then the call to try Luzmai, on %s",
+    "ends the wide row with the language switch, sign-in, then the call to try Luzmai, on %s",
     (page) => {
       const header = headerOf(readDist(page));
       const afterNav = header.slice(header.lastIndexOf("</ul>"));
 
-      expect(inOrder(positions(afterNav, [signIn, signUp]))).toBe(true);
+      expect(
+        inOrder(positions(afterNav, ["data-lang-switch", signIn, signUp])),
+      ).toBe(true);
     },
   );
 

@@ -1,11 +1,15 @@
 ---
 /*
- * The site's header. From Tailwind's lg width it is one row in three parts: at the left the logo
- * with the language switch beside it, as a code ("EN" on a Spanish page) and a direct link, not a
- * dropdown, since there are two languages; in the center "Productos" (a disclosure with the two
- * products), Precios and Nosotros; at the right "Iniciar sesión" (the soft button) and "Probar
- * Luzmai" (the ink button). The two side groups share the free width equally, so the navigation
- * sits in the middle.
+ * The site's header. From Tailwind's lg width it is one row in three parts: at the left the logo;
+ * in the center "Productos" (a disclosure with the two products), Precios and Nosotros; at the
+ * right the language switch, "Iniciar sesión" (the soft button) and "Probar Luzmai" (the ink
+ * button). The switch is a code ("EN" on a Spanish page) and a direct link, not a dropdown, since
+ * there are two languages, set at the label size so it does not draw the eye. Its box is 24 by
+ * 44 px; wherever a touch screen is present (any-pointer: coarse) its target grows to 44 px wide
+ * over the gaps beside it, as the carousel dots' does, so the row's width does not change and the
+ * target stops 2 px short of "Iniciar sesión". The two side groups share the free width equally,
+ * so the navigation sits in the middle. Below Tailwind's xl width the row's gaps are 24 px, 32 px
+ * from xl: at 1024 px the right group needs the room, in Spanish with the fallback font.
  *
  * Below lg the bar holds the logo, "Probar Luzmai" and one menu button. The row never wraps: below
  * the xs width (358 px, measured with the fallback font, the wider one: src/styles/tokens.css) the
@@ -21,8 +25,10 @@
  *
  * The phone's menu is a full-screen panel on paper. The bar stays its top row, where it was, so
  * nothing jumps: the logo, the language switch beside it (shown only while the menu is open), and
- * the menu button, now a close button. The bar's "Probar Luzmai" leaves the row (the panel has its
- * own, and the language needs the room); the close button stays put at the right. Under it:
+ * the menu button, now a close button. The switch is written twice, here and in the wide row's
+ * right group, so each sits where it is read in the source's order; only one is ever shown. The
+ * bar's "Probar Luzmai" leaves the row (the panel has its own, and the language needs the room);
+ * the close button stays put at the right. Under it:
  * "Probar Luzmai", large and centered; "Iniciar sesión" as quiet text; then the navigation as
  * large rounded rows, the two products among them.
  * While it is open the rest of the page is inert (no focus, not read, no clicks) and does not
@@ -102,9 +108,9 @@ const products = [
 >
   <nav
     aria-label={t("navLabel")}
-    class="mx-auto flex max-w-page items-center gap-x-3 py-6 transition-[padding] duration-200 ease-out in-data-scrolled:py-3 lg:gap-x-8"
+    class="mx-auto flex max-w-page items-center gap-x-3 py-6 transition-[padding] duration-200 ease-out in-data-scrolled:py-3 lg:gap-x-6 xl:gap-x-8"
   >
-    <div class="flex items-center gap-2 lg:flex-1 lg:gap-3">
+    <div class="flex items-center gap-2 lg:flex-1">
       <a
         href={links.home}
         aria-label={t("logoHome")}
@@ -118,7 +124,7 @@ const products = [
           lang={alternate.lang}
           hreflang={alternate.lang}
           data-lang-switch
-          class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-control text-small font-medium text-ink underline decoration-slate-soft/60 underline-offset-4 hover:text-slate hover:decoration-slate max-lg:hidden max-lg:in-data-menu-open:inline-flex"
+          class="hidden min-h-11 min-w-11 items-center justify-center rounded-control text-small font-medium text-ink underline decoration-slate-soft/60 underline-offset-4 hover:text-slate hover:decoration-slate max-lg:in-data-menu-open:inline-flex"
         >
           {languageCodes[alternate.lang]}
           <span class="sr-only">{languageNames[alternate.lang]}</span>
@@ -181,7 +187,7 @@ const products = [
           {t("signIn")}
         </a>
       </div>
-      <ul class="mt-8 flex flex-col gap-2 text-body lg:mt-0 lg:flex-row lg:items-center lg:gap-8">
+      <ul class="mt-8 flex flex-col gap-2 text-body lg:mt-0 lg:flex-row lg:items-center lg:gap-6 xl:gap-8">
         {products.map((product) => (
           <li class="lg:hidden">
             <a
@@ -265,6 +271,18 @@ const products = [
       </ul>
     </div>
     <div class="hidden items-center justify-end gap-3 lg:flex lg:flex-1">
+      {alternate && (
+        <a
+          href={alternate.href}
+          lang={alternate.lang}
+          hreflang={alternate.lang}
+          data-lang-switch
+          class="relative inline-flex min-h-11 min-w-6 items-center justify-center rounded-control text-label text-ink underline decoration-slate-soft/60 underline-offset-4 hover:text-slate hover:decoration-slate any-pointer-coarse:after:absolute any-pointer-coarse:after:inset-y-0 any-pointer-coarse:after:-inset-x-2.5"
+        >
+          {languageCodes[alternate.lang]}
+          <span class="sr-only">{languageNames[alternate.lang]}</span>
+        </a>
+      )}
       <Button href={links.signIn} variant="soft" size="sm">
         {t("signIn")}
       </Button>
