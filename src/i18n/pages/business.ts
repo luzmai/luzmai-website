@@ -3,7 +3,13 @@
  * typed as `typeof es`, no `as const`.
  *
  * Spanish is the Business artboard's (design/canvas/Main.dc.html), word for word, lists included
- * (from its `text/x-dc` block). "Sus datos" is docs/claims-and-words.md's wording (rules 2, 3, 4,
+ * (from its `text/x-dc` block), except the meta description, the hero's lead, `problem`, `chat`
+ * and `conversation`: the owner's decision of 2026-12-07 (LUZWEB-23) names the two cases (a bot in
+ * the business's chat tool, or its team answering), makes the chat tool conditional, and draws an
+ * example conversation, written against docs/claims-and-words.md rules 16, 17 and 19 and §1, until
+ * the artboard is redrawn. In Luzmai's own voice a free time is "cupo" ("cupos libres"), as the
+ * glossary and the admin's "Cupos libres" say; "horario" is a resource's weekly hours. The example
+ * conversation is the business's bot, in the business's own words. "Sus datos" is docs/claims-and-words.md's wording (rules 2, 3, 4,
  * 14, 15, 18); English carries the same claims, no stronger. The hero's label ("Luzmai Business")
  * comes from src/i18n/ui.ts and the plans band from src/i18n/sections/plans.ts.
  *
@@ -16,11 +22,11 @@ const es = {
   meta: {
     title: "Luzmai Business — Agenda en línea y reserva de citas",
     description:
-      "Agenda en línea y reserva de citas para negocios que atienden con cita, conectada a la herramienta de chat que ya usa. Prueba de 14 días, sin tarjeta.",
+      "Agenda en línea y reserva de citas para negocios que atienden con cita. Si su chat tiene un bot, puede conectarlo. Prueba de 14 días, sin tarjeta.",
   },
   hero: {
     title: "Su agenda, sus clientes y su equipo, en orden.",
-    lead: "Agenda en línea y reserva de citas para negocios que atienden con cita. Sus servicios, sus clientes y su equipo en un solo lugar, conectados a la herramienta de chat que ya usa.",
+    lead: "Agenda en línea y reserva de citas para negocios que atienden con cita. Sus servicios, sus clientes y su equipo en un solo lugar. Si su chat tiene un bot, puede conectarlo a su agenda.",
     cta: "Probar Luzmai",
     trial: "Prueba de 14 días, sin tarjeta.",
   },
@@ -38,14 +44,26 @@ const es = {
     ],
   },
   problem: {
-    eyebrow: "El problema",
-    title: "Su negocio ya recibe mensajes. Lo difícil viene después.",
-    body: "Sus clientes escriben por WhatsApp, Instagram o Facebook. Alguien tiene que responder qué ofrece y qué horarios hay libres, y después anotar la cita en otro lugar. Ese trabajo es manual, lento y fácil de equivocar.",
-    items: [
-      "Un horario ofrecido dos veces.",
-      "Un precio recordado mal.",
-      "Una cita que vive en un chat.",
+    eyebrow: "Quién responde",
+    title: "Sus clientes le escriben para pedir una cita.",
+    // The one sentence of the page that names WhatsApp, Instagram and Facebook: where customers
+    // write, never something Luzmai connects to (docs/claims-and-words.md, rules 16 and 19).
+    where: "Le escriben por WhatsApp, Instagram o Facebook.",
+    body: "Luzmai no recibe esos mensajes. Les da una sola agenda, con sus servicios y sus cupos libres, a quienes responden: un bot en su herramienta o su equipo.",
+    cases: [
+      {
+        title: "Si su chat ya tiene un bot",
+        text: "Su herramienta, como ManyChat, n8n o Make, muestra sus servicios y los cupos libres, y crea la cita en su agenda por sí sola.",
+      },
+      {
+        title: "Si su equipo responde",
+        text: "Todos ven los mismos cupos libres y crean las citas en la misma agenda, para que nadie ofrezca dos veces el mismo cupo.",
+      },
     ],
+    assistant: {
+      text: "Muy pronto, Luzmai Assistant responderá a sus clientes por usted.",
+      cta: "Conocer Luzmai Assistant",
+    },
   },
   features: {
     eyebrow: "Qué incluye",
@@ -80,24 +98,48 @@ const es = {
   chat: {
     eyebrow: "Para su herramienta de chat",
     title: "La conversación se queda en su chat. La agenda, en Luzmai.",
-    body: "Luzmai no recibe los mensajes de sus clientes: eso lo hace la herramienta de chat que usted ya usa. Luzmai le da sus ofertas, sus horarios libres y la cita creada.",
+    body: "Su herramienta de chat recibe los mensajes y lleva la conversación. Luzmai le da sus servicios y sus cupos libres, y crea la cita en su agenda.",
     steps: [
       {
         title: "Cree un token y copie las tres direcciones",
-        text: "Desde Configuración, sin armar nada.",
+        text: "Desde Configuración. Del lado de Luzmai, eso es todo.",
       },
       {
         title: "Conecte su herramienta de chat",
-        text: "ManyChat hoy. n8n y Make llaman a las mismas operaciones.",
+        text: "En ManyChat, n8n o Make, arme un flujo que use las tres operaciones.",
       },
       {
         title: "Su herramienta consulta y reserva",
         text: "Las citas llegan a la misma agenda que usa su equipo.",
       },
     ],
+    flowLabel: "Del chat a su agenda",
+    tool: "Su herramienta de chat",
     operationsTitle: "Tres operaciones",
-    operations: ["Listar ofertas", "Consultar horarios libres", "Crear cita"],
+    operations: ["Listar ofertas", "Consultar cupos libres", "Crear cita"],
+    agenda: "Su agenda en Luzmai",
+    // The booking the example conversation creates, as it appears in the agenda.
+    booking: { service: "Corte de cabello", when: "mañana 14:00" },
     note: "Una cita es la misma, la cree su equipo en el panel o su herramienta de chat.",
+  },
+  // The example beside the flow: a made-up salon, the agenda example's services and free times.
+  // The times are on the 24-hour clock, as the agenda example writes them.
+  conversation: {
+    label: "Ejemplo de conversación",
+    initials: "SA",
+    business: "Salón Aurora",
+    role: "Bot del negocio",
+    customer: "Cliente",
+    bot: "Bot",
+    ask: "Hola, quisiera una cita para mañana.",
+    serviceQuestion: "¡Hola! Con gusto. ¿Qué servicio desea?",
+    services: ["Corte de cabello", "Manicura", "Tinte"],
+    serviceChoice: "Corte de cabello.",
+    timesQuestion: "Mañana tengo estos horarios disponibles:",
+    times: ["11:30", "14:00", "16:30"],
+    timeChoice: "A las 14:00, por favor.",
+    confirmation:
+      "Listo. Su cita quedó confirmada: corte de cabello, mañana a las 14:00.",
   },
   data: {
     eyebrow: "Sus datos",
@@ -141,11 +183,11 @@ const en: typeof es = {
   meta: {
     title: "Luzmai Business — Online scheduling and booking",
     description:
-      "Online scheduling and booking for appointment-led businesses, connected to the chat tool you already use. 14-day trial, no card needed.",
+      "Online scheduling and booking for appointment-led businesses. If your chat has a bot, you can connect it. 14-day trial, no card needed.",
   },
   hero: {
     title: "Your schedule, your customers, and your team, in order.",
-    lead: "Online scheduling and booking for appointment-led businesses. Your services, your customers, and your team in one place, connected to the chat tool you already use.",
+    lead: "Online scheduling and booking for appointment-led businesses. Your services, your customers, and your team in one place. If your chat has a bot, you can connect it to your schedule.",
     cta: "Try Luzmai",
     trial: "14-day trial, no card needed.",
   },
@@ -163,14 +205,24 @@ const en: typeof es = {
     ],
   },
   problem: {
-    eyebrow: "The problem",
-    title: "Your business already gets messages. The hard part comes after.",
-    body: "Your customers write on WhatsApp, Instagram, or Facebook. Someone has to answer what you offer and which times are free, and then write the booking down somewhere else. That work is manual, slow, and easy to get wrong.",
-    items: [
-      "A time offered twice.",
-      "A price remembered wrong.",
-      "A booking that lives in a chat.",
+    eyebrow: "Who answers",
+    title: "Your customers write to you to ask for a booking.",
+    where: "They write on WhatsApp, Instagram, or Facebook.",
+    body: "Luzmai does not receive those messages. It gives one schedule, with your services and your free times, to those who answer: a bot in your tool or your team.",
+    cases: [
+      {
+        title: "If your chat already has a bot",
+        text: "Your tool, such as ManyChat, n8n, or Make, shows your services and the free times, and creates the booking in your schedule on its own.",
+      },
+      {
+        title: "If your team answers",
+        text: "Everyone sees the same free times and creates bookings in the same schedule, so that no one offers the same time twice.",
+      },
     ],
+    assistant: {
+      text: "Coming soon: Luzmai Assistant will answer your customers for you.",
+      cta: "Learn about Luzmai Assistant",
+    },
   },
   features: {
     eyebrow: "What's included",
@@ -205,24 +257,46 @@ const en: typeof es = {
   chat: {
     eyebrow: "For your chat tool",
     title: "The conversation stays in your chat. The schedule, in Luzmai.",
-    body: "Luzmai does not receive your customers' messages: the chat tool you already use does that. Luzmai gives it your offerings, your free times, and the booking once it is created.",
+    body: "Your chat tool receives the messages and carries the conversation. Luzmai gives it your services and your free times, and creates the booking in your schedule.",
     steps: [
       {
         title: "Create a token and copy the three addresses",
-        text: "From Settings, with nothing to build.",
+        text: "From Settings. On Luzmai's side, that is all.",
       },
       {
         title: "Connect your chat tool",
-        text: "ManyChat today. n8n and Make call the same operations.",
+        text: "In ManyChat, n8n, or Make, build a flow that uses the three operations.",
       },
       {
         title: "Your tool checks and books",
         text: "Bookings arrive in the same schedule your team uses.",
       },
     ],
+    flowLabel: "From your chat to your schedule",
+    tool: "Your chat tool",
     operationsTitle: "Three operations",
     operations: ["List offerings", "Free times", "Create booking"],
+    agenda: "Your schedule in Luzmai",
+    booking: { service: "Haircut", when: "tomorrow 2:00 PM" },
     note: "A booking is the same whether your team creates it in the admin or your chat tool does.",
+  },
+  // The times as Intl writes them for en-US, the agenda example's English clock.
+  conversation: {
+    label: "Example conversation",
+    initials: "SA",
+    business: "Salón Aurora",
+    role: "The business's bot",
+    customer: "Customer",
+    bot: "Bot",
+    ask: "Hi, I'd like a booking for tomorrow.",
+    serviceQuestion: "Hi! Happy to help. Which service would you like?",
+    services: ["Haircut", "Manicure", "Hair color"],
+    serviceChoice: "Haircut.",
+    timesQuestion: "These are tomorrow's free times:",
+    times: ["11:30 AM", "2:00 PM", "4:30 PM"],
+    timeChoice: "2:00 PM, please.",
+    confirmation:
+      "Done. Your booking is confirmed: haircut, tomorrow at 2:00 PM.",
   },
   data: {
     eyebrow: "Your data",
