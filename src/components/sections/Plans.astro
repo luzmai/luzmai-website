@@ -7,10 +7,10 @@
  *
  * From lg the plans are a grid of three. Below lg they are a carousel: one row that scrolls
  * sideways edge to edge, with native scroll snap holding the current card in the center and its
- * neighbours peeking at both sides. The spacers before and after the cards (the track's ::before
- * and ::after) let the first and the last card reach the center too. The cards stay equal in
- * height, every card's button stays in the tab order, and without JavaScript the row still scrolls
- * by swipe. The script below starts the row on the featured plan, shows the controls (in the video
+ * neighbours peeking at both sides; each card's snap stop keeps a fast swipe from passing it. The
+ * spacers before and after the cards (the track's ::before and ::after) let the first and the last
+ * card reach the center too. The cards stay equal in height, every card's button stays in the tab
+ * order, and without JavaScript the row still scrolls by swipe. The script below starts the row on the featured plan, shows the controls (in the video
  * carousel's look: round navy buttons and the dots on their navy pill) and keeps them current, and
  * centers a card that takes keyboard focus. With reduced motion nothing scrolls smoothly.
  */
@@ -90,7 +90,7 @@ const start = Math.max(
       <div
         data-plans-track
         data-start={start}
-        class="grid gap-6 lg:grid-cols-3 max-lg:-mx-gutter max-lg:-my-2 max-lg:flex max-lg:snap-x max-lg:snap-mandatory max-lg:gap-4 max-lg:overflow-x-auto max-lg:py-2 max-lg:[scrollbar-width:none] max-lg:[--plan:min(100%_-_2*var(--spacing-gutter),--spacing(96))] max-lg:*:w-(--plan) max-lg:*:shrink-0 max-lg:*:snap-center max-lg:before:w-[calc((100%_-_var(--plan))/2_-_--spacing(4))] max-lg:before:shrink-0 max-lg:after:w-[calc((100%_-_var(--plan))/2_-_--spacing(4))] max-lg:after:shrink-0"
+        class="grid gap-6 lg:grid-cols-3 max-lg:-mx-gutter max-lg:-my-2 max-lg:flex max-lg:snap-x max-lg:snap-mandatory max-lg:gap-4 max-lg:overflow-x-auto max-lg:py-2 max-lg:[scrollbar-width:none] max-lg:[--plan:min(100%_-_2*var(--spacing-gutter),--spacing(96))] max-lg:*:w-(--plan) max-lg:*:shrink-0 max-lg:*:snap-center max-lg:*:snap-always max-lg:data-moving:*:snap-normal max-lg:before:w-[calc((100%_-_var(--plan))/2_-_--spacing(4))] max-lg:before:shrink-0 max-lg:after:w-[calc((100%_-_var(--plan))/2_-_--spacing(4))] max-lg:after:shrink-0"
       >
         {cards.map((card) => (
           <PlanCard {...card} />
@@ -180,7 +180,10 @@ const start = Math.max(
     );
     let current = Number(track.dataset.start ?? 0);
     let announced = current;
-    let announceTimer: number | undefined;
+    // The card the last command asked for, until the row settles: a second click on "next"
+    // during the first one's scroll counts from it, not from where the row happens to be.
+    let target: number | undefined;
+    let settleTimer: number | undefined;
 
     /** How far a card's center is from the row's center. */
     const offset = (index: number) => {
@@ -194,8 +197,14 @@ const start = Math.max(
     };
 
     const center = (index: number, smooth: boolean) => {
-      track.scrollBy({
-        left: offset(index),
+      const distance = offset(index);
+      if (Math.abs(distance) < 1) return;
+      target = index;
+      // The cards' snap-stop holds a swipe on the next card; it would also hold this scroll on
+      // the first card it passes, so it rests until the row settles.
+      track.toggleAttribute("data-moving", true);
+      track.scrollTo({
+        left: track.scrollLeft + distance,
         behavior: smooth && motion.matches ? "smooth" : "instant",
       });
     };
@@ -206,10 +215,10 @@ const start = Math.max(
         dot.setAttribute("aria-current", String(each === index)),
       );
       steps.forEach((step) => {
-        const target = index + Number(step.dataset.plansStep);
+        const next = index + Number(step.dataset.plansStep);
         step.setAttribute(
           "aria-disabled",
-          String(target < 0 || target >= cards.length),
+          String(next < 0 || next >= cards.length),
         );
       });
     };
@@ -228,8 +237,10 @@ const start = Math.max(
         if (!narrow.matches) return;
         const index = nearest();
         if (index !== current) mark(index);
-        window.clearTimeout(announceTimer);
-        announceTimer = window.setTimeout(() => {
+        window.clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(() => {
+          target = undefined;
+          track.removeAttribute("data-moving");
           if (current === announced) return;
           announced = current;
           status.textContent = dots[current]?.dataset.position ?? "";
@@ -240,8 +251,8 @@ const start = Math.max(
 
     steps.forEach((step) =>
       step.addEventListener("click", () => {
-        if (step.getAttribute("aria-disabled") === "true") return;
-        center(current + Number(step.dataset.plansStep), true);
+        const next = (target ?? current) + Number(step.dataset.plansStep);
+        if (next >= 0 && next < cards.length) center(next, true);
       }),
     );
 
@@ -251,8 +262,8 @@ const start = Math.max(
 
     track.addEventListener("focusin", (event) => {
       if (!narrow.matches || !(event.target instanceof Node)) return;
-      const target = event.target;
-      const index = cards.findIndex((card) => card.contains(target));
+      const focused = event.target;
+      const index = cards.findIndex((card) => card.contains(focused));
       if (index >= 0) center(index, true);
     });
 
@@ -274,11 +285,24 @@ const start = Math.max(
       }
     };
 
-    // WebKit may run this before the stylesheet applies, when the row is not a row yet; the
-    // cards are measured once the page has loaded.
-    if (document.readyState === "complete") setUp();
-    else window.addEventListener("load", setUp, { once: true });
-    controls.toggleAttribute("data-ready", true);
-    narrow.addEventListener("change", setUp);
+    const begin = () => {
+      const loading = document.readyState !== "complete";
+      setUp();
+      controls.toggleAttribute("data-ready", true);
+      narrow.addEventListener("change", setUp);
+      // Scrolling the row while the page loads cancels Chromium's own scroll to the URL's
+      // fragment (/business#planes), so the target is brought back, as the browser would.
+      const anchor = location.hash
+        ? document.getElementById(decodeURIComponent(location.hash.slice(1)))
+        : null;
+      if (loading && narrow.matches && anchor) {
+        anchor.scrollIntoView({ block: "start", behavior: "instant" });
+      }
+    };
+
+    // The stylesheet has applied by the time this runs, so the starting card is placed at once.
+    // If it has not (WebKit can run a module before it), the row is placed once the page loads.
+    if (!narrow.matches || getComputedStyle(track).display === "flex") begin();
+    else window.addEventListener("load", begin, { once: true });
   }
 </script>
