@@ -63,7 +63,7 @@ const es = {
     },
     assistant: {
       statement:
-        "Un asistente con inteligencia artificial que conoce su negocio y le ayuda a manejarlo.",
+        "Un asistente con inteligencia artificial que conoce su negocio.",
       cta: "Conocer Luzmai Assistant",
       rows: [
         {
@@ -125,8 +125,7 @@ const en: typeof es = {
       services: ["Haircut", "Manicure"],
     },
     assistant: {
-      statement:
-        "An AI assistant that will know your business and help you run it.",
+      statement: "An AI assistant that will know your business.",
       cta: "Learn about Luzmai Assistant",
       rows: [
         {
