@@ -4,6 +4,7 @@
 @source not "../../design";
 @source not "../../docs";
 @source not "../../README.md";
+@source not "../../tests";
 
 @layer base {
   /* The one focus ring: navy, 2 px out, following the element's corners. Inside a dark surface

@@ -269,6 +269,10 @@ const start = Math.max(
 
     // The carousel's name and role exist only while it is one; from lg the cards are a grid.
     const setUp = () => {
+      // A move that the row's change of layout interrupted never settles: forget it.
+      window.clearTimeout(settleTimer);
+      target = undefined;
+      track.removeAttribute("data-moving");
       if (narrow.matches) {
         root.setAttribute("role", "region");
         root.setAttribute(
@@ -285,24 +289,39 @@ const start = Math.max(
       }
     };
 
+    let begun = false;
     const begin = () => {
+      if (begun) return;
+      begun = true;
       const loading = document.readyState !== "complete";
       setUp();
       controls.toggleAttribute("data-ready", true);
       narrow.addEventListener("change", setUp);
       // Scrolling the row while the page loads cancels Chromium's own scroll to the URL's
       // fragment (/business#planes), so the target is brought back, as the browser would.
-      const anchor = location.hash
-        ? document.getElementById(decodeURIComponent(location.hash.slice(1)))
-        : null;
+      const raw = location.hash.slice(1);
+      let id = raw;
+      try {
+        id = decodeURIComponent(raw);
+      } catch {
+        // A malformed escape (#%E0%A4%A): the browser looks for the raw id too.
+      }
+      const anchor = id ? document.getElementById(id) : null;
       if (loading && narrow.matches && anchor) {
         anchor.scrollIntoView({ block: "start", behavior: "instant" });
       }
     };
 
-    // The stylesheet has applied by the time this runs, so the starting card is placed at once.
-    // If it has not (WebKit can run a module before it), the row is placed once the page loads.
-    if (!narrow.matches || getComputedStyle(track).display === "flex") begin();
-    else window.addEventListener("load", begin, { once: true });
+    // The starting card is placed as soon as the row is laid out as a row: at once where the
+    // stylesheet has applied, or in the first frame after it does (WebKit can run a module
+    // before it). The page's load is the last resort, for a stylesheet that never applies.
+    const whenLaidOut = () => {
+      if (begun) return;
+      if (!narrow.matches || getComputedStyle(track).display === "flex")
+        begin();
+      else window.requestAnimationFrame(whenLaidOut);
+    };
+    whenLaidOut();
+    window.addEventListener("load", begin, { once: true });
   }
 </script>
