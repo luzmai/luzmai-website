@@ -18,10 +18,12 @@
  * from src/i18n/sections/plans.ts.
  *
  * The hero's title is its three lines, which hold at every width (src/components/Lines.astro). Its
- * lead is two sentences, each on its own line: the first at the lead size, the second smaller.
+ * lead is one sentence, at the lead size.
  * `worksWith` names the tools that call Luzmai Business's operations, as names: no official logo
  * of theirs may be shown in the site's one tone (docs/credits.md). Both meta descriptions leave
- * out the title's sentence, which the <title> already says, to stay within 160 characters.
+ * out the title's sentence, which the <title> already says, to stay within 160 characters. They
+ * are the lead, the Luzmai Business statement of the products band without "Su agenda", which the
+ * lead already says, and the trial line.
  */
 import type { Lang } from "../routing";
 
@@ -29,14 +31,11 @@ const es = {
   meta: {
     title: "Luzmai — Que su negocio le devuelva tiempo",
     description:
-      "Su agenda en línea, lista para el bot de su chat. Sus clientes reservan en el mismo chat donde ya le escriben. Prueba de 14 días, sin tarjeta.",
+      "Su agenda en línea, lista para el bot de su chat. Sus servicios, sus clientes y su equipo, en un solo lugar. Prueba de 14 días, sin tarjeta.",
   },
   hero: {
     title: ["Que su negocio", "le devuelva", "tiempo"],
-    lead: [
-      "Su agenda en línea, lista para el bot de su chat.",
-      "Sus clientes reservan en el mismo chat donde ya le escriben.",
-    ],
+    lead: "Su agenda en línea, lista para el bot de su chat.",
     worksWith: {
       label: "Funciona con",
       tools: ["ManyChat", "n8n", "Make"],
@@ -95,14 +94,11 @@ const en: typeof es = {
   meta: {
     title: "Luzmai — Let your business give you back your time",
     description:
-      "Your online schedule, ready for your chat's bot. Your customers book in the same chat where they already message you. 14-day trial, no card needed.",
+      "Your online schedule, ready for your chat's bot. Your services, your customers, and your team, in one place. 14-day trial, no card needed.",
   },
   hero: {
     title: ["Let your business", "give you back", "your time"],
-    lead: [
-      "Your online schedule, ready for your chat's bot.",
-      "Your customers book in the same chat where they already message you.",
-    ],
+    lead: "Your online schedule, ready for your chat's bot.",
     worksWith: {
       label: "Works with",
       tools: ["ManyChat", "n8n", "Make"],

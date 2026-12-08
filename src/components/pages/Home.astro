@@ -98,9 +98,8 @@ const assistant = copy.products.assistant;
           <Lines lines={copy.hero.title} />
         </h1>
         <div class="flex flex-col items-start gap-3 lg:items-end">
-          <p class="text-pretty text-slate not-supports-[text-wrap:pretty]:text-balance">
-            <span class="block text-lead">{copy.hero.lead[0]}</span>{" "}
-            <span class="mt-1 block text-small">{copy.hero.lead[1]}</span>
+          <p class="text-lead text-pretty text-slate not-supports-[text-wrap:pretty]:text-balance">
+            {copy.hero.lead}
           </p>
           <div class="flex flex-wrap gap-x-3 gap-y-1 text-small lg:justify-end">
             <span aria-hidden="true" class="text-slate-soft">
