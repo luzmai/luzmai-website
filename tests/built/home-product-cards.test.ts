@@ -4,8 +4,8 @@ import { describe, expect, it } from "vitest";
 import { dist, readDist } from "./dist";
 
 /*
- * The two product cards of Home say what each product is at the subtitle size, under the section's
- * title and not beside it. From lg they sit side by side and share their three rows (the name and
+ * The two product cards of Home say what each product is at the subtitle size and in the light
+ * weight, as every large text of the site, under the section's title and not beside it. From lg they sit side by side and share their three rows (the name and
  * what it is, the white panel, the call), so the titles, the panels and the calls each start on one
  * line whatever the number of lines a title takes.
  *
@@ -61,6 +61,14 @@ describe("what the home product cards say", () => {
     );
 
     expect(sizes).toEqual([["text-subtitle"], ["text-subtitle"]]);
+  });
+
+  it.each(homes)("is set in the light weight on %s", (page) => {
+    const weights = statements(readDist(page)).map(({ classes }) =>
+      classes.filter((name) => /^font-(light|normal|medium)$/.test(name)),
+    );
+
+    expect(weights).toEqual([["font-light"], ["font-light"]]);
   });
 
   it.each(homes)("balances its lines, so no word ends alone, on %s", (page) => {
