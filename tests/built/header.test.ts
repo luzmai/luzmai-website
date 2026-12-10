@@ -81,7 +81,7 @@ describe.each(["es", "en"] as const)("the header in %s", (lang) => {
         link: classOf(link.slice(0, link.indexOf(">") + 1)).filter((name) =>
           name.includes("translate"),
         ),
-      }).toEqual({ lifted: ["-translate-y-1/16"], link: [] });
+      }).toEqual({ lifted: ["-translate-y-1/7"], link: [] });
     },
   );
 
