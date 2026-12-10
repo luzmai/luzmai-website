@@ -116,7 +116,11 @@ const products = [
         aria-label={t("logoHome")}
         class="inline-flex min-h-11 items-center rounded-control"
       >
-        <Logo animated />
+        {/* The dots above the "ai" make the logo's box taller than its letters, which would sit
+            low beside the links' text: lifted 1/16 of its height, the letters share their line. */}
+        <span class="-translate-y-1/16" data-logo-lift>
+          <Logo animated />
+        </span>
       </a>
       {alternate && (
         <a

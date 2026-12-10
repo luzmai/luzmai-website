@@ -66,6 +66,26 @@ describe.each(["es", "en"] as const)("the header in %s", (lang) => {
   );
 
   it.each(pages[lang])(
+    "lifts the logo inside its link, which stays where it is, on %s",
+    (page) => {
+      const header = headerOf(readDist(page));
+      const [link = "", lifted = ""] =
+        new RegExp(
+          `<a\\b[^>]*aria-label="${logo}"[^>]*>\\s*(<[^>]*\\bdata-logo-lift\\b[^>]*>)\\s*<svg\\b`,
+        ).exec(header) ?? [];
+      const classOf = (tag: string) =>
+        (/\bclass="([^"]*)"/.exec(tag)?.[1] ?? "").split(/\s+/);
+
+      expect({
+        lifted: classOf(lifted).filter((name) => name.includes("translate")),
+        link: classOf(link.slice(0, link.indexOf(">") + 1)).filter((name) =>
+          name.includes("translate"),
+        ),
+      }).toEqual({ lifted: ["-translate-y-1/16"], link: [] });
+    },
+  );
+
+  it.each(pages[lang])(
     "keeps the phone's language switch hidden from lg on %s",
     (page) => {
       const [phone = []] = switchClasses(headerOf(readDist(page)));
