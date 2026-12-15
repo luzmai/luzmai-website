@@ -18,12 +18,12 @@
  * from src/i18n/sections/plans.ts.
  *
  * The hero's title is its three lines, which hold at every width (src/components/Lines.astro). Its
- * lead is one sentence, at the lead size.
- * `worksWith` names the tools that call Luzmai Business's operations, as names: no official logo
- * of theirs may be shown in the site's one tone (docs/credits.md). Both meta descriptions leave
- * out the title's sentence, which the <title> already says, to stay within 160 characters. They
- * are the lead, the Luzmai Business statement of the products band without "Su agenda", which the
- * lead already says, and the trial line.
+ * lead is one sentence, at the lead size. The hero names no tool: one is named in a "works with"
+ * claim only after a working recipe against the production API (docs/claims-and-words.md, rule
+ * 19; docs/launch-check.md). Both meta descriptions leave out the title's sentence, which the
+ * <title> already says, to stay within 160 characters. They are the lead, the Luzmai Business
+ * statement of the products band without "Su agenda", which the lead already says, and the trial
+ * line.
  */
 import type { Lang } from "../routing";
 
@@ -36,10 +36,6 @@ const es = {
   hero: {
     title: ["Que su negocio", "le devuelva", "tiempo"],
     lead: "Su agenda en línea, lista para el bot de su chat.",
-    worksWith: {
-      label: "Funciona con",
-      tools: ["ManyChat", "n8n", "Make"],
-    },
     cta: "Probar Luzmai",
     trial: "Prueba de 14 días, sin tarjeta.",
   },
@@ -99,10 +95,6 @@ const en: typeof es = {
   hero: {
     title: ["Let your business", "give you back", "your time"],
     lead: "Your online schedule, ready for your chat's bot.",
-    worksWith: {
-      label: "Works with",
-      tools: ["ManyChat", "n8n", "Make"],
-    },
     cta: "Try Luzmai",
     trial: "14-day trial, no card needed.",
   },
