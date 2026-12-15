@@ -19,7 +19,7 @@ Not stock, so not listed above: `luz-maria.jpg` is a family photograph of Luz Ma
 
 ## Tool names in the home hero
 
-The home hero's "Funciona con" / "Works with" row names ManyChat, n8n and Make as text, in the site's type and colours, with no logo. Each company's own brand page was read on 2026-12-07 to see whether its logo may be shown in one tone of the site's palette:
+The home hero's "Funciona con" / "Works with" row is not on the site today: it was removed on 2026-12-14, because no tool had a recipe verified against the production API by the cutover (`docs/launch-check.md`). It named ManyChat, n8n and Make as text, in the site's type and colours, with no logo. The findings below are kept for when the row returns. Each company's own brand page was read on 2026-12-07 to see whether its logo may be shown in one tone of the site's palette:
 
 | Tool     | Source                                                                                                                               | Terms read                                                                                                                                                 | Shown as |
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
@@ -27,4 +27,4 @@ The home hero's "Funciona con" / "Works with" row names ManyChat, n8n and Make a
 | n8n      | [n8n.io/press](https://n8n.io/press/), [guidelines.n8n.design/logo](https://guidelines.n8n.design/logo)                              | Official files in pink, black and white only. "Please use the official n8n brand assets." Nothing allows another colour.                                   | Name     |
 | Make     | [Brand guidelines (PDF)](https://www.make.com/en/brand-guidelines.pdf), [affiliate assets](https://www.make.com/en/affiliate-assets) | "Never recreate, adjust, recolour, rotate or otherwise alter our logo." In a third-party context only the black or the white logo, at least 96 px wide.    | Name     |
 
-The names are the products' own, used to say what works with Luzmai Business, as `src/i18n/pages/business.ts` already does. If a company later publishes a logo the site may show in one tone, its file, source and terms are added here with it.
+The names are the products' own, as `src/i18n/pages/business.ts` writes them. When a tool returns to the row it is shown as its name. If a company later publishes a logo the site may show in one tone, its file, source and terms are added here with it.

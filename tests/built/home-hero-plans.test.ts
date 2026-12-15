@@ -9,8 +9,7 @@ import { dist, readDist } from "./dist";
 /*
  * The home hero's title is three fixed lines: one block span each, a plain space between them and
  * no <br>, so a screen reader reads one sentence. Its lead is one sentence in one paragraph, at the
- * lead size. Beside it, the "Funciona con" row is a list named
- * by its label. The plans band, on Home and Business, carries the carousel's controls and labels for
+ * lead size. The hero names no tool and no Meta network. The plans band, on Home and Business, carries the carousel's controls and labels for
  * the widths below lg, and starts on the featured plan (Plus).
  *
  * CI has no browser, so what these pages do (three lines at every width, a centered card, the
@@ -96,26 +95,36 @@ describe("the home hero's lead", () => {
   );
 });
 
-/** The items of the hero's works-with list, found by its label. */
-const worksWith = (html: string, lang: Lang) => {
-  const list = new RegExp(
-    `<ul\\b[^>]*\\baria-label="${home[lang].hero.worksWith.label}"[^>]*>([\\s\\S]*?)</ul>`,
-  ).exec(html)?.[1];
-  return [...(list ?? "").matchAll(/<li>([^<]*)<\/li>/g)].map(
-    ([, item]) => item,
-  );
-};
+/** The hero: the page's first section, which holds the title, with its markup and no script. */
+const hero = (html: string) =>
+  (
+    /<section\b[^>]*>(?:(?!<\/section>)[\s\S])*?<h1\b[\s\S]*?<\/section>/.exec(
+      html,
+    )?.[0] ?? ""
+  ).replace(/<script\b[\s\S]*?<\/script>/g, "");
 
-describe("the home hero's works-with row", () => {
-  it.each(homes)("lists the tools under its label on %s", (page, lang) => {
-    expect(worksWith(readDist(page), lang)).toEqual(
-      home[lang].hero.worksWith.tools,
-    );
+/*
+ * A tool is named in a "works with" claim only after a working recipe against the production API
+ * (docs/claims-and-words.md, rule 19). None is verified, so the hero names none
+ * (docs/launch-check.md).
+ */
+describe("the home hero's claims", () => {
+  it.each(homes)("names no tool that calls the operations on %s", (page) => {
+    expect(hero(readDist(page))).not.toMatch(/manychat|n8n|\bmake\b/i);
   });
 
-  it.each(homes)("names no Meta product on %s", (page, lang) => {
-    expect(worksWith(readDist(page), lang).join(" ")).not.toMatch(
-      /whatsapp|instagram|messenger|facebook|meta/i,
+  it.each(homes)("has no works-with list on %s", (page) => {
+    const section = hero(readDist(page));
+
+    expect({
+      label: /funciona con|works with/i.test(section),
+      list: /<[uo]l\b/.test(section),
+    }).toEqual({ label: false, list: false });
+  });
+
+  it.each(homes)("names no Meta product on %s", (page) => {
+    expect(hero(readDist(page))).not.toMatch(
+      /whatsapp|instagram|messenger|facebook|\bmeta\b/i,
     );
   });
 });
@@ -225,17 +234,6 @@ describe("guards for what CI cannot see", () => {
           styles,
         ),
     }).toEqual({ container: true, size: true, utility: true });
-  });
-
-  it.each(homes)("names the works-with list a list on %s", (page, lang) => {
-    const [list] =
-      readDist(page).match(
-        new RegExp(
-          `<ul\\b[^>]*\\baria-label="${home[lang].hero.worksWith.label}"[^>]*>`,
-        ),
-      ) ?? [];
-
-    expect(attribute(list ?? "", "role")).toBe("list");
   });
 
   it.each(withPlans)("keeps the snap classes on the row on %s", (page) => {

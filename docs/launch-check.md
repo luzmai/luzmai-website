@@ -2,10 +2,10 @@
 
 Every page, in both languages, checked once before luzmai.com points at this site and once after (LUZWEB-15). The budget is the one in `.rulesync/rules/performance-media.md`: 90 or above in all four Lighthouse categories, mobile and desktop.
 
-| Half               | Where                                                                                                                          | Status                                                              |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
-| Before the cutover | `https://luzmai-website.luzmai.workers.dev` (production, `main` at `990ba7b`), and the same build under `wrangler dev` for SEO | Done, 2026-12-05 (this page), except the "Funciona con" row (below) |
-| After the cutover  | `https://luzmai.com`                                                                                                           | Waits for the cutover (below)                                       |
+| Half               | Where                                                                                                                          | Status                                                                                 |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| Before the cutover | `https://luzmai-website.luzmai.workers.dev` (production, `main` at `990ba7b`), and the same build under `wrangler dev` for SEO | Done, 2026-12-05 (this page); the "Funciona con" row was removed on 2026-12-14 (below) |
+| After the cutover  | `https://luzmai.com`                                                                                                           | Waits for the cutover (below)                                                          |
 
 ## Before the cutover
 
@@ -180,13 +180,15 @@ Not visible, for the record: "Probar Luzmai" links to `https://app.luzmai.com/si
 
 ### The hero's "Funciona con" row
 
-**Open: to be done before the cutover** (added 2026-12-07). Each tool in the home hero's "Funciona con" / "Works with" row (ManyChat, n8n, Make; `src/i18n/pages/home.ts`) is verified with a working recipe against the production API: list services, free times, create booking. A tool that fails is removed from the row, in Spanish and English.
+**Closed, 2026-12-14: the row was removed.** Each tool in the home hero's "Funciona con" / "Works with" row (ManyChat, n8n, Make) was to be verified, before the cutover, with a working recipe against the production API: list services, free times, create booking (added 2026-12-07; `docs/claims-and-words.md`, rule 19). A tool that fails is removed from the row, in Spanish and English. By the cutover no recipe had been verified against the production API, so all three were removed, and the row with them, in both languages.
 
-| Tool     | Recipe | Result |
-| -------- | ------ | ------ |
-| ManyChat | –      | Open   |
-| n8n      | –      | Open   |
-| Make     | –      | Open   |
+| Tool     | Recipe | Result                                    |
+| -------- | ------ | ----------------------------------------- |
+| ManyChat | None   | Not verified by the cutover; name removed |
+| n8n      | None   | Not verified by the cutover; name removed |
+| Make     | None   | Not verified by the cutover; name removed |
+
+The row returns tool by tool: a name goes back in the hero, in both languages, when LUZWEB-26 verifies its recipe against the production API. `tests/built/home-hero-plans.test.ts` keeps the hero free of the three names until then.
 
 ## After the cutover
 
