@@ -3,14 +3,14 @@
  * The site's header. From Tailwind's lg width it is one row in three parts: at the left the logo;
  * in the center "Productos" (a disclosure with the two products), Precios and Nosotros; at the
  * right the language switch, "Iniciar sesión" (the soft button) and "Probar Luzmai" (the ink
- * button), both in Button's small size, whose label is 14 px. The switch is a code ("EN" on a Spanish page) and a direct link, not a dropdown, since
- * there are two languages, set at the label size so it does not draw the eye. It stands 24 px
- * from "Iniciar sesión", twice the 12 px between the two buttons, so it reads as its own thing and
- * not as a third button. Its box is 24 by 44 px; wherever a touch screen is present (any-pointer:
- * coarse) its target grows to 44 px wide over the gaps beside it, as the carousel dots' does, so
- * the row's width does not change and the target stops 14 px short of "Iniciar sesión". The two
- * side groups share the free width equally,
- * so the navigation sits in the middle. Below Tailwind's xl width the row's gaps are 24 px, 32 px
+ * button), both in Button's small size, whose label is 14 px. The switch is a code ("EN" on a
+ * Spanish page) and a direct link, not a dropdown, since there are two languages, set at the
+ * label size so it does not draw the eye. It stands 24 px from "Iniciar sesión", twice the 12 px
+ * between the two buttons, so it reads as its own thing and not as a third button. Its box is 24
+ * by 44 px; wherever a touch screen is present (any-pointer: coarse) its target grows to 44 px
+ * wide over the gaps beside it, as the carousel dots' does, so the row's width does not change and
+ * the target stops 14 px short of "Iniciar sesión". The two side groups share the free width
+ * equally, so the navigation sits in the middle. Below Tailwind's xl width the row's gaps are 24 px, 32 px
  * from xl: at 1024 px the right group needs the room, in Spanish with the fallback font.
  *
  * Below lg the bar holds the logo, "Probar Luzmai" and one menu button. The row never wraps: below
@@ -45,9 +45,12 @@
  * and leaving both closes it 150 ms later, so a pointer that cuts a corner or comes straight back
  * does not lose it. The 4 px between the button and the panel belong to the panel (its ::before),
  * so the way down never leaves the item. A touch or a pen never opens it this way: it has no
- * hover, and a tap is a click. A mouse click on the menu the pointer has just opened keeps it
- * open, since the click would otherwise close what the person is reaching for; the next click
- * closes it. While the keyboard's focus is inside, a pointer leaving does not close it.
+ * hover, and a tap is a click. A mouse click in the first 400 ms after the pointer opened it keeps
+ * it open, since that click was aimed at a closed menu and would close what the person is reaching
+ * for; after that a click closes it, as ever. While the keyboard's focus is inside the panel, a
+ * pointer leaving does not close it. Escape gives the focus back to the button only when the
+ * focus was in the item: a pointer resting on the menu does not move the focus of someone
+ * elsewhere on the page.
  *
  * The header stays at the top while the page scrolls (sticky, on paper). Its bottom line shows
  * only once the page has scrolled: a 1 px sentinel at the top of the document leaves the viewport,
@@ -397,8 +400,9 @@ const products = [
       html.style.scrollbarGutter = open && gutter ? "stable" : "";
     };
 
-    // "Productos" while it is open because the mouse came over it, until a click or a close.
+    // "Productos" and the moment the mouse opened it, until a click or a close.
     let openedByHover: HTMLButtonElement | undefined;
+    let openedByHoverAt = 0;
 
     const setOpen = (button: HTMLButtonElement, open: boolean) => {
       const panel = panelOf(button);
@@ -417,13 +421,14 @@ const products = [
 
     toggles.forEach((button) =>
       button.addEventListener("click", (event) => {
-        // A mouse click (the keyboard's has no detail) on the menu the pointer has just opened
-        // keeps it open, and from then on a click toggles it as ever.
-        if (button === openedByHover && event.detail > 0) {
-          openedByHover = undefined;
-          return;
-        }
-        setOpen(button, !isOpen(button));
+        // A mouse click (the keyboard's has no detail) right after the pointer opened the menu was
+        // aimed at a closed one: it keeps it open. Any later click toggles it as ever.
+        const reflex =
+          button === openedByHover &&
+          event.detail > 0 &&
+          event.timeStamp - openedByHoverAt < 400;
+        openedByHover = undefined;
+        if (!reflex) setOpen(button, !isOpen(button));
       }),
     );
 
@@ -436,8 +441,13 @@ const products = [
         .filter((button) => isOpen(button) && button.checkVisibility())
         .at(-1);
       if (!open) return;
+      // "Productos" can be open under a resting pointer while the focus is elsewhere on the page:
+      // then the focus stays where it is.
+      const takesFocus =
+        open === menuButton ||
+        open.closest("li")?.contains(document.activeElement);
       setOpen(open, false);
-      open.focus();
+      if (takesFocus) open.focus();
     });
 
     document.addEventListener("click", (event) => {
@@ -467,8 +477,10 @@ const products = [
         });
 
         // A mouse over the item (the button, the panel and the gap between them) opens it; leaving
-        // closes it after a moment. Only a mouse: a finger's pointer enters too, just before its
-        // click, which would then close what it opened.
+        // closes it after a moment, unless the keyboard's focus is in the panel. Only a mouse: a
+        // finger's pointer enters just before its click, which would then close what it opened,
+        // and leaves just after it. Whether the device hovers is asked on the way in only, so a
+        // menu that is open always closes on the way out.
         let closing: number | undefined;
         item?.addEventListener("pointerenter", (event) => {
           window.clearTimeout(closing);
@@ -476,11 +488,13 @@ const products = [
           if (isOpen(button)) return;
           setOpen(button, true);
           openedByHover = button;
+          openedByHoverAt = event.timeStamp;
         });
         item?.addEventListener("pointerleave", (event) => {
-          if (event.pointerType !== "mouse" || !hovers.matches) return;
+          if (event.pointerType !== "mouse") return;
           closing = window.setTimeout(() => {
-            if (!item.querySelector(":focus-visible")) setOpen(button, false);
+            if (!panelOf(button)?.querySelector(":focus-visible"))
+              setOpen(button, false);
           }, 150);
         });
       });

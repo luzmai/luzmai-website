@@ -260,27 +260,48 @@ describe.each(["es", "en"] as const)("the header in %s", (lang) => {
     },
   );
 
+  /*
+   * What a built page can hold of the pointer opening "Productos": that the pieces are in the
+   * script, each where it belongs. Whether the menu opens, stays and closes is behaviour, and it
+   * is measured in a browser for the pull request that changes it, not here: CI has no browser.
+   * The script is read as the build minifies it, so the patterns allow either comparison.
+   */
   it.each(pages[lang])(
-    "opens Productos under the pointer only where the device hovers, and closes it after a delay, on %s",
+    "asks whether the device hovers on the way in only, takes a mouse alone, and closes 150 ms after it leaves, on %s",
     (page) => {
       const html = readDist(page);
       const script =
         [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)]
           .map(([, code = ""]) => code)
           .find((code) => code.includes("data-site-header")) ?? "";
+      const leaveAt = script.indexOf("pointerleave");
+      const enter = script.slice(script.indexOf("pointerenter"), leaveAt);
+      const leave =
+        /^pointerleave[\s\S]*?setTimeout\([\s\S]*?,\s*150\)/.exec(
+          script.slice(leaveAt),
+        )?.[0] ?? "";
+      const mouse = /pointerType\s*[!=]==\s*[`"']mouse[`"']/;
+      const hovers =
+        /(\w+)\s*=\s*window\.matchMedia\([`"']\(hover: hover\) and \(pointer: fine\)[`"']\)/.exec(
+          script,
+        )?.[1] ?? "no media query";
 
       expect({
-        media: script.includes("(hover: hover) and (pointer: fine)"),
-        mouseOnly: /pointerType\s*[!=]==?\s*[`"']mouse[`"']/.test(script),
-        enter: script.includes("pointerenter"),
-        leave: script.includes("pointerleave"),
-        delay: /setTimeout\([\s\S]*?,\s*150\)/.test(script),
+        enterMouse: mouse.test(enter),
+        enterHovers: enter.includes(`${hovers}.matches`),
+        enterCancelsClose: enter.includes("clearTimeout"),
+        leaveMouse: mouse.test(leave),
+        leaveHovers: leave.includes(`${hovers}.matches`),
+        leaveKeepsFocusInPanel: leave.includes(":focus-visible"),
+        reflexClick: /timeStamp\s*-\s*\w+\s*<\s*400\b/.test(script),
       }).toEqual({
-        media: true,
-        mouseOnly: true,
-        enter: true,
-        leave: true,
-        delay: true,
+        enterMouse: true,
+        enterHovers: true,
+        enterCancelsClose: true,
+        leaveMouse: true,
+        leaveHovers: false,
+        leaveKeepsFocusInPanel: true,
+        reflexClick: true,
       });
     },
   );
