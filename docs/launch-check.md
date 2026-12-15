@@ -5,7 +5,7 @@ Every page, in both languages, checked once before luzmai.com points at this sit
 | Half               | Where                                                                                                                          | Status                                                                                 |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
 | Before the cutover | `https://luzmai-website.luzmai.workers.dev` (production, `main` at `990ba7b`), and the same build under `wrangler dev` for SEO | Done, 2026-12-05 (this page); the "Funciona con" row was removed on 2026-12-14 (below) |
-| After the cutover  | `https://luzmai.com`                                                                                                           | Waits for the cutover (below)                                                          |
+| After the cutover  | `https://luzmai.com`                                                                                                           | Redirects and headers done, 2026-12-14; Lighthouse and the rest open (below)           |
 
 ## Before the cutover
 
@@ -50,6 +50,8 @@ The CI job `links` builds production and runs lychee 0.24.2 over `dist/`: every 
 | `/terms`, `/privacy`, `/subprocessors` | Zone redirect rules serve them at the cutover; the build has no file | LUZWEB-13: replace the line with a remap of the three paths to luzmai.com |
 
 `https://luzmai.com/...` (canonicals, `hreflang`, `robots.txt`, the sitemaps) is remapped to the build, so each of those URLs must name a page that exists. On the build checked here: 568 links, 0 errors.
+
+Both exclusions ended at the cutover, on 2026-12-14 ([After the cutover](#after-the-cutover)).
 
 ### Keyboard
 
@@ -192,4 +194,26 @@ The row returns tool by tool: a name goes back in the hero, in both languages, w
 
 ## After the cutover
 
-To be filled in the second half of LUZWEB-15, on `https://luzmai.com`: Lighthouse in all four categories on every page, mobile and desktop; the link check with the legal paths checked on luzmai.com; the redirects of `/terms`, `/privacy`, `/subprocessors`, `www` and `luzmai.ai`; and the headers in `docs/deploy.md`.
+luzmai.com has served this site since 2026-12-14 (`docs/deploy.md`, Cutover). The second half of LUZWEB-15, on `https://luzmai.com`:
+
+| Check                                                                                                 | Status                                                       |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| The redirects of `/terms`, `/privacy`, `/subprocessors`, `www` and `luzmai.ai`                        | Done, 2026-12-14 (below)                                     |
+| The headers in `docs/deploy.md`                                                                       | Done, 2026-12-14 (below)                                     |
+| The link check with the legal paths checked on luzmai.com                                             | Done, 2026-12-14: the CI job `links` (below)                 |
+| Lighthouse in all four categories on every page, mobile and desktop, and the rest of the checks above | Open                                                         |
+| The hero videos in Safari                                                                             | Open; tracked separately (`docs/deploy.md`, To test, item 1) |
+
+### Redirects and headers
+
+Checked with `curl` on 2026-12-14, after the cutover:
+
+- `https://luzmai.com/` answers 200, with each security header in `docs/deploy.md` once and no `X-Robots-Tag`. `http://luzmai.com/` answers 301 to https.
+- `www.luzmai.com` answers 301 to the apex, with the query string.
+- `/terms`, `/privacy` and `/subprocessors` answer 301 to the same path on `https://app.luzmai.com`, where the three pages answer 200.
+- `luzmai.ai`, `www.luzmai.ai` and `http://luzmai.ai` answer 301 to `https://luzmai.com/assistant`.
+- `/nope` and `/en/nope` answer 404. `robots.txt`, the sitemap index and `/og/home-es.png` answer 200.
+
+### Links
+
+`lychee.toml` no longer excludes anything of ours. `https://app.luzmai.com/...` is checked like any external link. The three legal links are remapped to `https://luzmai.com`, where the redirect answers, and followed to the page on the app. On the production build of 2026-12-14: 691 links, 0 errors; the 12 it skips are `mailto:` links, which lychee does not check unless asked.

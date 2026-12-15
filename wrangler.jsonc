@@ -8,6 +8,12 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
   },
+  // luzmai.com is a Custom Domain of this Worker; Cloudflare owns its DNS record and certificate
+  // (docs/deploy.md, Cutover). Listed here so a deploy keeps it.
+  "routes": [{ "pattern": "luzmai.com", "custom_domain": true }],
+  // With a route, wrangler turns workers.dev off unless told otherwise. The workers.dev URL stays:
+  // it is where production is checked apart from the zone's rules, and `_headers` keeps it noindex.
+  "workers_dev": true,
   // `wrangler preview` (Workers Builds on every branch) refuses to run without this block. The site
   // has no bindings, so a Preview needs nothing beyond what production has.
   "previews": {},
