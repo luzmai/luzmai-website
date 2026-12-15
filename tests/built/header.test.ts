@@ -43,6 +43,15 @@ const switchClasses = (header: string) =>
     (/\bclass="([^"]*)"/.exec(tag)?.[1] ?? "").split(/\s+/),
   );
 
+/** The class lists of the header's buttons, the links drawn by Button, in source order. */
+const buttonClasses = (header: string) =>
+  [...header.matchAll(/<a\b[^>]*\bclass="([^"]*\bmin-h-1[02]\b[^"]*)"/g)]
+    .map(([, names = ""]) => names.split(/\s+/))
+    .filter((names) => names.includes("justify-center"));
+
+/** A type size of the scale, with or without variants. */
+const typeSize = /^(?:[\w-]+:)*text-(?:body|small|label|label-sm|lead)$/;
+
 /** A display utility, with or without variants: "max-lg:in-data-menu-open:inline-flex". */
 const display =
   /^(?:[\w-]+:)*(?:hidden|block|inline|inline-block|flex|inline-flex|grid|contents)$/;
@@ -177,6 +186,123 @@ describe.each(["es", "en"] as const)("the header in %s", (lang) => {
       expect(
         inOrder(positions(afterNav, ["data-lang-switch", signIn, signUp])),
       ).toBe(true);
+    },
+  );
+
+  it.each(pages[lang])(
+    "sets the label of the bar's three buttons at the small size, and the menu's wide one at the body size, on %s",
+    (page) => {
+      const sizes = buttonClasses(headerOf(readDist(page))).map((names) => ({
+        height: names.find((name) => /^min-h-1[02]$/.test(name)),
+        type: names.filter((name) => typeSize.test(name)),
+        target: names.includes("after:-inset-y-0.5"),
+        caps: names.includes("uppercase"),
+      }));
+      const small = {
+        height: "min-h-10",
+        type: ["text-small"],
+        target: true,
+        caps: false,
+      };
+
+      expect(sizes).toEqual([
+        small,
+        { height: "min-h-12", type: ["text-body"], target: false, caps: false },
+        small,
+        small,
+      ]);
+    },
+  );
+
+  it.each(pages[lang])(
+    "keeps the wide row's language switch 12 px further from the buttons than they are from each other, and the phone's with no margin, on %s",
+    (page) => {
+      const header = headerOf(readDist(page));
+      const wide = header.indexOf(
+        "data-lang-switch",
+        header.indexOf("data-lang-switch") + 1,
+      );
+      const group =
+        header
+          .slice(0, wide)
+          .match(/<div\b[^>]*>/g)
+          ?.at(-1) ?? "";
+      const margin = /^(?:[\w-]+:)*-?m[trblxyse]?-/;
+      const [phone = [], own = []] = switchClasses(header);
+
+      expect({
+        gap: /\bclass="[^"]*\bgap-3\b/.test(group),
+        phone: phone.filter((name) => margin.test(name)),
+        own: own.filter((name) => margin.test(name)),
+      }).toEqual({ gap: true, phone: [], own: ["mr-3"] });
+    },
+  );
+
+  it.each(pages[lang])(
+    "bridges the gap between Productos and its panel, so the pointer never leaves the item on the way down, on %s",
+    (page) => {
+      const header = headerOf(readDist(page));
+      const panel = /<ul\b[^>]*\bid="products-menu"[^>]*>/.exec(header)?.[0];
+      const names = (/\bclass="([^"]*)"/.exec(panel ?? "")?.[1] ?? "").split(
+        /\s+/,
+      );
+
+      expect(
+        [
+          "top-full",
+          "mt-1",
+          "before:absolute",
+          "before:inset-x-0",
+          "before:-top-1.25",
+          "before:h-1.25",
+        ].filter((name) => !names.includes(name)),
+      ).toEqual([]);
+    },
+  );
+
+  /*
+   * What a built page can hold of the pointer opening "Productos": that the pieces are in the
+   * script, each where it belongs. Whether the menu opens, stays and closes is behaviour, and it
+   * is measured in a browser for the pull request that changes it, not here: CI has no browser.
+   * The script is read as the build minifies it, so the patterns allow either comparison.
+   */
+  it.each(pages[lang])(
+    "asks whether the device hovers on the way in only, takes a mouse alone, and closes 150 ms after it leaves, on %s",
+    (page) => {
+      const html = readDist(page);
+      const script =
+        [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)]
+          .map(([, code = ""]) => code)
+          .find((code) => code.includes("data-site-header")) ?? "";
+      const leaveAt = script.indexOf("pointerleave");
+      const enter = script.slice(script.indexOf("pointerenter"), leaveAt);
+      const leave =
+        /^pointerleave[\s\S]*?setTimeout\([\s\S]*?,\s*150\)/.exec(
+          script.slice(leaveAt),
+        )?.[0] ?? "";
+      const mouse = /pointerType\s*[!=]==\s*[`"']mouse[`"']/;
+      const hovers =
+        /(\w+)\s*=\s*window\.matchMedia\([`"']\(hover: hover\) and \(pointer: fine\)[`"']\)/.exec(
+          script,
+        )?.[1] ?? "no media query";
+
+      expect({
+        enterMouse: mouse.test(enter),
+        enterHovers: enter.includes(`${hovers}.matches`),
+        enterCancelsClose: enter.includes("clearTimeout"),
+        leaveMouse: mouse.test(leave),
+        leaveHovers: leave.includes(`${hovers}.matches`),
+        leaveKeepsFocusInPanel: leave.includes(":focus-visible"),
+        reflexClick: /timeStamp\s*-\s*\w+\s*<\s*400\b/.test(script),
+      }).toEqual({
+        enterMouse: true,
+        enterHovers: true,
+        enterCancelsClose: true,
+        leaveMouse: true,
+        leaveHovers: false,
+        leaveKeepsFocusInPanel: true,
+        reflexClick: true,
+      });
     },
   );
 
