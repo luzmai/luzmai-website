@@ -3,11 +3,13 @@
  * The site's header. From Tailwind's lg width it is one row in three parts: at the left the logo;
  * in the center "Productos" (a disclosure with the two products), Precios and Nosotros; at the
  * right the language switch, "Iniciar sesión" (the soft button) and "Probar Luzmai" (the ink
- * button). The switch is a code ("EN" on a Spanish page) and a direct link, not a dropdown, since
- * there are two languages, set at the label size so it does not draw the eye. Its box is 24 by
- * 44 px; wherever a touch screen is present (any-pointer: coarse) its target grows to 44 px wide
- * over the gaps beside it, as the carousel dots' does, so the row's width does not change and the
- * target stops 2 px short of "Iniciar sesión". The two side groups share the free width equally,
+ * button), both in Button's small size, whose label is 14 px. The switch is a code ("EN" on a Spanish page) and a direct link, not a dropdown, since
+ * there are two languages, set at the label size so it does not draw the eye. It stands 24 px
+ * from "Iniciar sesión", twice the 12 px between the two buttons, so it reads as its own thing and
+ * not as a third button. Its box is 24 by 44 px; wherever a touch screen is present (any-pointer:
+ * coarse) its target grows to 44 px wide over the gaps beside it, as the carousel dots' does, so
+ * the row's width does not change and the target stops 14 px short of "Iniciar sesión". The two
+ * side groups share the free width equally,
  * so the navigation sits in the middle. Below Tailwind's xl width the row's gaps are 24 px, 32 px
  * from xl: at 1024 px the right group needs the room, in Spanish with the fallback font.
  *
@@ -39,6 +41,13 @@
  * them too, so the stuck header does not cover the place it leads to (/#planes).
  * "Productos" also closes when the focus leaves it, the phone's menu when the focus leaves the
  * header, and the phone's menu closes at the lg width.
+ * Where the device hovers with a fine pointer, a mouse over "Productos" or its panel opens it too,
+ * and leaving both closes it 150 ms later, so a pointer that cuts a corner or comes straight back
+ * does not lose it. The 4 px between the button and the panel belong to the panel (its ::before),
+ * so the way down never leaves the item. A touch or a pen never opens it this way: it has no
+ * hover, and a tap is a click. A mouse click on the menu the pointer has just opened keeps it
+ * open, since the click would otherwise close what the person is reaching for; the next click
+ * closes it. While the keyboard's focus is inside, a pointer leaving does not close it.
  *
  * The header stays at the top while the page scrolls (sticky, on paper). Its bottom line shows
  * only once the page has scrolled: a 1 px sentinel at the top of the document leaves the viewport,
@@ -235,7 +244,7 @@ const products = [
           </button>
           <ul
             id="products-menu"
-            class="absolute top-full -left-6 mt-1 hidden w-84 flex-col rounded-card border border-line bg-paper p-2 shadow-card data-open:flex"
+            class="absolute top-full -left-6 mt-1 hidden w-84 flex-col rounded-card border border-line bg-paper p-2 shadow-card before:absolute before:inset-x-0 before:-top-1.25 before:h-1.25 data-open:flex"
           >
             {products.map((product) => (
               <li>
@@ -281,7 +290,7 @@ const products = [
           lang={alternate.lang}
           hreflang={alternate.lang}
           data-lang-switch
-          class="relative inline-flex min-h-11 min-w-6 items-center justify-center rounded-control text-label text-ink underline decoration-slate-soft/60 underline-offset-4 hover:text-slate hover:decoration-slate any-pointer-coarse:after:absolute any-pointer-coarse:after:inset-y-0 any-pointer-coarse:after:-inset-x-2.5"
+          class="relative mr-3 inline-flex min-h-11 min-w-6 items-center justify-center rounded-control text-label text-ink underline decoration-slate-soft/60 underline-offset-4 hover:text-slate hover:decoration-slate any-pointer-coarse:after:absolute any-pointer-coarse:after:inset-y-0 any-pointer-coarse:after:-inset-x-2.5"
         >
           {languageCodes[alternate.lang]}
           <span class="sr-only">{languageNames[alternate.lang]}</span>
@@ -330,6 +339,7 @@ const products = [
     // button is not shown, so nothing is watched there; crossing back below lg watches again. A
     // button with the focus is not hidden under it.
     const wide = window.matchMedia("(width >= 64rem)");
+    const hovers = window.matchMedia("(hover: hover) and (pointer: fine)");
     const pageCta = document.querySelector("[data-page-cta]");
     const headerCta = header.querySelector("[data-header-cta]");
     let ctaObserver: IntersectionObserver | undefined;
@@ -387,12 +397,16 @@ const products = [
       html.style.scrollbarGutter = open && gutter ? "stable" : "";
     };
 
+    // "Productos" while it is open because the mouse came over it, until a click or a close.
+    let openedByHover: HTMLButtonElement | undefined;
+
     const setOpen = (button: HTMLButtonElement, open: boolean) => {
       const panel = panelOf(button);
       button.setAttribute("aria-expanded", String(open));
       panel?.toggleAttribute("data-open", open);
       if (button === menuButton) coverPage(open);
       if (!open) {
+        if (button === openedByHover) openedByHover = undefined;
         // Closing a panel also closes the disclosures inside it.
         toggles
           .filter((inner) => inner !== button && panel?.contains(inner))
@@ -402,7 +416,15 @@ const products = [
     };
 
     toggles.forEach((button) =>
-      button.addEventListener("click", () => setOpen(button, !isOpen(button))),
+      button.addEventListener("click", (event) => {
+        // A mouse click (the keyboard's has no detail) on the menu the pointer has just opened
+        // keeps it open, and from then on a click toggles it as ever.
+        if (button === openedByHover && event.detail > 0) {
+          openedByHover = undefined;
+          return;
+        }
+        setOpen(button, !isOpen(button));
+      }),
     );
 
     document.addEventListener("keydown", (event) => {
@@ -442,6 +464,24 @@ const products = [
           const next = event.relatedTarget;
           if (next instanceof Node && !item.contains(next))
             setOpen(button, false);
+        });
+
+        // A mouse over the item (the button, the panel and the gap between them) opens it; leaving
+        // closes it after a moment. Only a mouse: a finger's pointer enters too, just before its
+        // click, which would then close what it opened.
+        let closing: number | undefined;
+        item?.addEventListener("pointerenter", (event) => {
+          window.clearTimeout(closing);
+          if (event.pointerType !== "mouse" || !hovers.matches) return;
+          if (isOpen(button)) return;
+          setOpen(button, true);
+          openedByHover = button;
+        });
+        item?.addEventListener("pointerleave", (event) => {
+          if (event.pointerType !== "mouse" || !hovers.matches) return;
+          closing = window.setTimeout(() => {
+            if (!item.querySelector(":focus-visible")) setOpen(button, false);
+          }, 150);
         });
       });
 

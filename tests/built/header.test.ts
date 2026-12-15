@@ -43,6 +43,15 @@ const switchClasses = (header: string) =>
     (/\bclass="([^"]*)"/.exec(tag)?.[1] ?? "").split(/\s+/),
   );
 
+/** The class lists of the header's buttons, the links drawn by Button, in source order. */
+const buttonClasses = (header: string) =>
+  [...header.matchAll(/<a\b[^>]*\bclass="([^"]*\bmin-h-1[02]\b[^"]*)"/g)]
+    .map(([, names = ""]) => names.split(/\s+/))
+    .filter((names) => names.includes("justify-center"));
+
+/** A type size of the scale, with or without variants. */
+const typeSize = /^(?:[\w-]+:)*text-(?:body|small|label|label-sm|lead)$/;
+
 /** A display utility, with or without variants: "max-lg:in-data-menu-open:inline-flex". */
 const display =
   /^(?:[\w-]+:)*(?:hidden|block|inline|inline-block|flex|inline-flex|grid|contents)$/;
@@ -177,6 +186,102 @@ describe.each(["es", "en"] as const)("the header in %s", (lang) => {
       expect(
         inOrder(positions(afterNav, ["data-lang-switch", signIn, signUp])),
       ).toBe(true);
+    },
+  );
+
+  it.each(pages[lang])(
+    "sets the label of the bar's three buttons at the small size, and the menu's wide one at the body size, on %s",
+    (page) => {
+      const sizes = buttonClasses(headerOf(readDist(page))).map((names) => ({
+        height: names.find((name) => /^min-h-1[02]$/.test(name)),
+        type: names.filter((name) => typeSize.test(name)),
+        target: names.includes("after:-inset-y-0.5"),
+        caps: names.includes("uppercase"),
+      }));
+      const small = {
+        height: "min-h-10",
+        type: ["text-small"],
+        target: true,
+        caps: false,
+      };
+
+      expect(sizes).toEqual([
+        small,
+        { height: "min-h-12", type: ["text-body"], target: false, caps: false },
+        small,
+        small,
+      ]);
+    },
+  );
+
+  it.each(pages[lang])(
+    "keeps the wide row's language switch 12 px further from the buttons than they are from each other, and the phone's with no margin, on %s",
+    (page) => {
+      const header = headerOf(readDist(page));
+      const wide = header.indexOf(
+        "data-lang-switch",
+        header.indexOf("data-lang-switch") + 1,
+      );
+      const group =
+        header
+          .slice(0, wide)
+          .match(/<div\b[^>]*>/g)
+          ?.at(-1) ?? "";
+      const margin = /^(?:[\w-]+:)*-?m[trblxyse]?-/;
+      const [phone = [], own = []] = switchClasses(header);
+
+      expect({
+        gap: /\bclass="[^"]*\bgap-3\b/.test(group),
+        phone: phone.filter((name) => margin.test(name)),
+        own: own.filter((name) => margin.test(name)),
+      }).toEqual({ gap: true, phone: [], own: ["mr-3"] });
+    },
+  );
+
+  it.each(pages[lang])(
+    "bridges the gap between Productos and its panel, so the pointer never leaves the item on the way down, on %s",
+    (page) => {
+      const header = headerOf(readDist(page));
+      const panel = /<ul\b[^>]*\bid="products-menu"[^>]*>/.exec(header)?.[0];
+      const names = (/\bclass="([^"]*)"/.exec(panel ?? "")?.[1] ?? "").split(
+        /\s+/,
+      );
+
+      expect(
+        [
+          "top-full",
+          "mt-1",
+          "before:absolute",
+          "before:inset-x-0",
+          "before:-top-1.25",
+          "before:h-1.25",
+        ].filter((name) => !names.includes(name)),
+      ).toEqual([]);
+    },
+  );
+
+  it.each(pages[lang])(
+    "opens Productos under the pointer only where the device hovers, and closes it after a delay, on %s",
+    (page) => {
+      const html = readDist(page);
+      const script =
+        [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)]
+          .map(([, code = ""]) => code)
+          .find((code) => code.includes("data-site-header")) ?? "";
+
+      expect({
+        media: script.includes("(hover: hover) and (pointer: fine)"),
+        mouseOnly: /pointerType\s*[!=]==?\s*[`"']mouse[`"']/.test(script),
+        enter: script.includes("pointerenter"),
+        leave: script.includes("pointerleave"),
+        delay: /setTimeout\([\s\S]*?,\s*150\)/.test(script),
+      }).toEqual({
+        media: true,
+        mouseOnly: true,
+        enter: true,
+        leave: true,
+        delay: true,
+      });
     },
   );
 
