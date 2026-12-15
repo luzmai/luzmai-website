@@ -196,13 +196,14 @@ The row returns tool by tool: a name goes back in the hero, in both languages, w
 
 luzmai.com has served this site since 2026-12-14 (`docs/deploy.md`, Cutover). The second half of LUZWEB-15, on `https://luzmai.com`:
 
-| Check                                                                                                 | Status                                                       |
-| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| The redirects of `/terms`, `/privacy`, `/subprocessors`, `www` and `luzmai.ai`                        | Done, 2026-12-14 (below)                                     |
-| The headers in `docs/deploy.md`                                                                       | Done, 2026-12-14 (below)                                     |
-| The link check with the legal paths checked on luzmai.com                                             | Done, 2026-12-14: the CI job `links` (below)                 |
-| Lighthouse in all four categories on every page, mobile and desktop, and the rest of the checks above | Open                                                         |
-| The hero videos in Safari                                                                             | Open; tracked separately (`docs/deploy.md`, To test, item 1) |
+| Check                                                                                                 | Status                                                                                                                      |
+| ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| The redirects of `/terms`, `/privacy`, `/subprocessors`, `www` and `luzmai.ai`                        | Done, 2026-12-14 (below)                                                                                                    |
+| The headers in `docs/deploy.md`                                                                       | Done, 2026-12-14 (below)                                                                                                    |
+| The link check with the legal paths checked on luzmai.com                                             | Done, 2026-12-14: the CI job `links` (below)                                                                                |
+| No injected analytics script on any page (browser User-Agent)                                         | Done, 2026-12-14, after the zone's RUM setting was turned off (`docs/deploy.md`, Web Analytics at the cutover, step 1)      |
+| Lighthouse in all four categories on every page, mobile and desktop, and the rest of the checks above | Open                                                                                                                        |
+| The hero videos in Safari                                                                             | Fixed in PR 44; loading confirmed in WebKit. Autoplay on a real iPhone still to be seen (`docs/deploy.md`, To test, item 1) |
 
 ### Redirects and headers
 

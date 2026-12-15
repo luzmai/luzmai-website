@@ -10,7 +10,8 @@ import { builtPages } from "./dist";
  *
  * CI has no browser, so that a video loads and plays in Safari and in Chrome, and that none
  * downloads with reduced motion, is measured in the pull request that changes Video.astro. The
- * guard at the end fails when the script that loads the first video early is removed.
+ * guard at the end fails when the script that loads the first video early is removed, or when it
+ * loads that video whatever the motion setting.
  */
 const pages = builtPages()
   .map(({ path, html }) => ({
@@ -61,6 +62,30 @@ describe("video sources", () => {
   });
 });
 
+/*
+ * The built script, minified, raises `preload` in one expression:
+ *   `eager`in n.dataset&&e.matches&&(t.preload=`auto`)
+ * where `e` is the reduced-motion query. The two patterns read that shape whatever names and quotes
+ * the minifier picks, with the two checks in either order. A minifier that writes it another way
+ * (an `if`, say) fails the guard too: then read the built script and write its new shape here.
+ */
+const QUOTE = "[\"'`]";
+const NAME = "[\\w$]+";
+const MOTION_QUERY = new RegExp(
+  `(${NAME})\\s*=\\s*window\\.matchMedia\\(\\s*${QUOTE}\\(prefers-reduced-motion: no-preference\\)${QUOTE}`,
+);
+
+function raisesPreloadOnlyWithMotion(script: string): boolean {
+  const query = MOTION_QUERY.exec(script)?.[1];
+  if (query === undefined) return false;
+  const eager = `${QUOTE}eager${QUOTE}\\s*in\\s*${NAME}\\.dataset`;
+  const motion = `${query.replaceAll("$", "\\$")}\\.matches`;
+  const raise = `\\(?\\s*${NAME}\\.preload\\s*=\\s*${QUOTE}auto${QUOTE}`;
+  return new RegExp(
+    `(?:${eager}\\s*&&\\s*${motion}|(?<![\\w$.])${motion}\\s*&&\\s*${eager})\\s*&&\\s*${raise}`,
+  ).test(script);
+}
+
 describe("guards for what CI cannot see", () => {
   it.each(withVideo)("ships the script that loads on %s", (path, page) => {
     const script = [
@@ -72,14 +97,13 @@ describe("guards for what CI cannot see", () => {
 
     expect({
       found: script !== undefined,
-      onlyWithMotion:
-        script?.includes("(prefers-reduced-motion: no-preference)") ?? false,
       raisesPreload: /\.preload\s*=\s*["'`]auto["'`]/.test(script ?? ""),
+      onlyWithMotion: raisesPreloadOnlyWithMotion(script ?? ""),
       eager: eager.length,
     }).toEqual({
       found: true,
-      onlyWithMotion: true,
       raisesPreload: true,
+      onlyWithMotion: true,
       eager: homes.includes(path) ? 1 : 0,
     });
   });

@@ -193,11 +193,12 @@ const { slides, labels, class: className } = Astro.props;
     // start buffering, so the next slide is ready by its crossfade without competing with the first
     // paint, and a visit that never reaches the hero (/#planes) downloads no other video. Raising
     // `preload` starts the fetch by itself; a `load()` after it would abort that request and send
-    // another. With reduced motion nothing plays, so nothing can play through and nothing downloads.
+    // another. With reduced motion nothing buffers: a video that could already play through when the
+    // setting was switched on would otherwise still start the next one's download.
     let seen = false;
     const canPlayThrough = videos.map(() => false);
     const bufferNext = () => {
-      if (!seen) return;
+      if (!seen || !motion.matches) return;
       videos.forEach((_video, index) => {
         const next = videos[(index + 1) % videos.length];
         if (canPlayThrough[index] && next?.preload === "none") {
@@ -250,8 +251,10 @@ const { slides, labels, class: className } = Astro.props;
 
     document.addEventListener("visibilitychange", sync);
 
-    motion.addEventListener("change", () =>
-      motion.matches ? sync() : show(0),
-    );
+    motion.addEventListener("change", () => {
+      if (!motion.matches) return show(0);
+      bufferNext();
+      sync();
+    });
   }
 </script>
