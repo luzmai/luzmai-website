@@ -113,7 +113,17 @@ Every deploy creates an immutable Worker version; a deployment points production
 
 ## Cutover from Azure (not done yet)
 
-Current DNS on the luzmai.com zone: the apex `luzmai.com` is a proxied CNAME to the Azure Static Web App; `www` is a DNS-only CNAME to the same app. The cutover waits for the pages, SEO and the launch check.
+Current DNS on the luzmai.com zone: the apex `luzmai.com` is a proxied CNAME to the Azure Static Web App; `www` is a DNS-only CNAME to the same app.
+
+**Decided on 2026-12-14 by the Product Owner:** the cutover waits until `app.luzmai.com` is live. Every call to action and the three legal paths lead there, and the name does not resolve yet.
+
+**Prepared on 2026-12-14** (nothing a visitor sees changed; the Azure site still answers on luzmai.com and www):
+
+- Step 1 is done on both zones, luzmai.com and luzmai.ai: Browser Cache TTL respects existing headers, Email Address Obfuscation is off, Always Use HTTPS is on.
+- Steps 5 and 6: the two Single Redirects exist on the luzmai.com zone, **disabled**: `www.luzmai.com` to the apex, and `/terms`, `/privacy`, `/subprocessors` with their sub-paths to the same path on `https://app.luzmai.com` (both 301, query string kept). The legal paths are zone rules, not `_redirects` lines. At the cutover they are enabled, and the `www` record is replaced as step 5 says.
+- Step 7: the luzmai.ai zone has the three mail records that refuse all mail, and its Single Redirect to `https://luzmai.com/assistant` exists, **disabled**. The zone has no address record yet. At the cutover the proxied apex record is added and the rule enabled.
+
+Still to do on the day, in order: steps 2 to 4, enable the rules (5 to 7), step 8, then [Web Analytics at the cutover](#web-analytics-at-the-cutover) and [Search Console at the cutover](#search-console-at-the-cutover). Before it: the checks `docs/launch-check.md` lists as "before the cutover", and Privacy Policy 2.1 published the same day.
 
 1. **Zone settings first** (luzmai.com zone; dashboard or API):
    - Caching > Configuration > Browser Cache TTL: **Respect Existing Headers** (it is 4 hours today, which would override the `Cache-Control` above).
