@@ -85,8 +85,8 @@ jobs:
           WORKERS_CI_BRANCH: main
           LUZMAI_ANALYTICS_LIVE: "1"
 
-  # Every link, fragment and asset in the built site, and every external link. The exclusions and
-  # why each one ends are in lychee.toml; the two absolute paths it needs are passed here.
+  # Every link, fragment and asset in the built site, and every external link. The settings are in
+  # lychee.toml; the two absolute paths it needs are passed here.
   links:
     runs-on: ubuntu-latest
     timeout-minutes: 10
