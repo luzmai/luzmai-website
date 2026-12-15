@@ -44,7 +44,7 @@ pnpm preview:worker # builds, then serves dist/ with Wrangler at http://localhos
 
 `wrangler.jsonc` declares the Worker `luzmai-website`. It has no Worker script: Cloudflare serves `dist/` as static assets, answers a missing path with `dist/404.html` and status 404, and serves URLs without a trailing slash: Astro builds `/about` as `dist/about.html`, and `/about/` redirects to `/about`. A server adapter is added only when a page needs on-demand rendering.
 
-Cloudflare Workers Builds deploys `main` to production and every other branch to a Preview URL. Headers, rollback, and the move of luzmai.com off Azure: [`docs/deploy.md`](docs/deploy.md).
+Cloudflare Workers Builds deploys `main` to production and every other branch to a Preview URL. Headers, rollback, and the record of moving luzmai.com off Azure: [`docs/deploy.md`](docs/deploy.md).
 
 ## Design
 

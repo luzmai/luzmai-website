@@ -6,7 +6,7 @@
  *
  * Every build: no page loads a script from another origin, except the Web Analytics beacon.
  *
- * Beacon off (a preview, CI, a local build, production before the cutover): no page names
+ * Beacon off (a preview, CI, a local build, production while `analyticsLive` is off): no page names
  * cloudflareinsights at all, neither a beacon nor a CSP origin.
  *
  * Beacon on: no page has more than one beacon, and every indexable page has exactly one. The
