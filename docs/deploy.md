@@ -195,7 +195,7 @@ Open, except step 4. Search Console is verified by a DNS record, never by a meta
 
 These are not stated in the documentation, or are inferred. Test each before relying on it. Items 2 to 5 were confirmed on luzmai.com at the cutover.
 
-1. **Open.** Safari plays the hero videos. Static assets answer a `Range` request with 200 and the whole file, not 206, and WebKit plays a video loaded directly that way (2026-12-14). On the home page, WebKit leaves the hero videos at "no source" until `load()` is called; that is open and tracked separately.
+1. **Open, on a real iPhone.** Safari plays the hero videos. Static assets answer a `Range` request with 200 and the whole file, not 206. Checked on luzmai.com on 2026-12-14 with Playwright's WebKit 26.4 on macOS: it plays the WebM and the MP4 from those answers. What kept WebKit on the poster was the markup, not the server: a media query on the video's sources, now removed ([media.md](media.md), "Safari and a media query on a source"). A test browser cannot stand in for a real iPhone, which is still to check. If playback fails there: a small Worker on the video path (`run_worker_first` plus an `ASSETS` binding) that answers 206, or serve video from R2.
 2. **Confirmed, 2026-12-14.** `/en/unknown` returns the English 404 page (nearest `404.html` lookup): `https://luzmai.com/en/nope` answers 404 with the English page, `/nope` with the Spanish one.
 3. **Confirmed, 2026-12-14.** The Route bridge serves an assets-only Worker on every path.
 4. **Confirmed, 2026-12-14.** Redirect rules fire before the Worker on its Custom Domain (`curl -sI https://luzmai.com/terms` answers 301 to the app).

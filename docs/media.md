@@ -59,14 +59,14 @@ import jpg from "../assets/media/hero-01-work-poster.jpg";
 
 What it renders, and why:
 
-- **Sources: WebM first, then MP4.** A browser plays the first source it can.
+- **Sources: WebM first, then MP4.** A browser plays the first source it can. A `<source>` carries no `media` attribute: see [Safari and a media query on a source](#safari-and-a-media-query-on-a-source).
 - **`muted` and `playsinline`.** Without both, iOS refuses to start a video without a tap, or opens it full screen. The files have no audio track at all.
-- **`preload`.** `auto` on the first hero only (`eager`), so it can start at once. Every other video is `preload="none"`: it downloads nothing until it plays. In the hero carousel, once the carousel has been on screen, a video that can play through sets the next slide's video to `auto`, so the next one buffers during the current 6 s and is ready by its crossfade, after the first paint. Raising `preload` starts the fetch; calling `load()` after it would abort that request and send another.
+- **`preload`.** Every video is `preload="none"` in the page: it downloads nothing until a script raises `preload` or plays it. The script sets the first hero's (`eager`) to `auto` as soon as it runs, when motion is allowed, so it can start at once. In the hero carousel, once the carousel has been on screen, a video that can play through sets the next slide's video to `auto`, so the next one buffers during the current 6 s and is ready by its crossfade, after the first paint. Raising `preload` starts the fetch; calling `load()` after it would abort that request and send another.
 - **The poster is a `<picture>` under the video**, AVIF with a JPEG fallback, at the video's `width` and `height` so the box holds its size before anything loads. It is not the `poster` attribute: that takes one format, cannot carry a fetch priority, and would download a second copy. With `eager`, the poster is `loading="eager"` and `fetchpriority="high"`, because it is the hero's first paint (the LCP element). Otherwise it is lazy.
 - **Reduced motion.** When the person asks for reduced motion, only the poster shows, and no video downloads, the first hero's included:
-  - both `<source>` elements carry `media="(prefers-reduced-motion: no-preference)"`, so with reduced motion the browser picks no source and fetches nothing, whatever `preload` says;
+  - every video is `preload="none"`, and the script raises `preload` or plays a video only while `matchMedia("(prefers-reduced-motion: no-preference)")` matches, so nothing fetches a video;
   - CSS hides the video (`motion-reduce:hidden`);
-  - the script plays a video only while `matchMedia("(prefers-reduced-motion: no-preference)")` matches. If the setting changes while the page is open, it follows: it pauses, or picks a source again (`load()`) and plays.
+  - if the setting changes while the page is open, the script follows: it pauses, or plays, which starts the download.
 - **Playback.** With `autoplay` (the default), the video plays while it is on screen and pauses when it leaves. A parent that runs its own playback, such as the hero carousel, passes `autoplay={false}` and calls `play()` and `pause()` itself. Such a parent must check `matchMedia("(prefers-reduced-motion: no-preference)")` itself before it plays. If the browser refuses to play (Low Power Mode, data saver), the poster stays and the pause control, if any, switches to play, so a tap starts it.
 - **Pause control (WCAG 2.2.2).** Anything that plays on its own for more than 5 seconds can be paused. Pass `pauseLabel` and `playLabel`, from the page's dictionary, and `Video` draws the design's control: a round 44 px button in the bottom-right corner, 16 px in, navy at 72 % with a paper icon. It is a `<button>` whose label says what it does next (pause, or resume once paused), as in the design and the Home carousel. It has no `aria-pressed`: a changing label with a pressed state reads as a contradiction. It pauses and plays that video. The person's pause holds while the video scrolls out and back, and when reduced motion turns off; with reduced motion on, the video and the control are hidden and only the poster shows. Every standalone autoplaying video longer than 5 s passes the labels: the about video does ("Pausar el video" / "Reanudar el video"). A video inside a carousel passes `autoplay={false}` and no labels; the carousel's own control pauses it (`src/components/media/VideoCarousel.astro`).
 
@@ -83,9 +83,19 @@ What it renders, and why:
 
 - **Decorative.** The video is `aria-hidden` and the poster's `alt` is empty: the videos carry no information the page does not say in words. Only the pause control is exposed.
 
+### Safari and a media query on a source
+
+Until 2026-12-14 both `<source>` elements carried `media="(prefers-reduced-motion: no-preference)"`, so that reduced motion left the video with no source. In WebKit, Safari's engine, no video ever loaded, on any page, whatever the setting: `networkState` stayed at `NETWORK_NO_SOURCE` and no file was requested, so the person saw the poster only. Found at the cutover (LUZWEB-13) and measured with Playwright's WebKit 26.4, on luzmai.com and on a local build.
+
+The cause is in WebKit. A video picks its source as soon as the parser has read it. WebKit evaluates a source's `media` against the style of the video's box (`HTMLMediaElement::selectNextSourceChild` passes `renderer ? &renderer->style() : nullptr`), and without that style the query does not match, whatever it asks (`MQ::MediaQueryEvaluator::evaluate`). A page with a stylesheet in its `<head>` has no boxes until the stylesheet has loaded, so every source is refused, and a video never picks again by itself. The same markup in a page with no stylesheet loads; a video with `display: none` never does. WebKit changed this on 2026-06-03 ([bug 316017](https://bugs.webkit.org/show_bug.cgi?id=316017), commit `c6316d2041`: the query is evaluated against the document), which reaches people only with a later Safari.
+
+So a `<source>` of a video never carries `media`; `tests/built/video-sources.test.ts` refuses one. `preload="none"` and the script keep a video from downloading with reduced motion (above). CI has no browser: a change to `Video.astro` or the carousel is measured in its pull request, in WebKit and Chromium, with motion allowed and reduced (each video's `currentSrc` and `readyState`, and the media requests).
+
+Playwright's WebKit refuses every `play()` without a tap, even `<video muted autoplay playsinline>` alone on a page, which Safari plays. There the poster stays and the control offers to play; one click on it plays the video. That is how to see playback in a WebKit test, and it is also what a person with Low Power Mode gets.
+
 ### Safari and Range requests
 
-Safari asks for video with `Range` requests and expects `206 Partial Content`. Workers static assets answer a `Range` request with `200` and the whole file. That is why every file stays small and under 25 MiB. Check hero playback in Safari (macOS and iOS) on the Workers preview. If it fails, LUZWEB-13 adds a small Worker on the video path that answers `206`, or serves video from R2.
+Safari asks for video with `Range` requests and expects `206 Partial Content`. Workers static assets answer a `Range` request with `200` and the whole file. That is why every file stays small and under 25 MiB. On luzmai.com, 2026-12-14, Playwright's WebKit 26.4 on macOS played the WebM and the MP4 from those `200` answers once a source was picked by hand. A real iPhone is still to check ([deploy.md](deploy.md), "To test"). If it fails there, a small Worker on the video path answers `206`, or video is served from R2.
 
 ## Images
 

@@ -193,7 +193,7 @@ const { slides, labels, class: className } = Astro.props;
     // start buffering, so the next slide is ready by its crossfade without competing with the first
     // paint, and a visit that never reaches the hero (/#planes) downloads no other video. Raising
     // `preload` starts the fetch by itself; a `load()` after it would abort that request and send
-    // another. With reduced motion no source matches, so nothing downloads.
+    // another. With reduced motion nothing plays, so nothing can play through and nothing downloads.
     let seen = false;
     const canPlayThrough = videos.map(() => false);
     const bufferNext = () => {
@@ -250,9 +250,8 @@ const { slides, labels, class: className } = Astro.props;
 
     document.addEventListener("visibilitychange", sync);
 
-    motion.addEventListener("change", () => {
-      // Video.astro picks the sources again on the same change; let it run first.
-      window.setTimeout(() => (motion.matches ? sync() : show(0)));
-    });
+    motion.addEventListener("change", () =>
+      motion.matches ? sync() : show(0),
+    );
   }
 </script>

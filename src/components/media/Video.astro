@@ -6,7 +6,7 @@ type Common = {
   webm: string;
   mp4: string;
   poster: { avif: ImageMetadata; jpg: ImageMetadata };
-  /** Only the first hero: preloads the video and fetches the poster first. */
+  /** Only the first hero: fetches the poster first, and the video as soon as the script runs. */
   eager?: boolean;
   class?: string;
 };
@@ -39,14 +39,13 @@ const {
   class: className,
 } = Astro.props;
 const { width, height } = poster.jpg;
-// With reduced motion no source matches, so even the eager video downloads nothing.
-const motion = "(prefers-reduced-motion: no-preference)";
 ---
 
 <div
   class:list={["relative overflow-hidden", className]}
   data-media-video
   data-autoplay={autoplay ? "" : undefined}
+  data-eager={eager ? "" : undefined}
 >
   {/* The poster is a <picture> under the video, not the poster attribute: it gets AVIF, a fetch priority, and stays when motion is reduced. */}
   <picture>
@@ -69,11 +68,12 @@ const motion = "(prefers-reduced-motion: no-preference)";
     muted
     playsinline
     loop
-    preload={eager ? "auto" : "none"}
+    preload="none"
     aria-hidden="true"
   >
-    <source src={webm} type='video/webm; codecs="vp9"' media={motion} />
-    <source src={mp4} type="video/mp4" media={motion} />
+    {/* No `media` on a source: Safari reads it before the stylesheet has loaded, finds no match, and never picks one (docs/media.md). */}
+    <source src={webm} type='video/webm; codecs="vp9"' />
+    <source src={mp4} type="video/mp4" />
   </video>
   {pauseLabel && playLabel && (
     <button
@@ -143,12 +143,13 @@ const motion = "(prefers-reduced-motion: no-preference)";
     }
   });
 
-  const videos: HTMLVideoElement[] = [];
   const autoplaying: HTMLVideoElement[] = [];
   for (const box of boxes) {
     const video = box.querySelector("video");
     if (!video) continue;
-    videos.push(video);
+    // Every video is `preload="none"` in the page, so with reduced motion none downloads. The
+    // first hero's starts here, before it plays, when motion is allowed.
+    if ("eager" in box.dataset && motion.matches) video.preload = "auto";
     if (!("autoplay" in box.dataset)) continue;
     autoplaying.push(video);
     observer.observe(video);
@@ -158,13 +159,5 @@ const motion = "(prefers-reduced-motion: no-preference)";
     });
   }
 
-  motion.addEventListener("change", () => {
-    // A page opened with reduced motion chose no source; choose again now that one matches.
-    for (const video of videos) {
-      if (motion.matches && video.networkState === video.NETWORK_NO_SOURCE) {
-        video.load();
-      }
-    }
-    autoplaying.forEach(sync);
-  });
+  motion.addEventListener("change", () => autoplaying.forEach(sync));
 </script>
