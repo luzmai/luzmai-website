@@ -143,6 +143,8 @@ Done in canvas version `1796501192-d218`, synced to `design/canvas/` (2026-12-05
 
 Since canvas version `1796512551-692a` the artboards draw the built site at 1440 px, and `Built.dc.html` keeps only the 11 rules a static artboard cannot show: motion, the phone, touch, and the keyboard.
 
+The two header rows of 2026-12-15 are drawn since canvas version `1797340353-5654`: every artboard's header has the 14 px labels and the 24 px after the switch, and Componentes states the hover rule in its header note.
+
 | Where                       | Artboard                                                          | Build                                                          | Reason                                                                                                            |
 | --------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | Every page                  | Buttons 52 px tall, 17 px label                                   | 48 px, 16 px (`Button`)                                        | Shared `Button` from Componentes (#7, #10–#13)                                                                    |
