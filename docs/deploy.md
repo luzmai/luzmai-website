@@ -185,7 +185,7 @@ After step 8, once `https://luzmai.com` serves the Worker. Search Console is ver
 
 These are not stated in the documentation, or are inferred. Test each before relying on it.
 
-1. Safari plays the hero videos from the workers.dev URL. Static assets answer a `Range` request with 200 and the whole file, not 206. If playback fails: a small Worker on the video path (`run_worker_first` plus an `ASSETS` binding) that answers 206, or serve video from R2.
+1. Safari plays the hero videos. Static assets answer a `Range` request with 200 and the whole file, not 206. Checked on luzmai.com on 2026-12-14 with Playwright's WebKit 26.4 on macOS: it plays the WebM and the MP4 from those answers. What kept Safari on the poster was the markup, not the server ([media.md](media.md), "Safari and a media query on a source"). Still to check on a real iPhone, where a test browser cannot stand in. If playback fails there: a small Worker on the video path (`run_worker_first` plus an `ASSETS` binding) that answers 206, or serve video from R2.
 2. `/en/unknown` returns the English 404 page (nearest `404.html` lookup). Checked locally with `wrangler dev` on 2026-12-05; check it again on the workers.dev URL.
 3. The Route bridge serves an assets-only Worker on every path.
 4. Redirect rules fire before the Worker on its Custom Domain (`curl -sI https://luzmai.com/terms`).
