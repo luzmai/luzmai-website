@@ -178,7 +178,7 @@ None found. Text was compared word for word (the artboards' `text/x-dc` lists in
 | 404              | Less space under the button                                                                | The NotFound artboard was drawn from the built page and adds the design note under it                                               |
 | English pages    | Lines wrap in other places; on `/en/business` at 390 the trial line sits beside the button | English is longer or shorter; the layout is the same                                                                                |
 
-Not visible, for the record: "Probar Luzmai" links to `https://app.luzmai.com/sign-up` (the artboards: the app's root), the Business header's "Planes" goes to `/#planes` like every page, and the chapter titles, "Tres operaciones" and "Cómo se comporta" use headings and lists where the artboards use `p` and `div` (#10, #12, #13).
+Not visible, for the record: "Probar Luzmai" links to `https://app.luzmai.com/sign-up`, and a plan's own button to `/sign-up?plan=basic` or `/sign-up?plan=plus` since 2026-12-14 (the artboards: the app's root), the Business header's "Planes" goes to `/#planes` like every page, and the chapter titles, "Tres operaciones" and "Cómo se comporta" use headings and lists where the artboards use `p` and `div` (#10, #12, #13).
 
 ### The hero's "Funciona con" row
 

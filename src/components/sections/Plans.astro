@@ -41,7 +41,7 @@ const cards: ComponentProps<typeof PlanCard>[] = [
     price: usd(basic.price),
     priceSuffix: copy.perMonth,
     priceDetail: copy.withTax(usd(basic.total)),
-    cta: { label: t("tryLuzmai"), href: links.signUp },
+    cta: { label: t("tryLuzmai"), href: links.signUpBasic },
     featuresIntro: copy.basic.featuresIntro,
     features: copy.basic.features,
   },
@@ -53,7 +53,7 @@ const cards: ComponentProps<typeof PlanCard>[] = [
     price: usd(plus.price),
     priceSuffix: copy.perMonth,
     priceDetail: copy.withTax(usd(plus.total)),
-    cta: { label: t("tryLuzmai"), href: links.signUp },
+    cta: { label: t("tryLuzmai"), href: links.signUpPlus },
     featuresIntro: copy.plus.featuresIntro,
     features: [
       ...copy.plus.features,

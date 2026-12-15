@@ -278,4 +278,28 @@ describe("guards for what CI cannot see", () => {
       fragment: carousel?.includes("scrollIntoView") ?? false,
     }).toEqual({ found: true, centers: true, ready: true, fragment: true });
   });
+
+  /** Sign-up opens with the plan the person chose; the other "Probar Luzmai" buttons name none. */
+  it.each(withPlans)(
+    "links each plan's button to its sign-up on %s",
+    (page) => {
+      const html = readDist(page);
+      const band = html.slice(html.indexOf("data-plans-track"));
+      const hrefs = [
+        ...band.matchAll(/href="(https:\/\/app\.luzmai\.com\/sign-up[^"]*)"/g),
+      ].map(([, href]) => href);
+
+      expect(hrefs.slice(0, 2)).toEqual([
+        "https://app.luzmai.com/sign-up?plan=basic",
+        "https://app.luzmai.com/sign-up?plan=plus",
+      ]);
+    },
+  );
+
+  it.each(withPlans)("names no plan outside the plans band on %s", (page) => {
+    const html = readDist(page);
+    const before = html.slice(0, html.indexOf("data-plans-track"));
+
+    expect(before).not.toMatch(/sign-up\?plan=/);
+  });
 });

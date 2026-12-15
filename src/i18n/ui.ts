@@ -110,6 +110,8 @@ export function localizedLinks(lang: Lang) {
     about: localizePath("/about", lang),
     signIn: "https://app.luzmai.com",
     signUp: "https://app.luzmai.com/sign-up",
+    signUpBasic: "https://app.luzmai.com/sign-up?plan=basic",
+    signUpPlus: "https://app.luzmai.com/sign-up?plan=plus",
     terms: "/terms",
     privacy: "/privacy",
     subprocessors: "/subprocessors",
