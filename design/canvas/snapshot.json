@@ -1,16 +1,16 @@
 {
   "source": "Claude Design canvas linked from Linear issue LUZWEB-4",
-  "canvasVersion": "1797303833-6f6a",
-  "capturedOn": "2026-12-14",
+  "canvasVersion": "1797340353-5654",
+  "capturedOn": "2026-12-15",
   "sha256": {
-    "Home.dc.html": "401da36cb1d716debdb2ae66d8bb05264dd07fdc9a539999a94952a9892eed95",
-    "Nosotros.dc.html": "5a4d922f7450397071f32d183e2215cd27182dc4488baf9689f49df2de998fcb",
-    "Main.dc.html": "7d86d80858ba90b7f12aec661ec7545310c0e2a1f325e1b8d41e2df0845e29ae",
-    "Assistant.dc.html": "7239849489c8843b9f9fb60f306d77b4b610f2104cb4c450621260c35ffaa605",
+    "Home.dc.html": "093a3b5bca72073e8d640042de7e7e080cced030bc16853a876b0d010868557d",
+    "Nosotros.dc.html": "d59945bde12da73d13027b8c63b7ad561a6303fa41528430b2618e5ce4669dc8",
+    "Main.dc.html": "869fc1cdacc5e06d483d17493a978a279138c7fd7a5974531ba208d3c12f3922",
+    "Assistant.dc.html": "73e0f20d7e4d4b77012f29145217eb7fa0f3e7cf767ca2a7a79f7480f77f59ed",
     "Foundations.dc.html": "8b5ed4ff36b9028d4640104ea353c8ea5c0b697fcffd7b55e3006815ca6fa296",
-    "Components.dc.html": "ed0f2b730ffa542d7452c91e4167af5debd07806c1f58c02b496845aa96c74a1",
+    "Components.dc.html": "68220c52e56d6a487e2543687e4343847f25b03914d06de8fb1bcffb15bc2fb1",
     "Logo.dc.html": "5b94602bc5b2479884eb6926a5ff3b93c13003cc49e30ded002ae583a1ac455a",
-    "NotFound.dc.html": "ad834aed62f482c0e19eeceb7ca1e8ee431207ed28ceac0a9937b2add64b9044",
+    "NotFound.dc.html": "7512b981f228d66f695da9ec983d7506504fedad610ce7226ddd96ae59d626c5",
     "Built.dc.html": "6e3224ce5087a48652a98e60149277848e5ef13bd00f6ac7b89ab99d7fcd11a9",
     "canvas.json": "8d2592083e87dc61731b113fef5637494730da38877b042e127574d31ad7dfbc"
   }
