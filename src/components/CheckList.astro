@@ -5,15 +5,22 @@ import CheckMark from "./CheckMark.astro";
 interface Props {
   items: string[];
   surface?: "light" | "dark";
+  /** "sm" is 14 px, on the plan cards. */
+  size?: "md" | "sm";
 }
 
-const { items, surface = "light" } = Astro.props;
+const { items, surface = "light", size = "md" } = Astro.props;
 ---
 
-<ul class="flex flex-col gap-3 text-body">
+<ul
+  class:list={[
+    "flex flex-col gap-3",
+    size === "md" ? "text-body" : "text-small",
+  ]}
+>
   {items.map((item) => (
     <li class="flex gap-2">
-      <span class="flex h-6 items-center">
+      <span class="flex h-lh items-center">
         <CheckMark tone={surface === "light" ? "filled" : "outline"} />
       </span>
       <span>{item}</span>

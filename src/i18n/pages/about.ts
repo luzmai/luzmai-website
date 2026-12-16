@@ -11,7 +11,7 @@ const es = {
   meta: {
     title: "Nosotros — Luzmai",
     description:
-      "Todo buen producto nace de una buena historia. Luzmai lleva el nombre de Luz María: repostera, comerciante, madre y emprendedora.",
+      "Todo buen producto nace de una buena historia. Luzmai lleva el nombre de Luz María: madre, emprendedora y siempre al servicio de los demás.",
   },
   eyebrow: "Nosotros",
   heading: "Todo buen producto nace de una buena historia.",
@@ -61,7 +61,7 @@ const en: typeof es = {
   meta: {
     title: "About us — Luzmai",
     description:
-      "Every good product is born from a good story. Luzmai is named after Luz María: baker, merchant, mother, and entrepreneur.",
+      "Every good product is born from a good story. Luzmai is named after Luz María: mother, entrepreneur, and always at the service of others.",
   },
   eyebrow: "About us",
   heading: "Every good product is born from a good story.",

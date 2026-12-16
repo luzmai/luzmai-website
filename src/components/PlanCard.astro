@@ -11,7 +11,12 @@ import Pill from "./Pill.astro";
 interface Props {
   name: string;
   tone?: "default" | "featured" | "premium";
-  pill?: { label: string; tone: "mint" | "ink"; caps?: boolean };
+  pill?: {
+    label: string;
+    tone: "mint" | "ink";
+    caps?: boolean;
+    size?: "md" | "sm";
+  };
   description: string;
   price: string;
   /** Beside the price: "+ IVA al mes". */
@@ -51,7 +56,7 @@ const dark = tone === "premium";
   <div class="flex min-h-9 flex-wrap items-center justify-between gap-3">
     <h3 class="text-subtitle">{name}</h3>
     {pill && (
-      <Pill tone={pill.tone} caps={pill.caps}>
+      <Pill tone={pill.tone} caps={pill.caps} size={pill.size}>
         {pill.label}
       </Pill>
     )}
@@ -83,5 +88,5 @@ const dark = tone === "premium";
   >
     {featuresIntro}
   </p>
-  <CheckList items={features} surface={dark ? "dark" : "light"} />
+  <CheckList items={features} surface={dark ? "dark" : "light"} size="sm" />
 </article>

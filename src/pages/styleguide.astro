@@ -115,7 +115,7 @@ const copy = {
   story: {
     eyebrow: "Nosotros",
     title: ["Todo buen producto", "nace de una buena historia."],
-    body: "Luzmai lleva el nombre de Luz María: repostera, comerciante, madre y emprendedora, siempre al servicio de los demás.",
+    body: "Luzmai lleva el nombre de Luz María: madre, emprendedora y siempre al servicio de los demás.",
     closing: ["Esta es la nuestra.", "Escribamos juntos la de su negocio."],
     link: "Leer la historia de Luz María",
     alt: "Manos de una abuela que amasan sobre la mesa de la cocina",
@@ -243,13 +243,13 @@ const propsClass = "text-small text-slate";
         </h2>
         <div class="grid gap-6 lg:grid-cols-2">
           <div class="rounded-panel border border-line p-8">
-            <CheckList items={copy.basic.features} />
+            <CheckList items={copy.basic.features} size="sm" />
           </div>
           <div
             data-surface="dark"
             class="rounded-panel bg-green p-8 text-paper"
           >
-            <CheckList items={copy.premium.features} surface="dark" />
+            <CheckList items={copy.premium.features} surface="dark" size="sm" />
           </div>
         </div>
       </section>
@@ -348,7 +348,7 @@ const propsClass = "text-small text-slate";
             <PlanCard
               name={copy.premium.name}
               tone="premium"
-              pill={{ label: copy.soon, tone: "mint", caps: true }}
+              pill={{ label: copy.soon, tone: "mint", caps: true, size: "sm" }}
               description={copy.premium.description}
               price={copy.premium.price}
               priceDetail={copy.premium.detail}
