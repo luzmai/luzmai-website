@@ -79,8 +79,7 @@ const es = {
   },
   story: {
     title: ["Todo buen producto", "nace de una buena historia."],
-    body: "Luzmai lleva el nombre de Luz María: madre, emprendedora y siempre al servicio de los demás.",
-    closing: ["Esta es la nuestra.", "Escribamos juntos la de su negocio."],
+    body: "Esta es la nuestra: Luzmai lleva el nombre de Luz María, madre, emprendedora y siempre al servicio de los demás.",
     link: "Leer la historia de Luz María",
     alt: "Manos de una abuela que amasan sobre la mesa de la cocina",
   },
@@ -137,8 +136,7 @@ const en: typeof es = {
   },
   story: {
     title: ["Every good product", "is born from a good story."],
-    body: "Luzmai is named after Luz María: mother, entrepreneur, and always at the service of others.",
-    closing: ["This is ours.", "Let's write yours together."],
+    body: "This is ours: Luzmai is named after Luz María, mother, entrepreneur, and always at the service of others.",
     link: "Read Luz María's story",
     alt: "A grandmother's hands kneading dough on the kitchen table",
   },

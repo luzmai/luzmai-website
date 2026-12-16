@@ -1,10 +1,10 @@
 {
   "source": "Claude Design canvas linked from Linear issue LUZWEB-4",
-  "canvasVersion": "1797379464-0a87",
+  "canvasVersion": "1797379982-ca8a",
   "capturedOn": "2026-12-15",
   "sha256": {
-    "Home.dc.html": "4ff56ca360a585dc3d68f558b58105ea59b1982cc08d202fa618b6c955473fd4",
-    "Nosotros.dc.html": "d59945bde12da73d13027b8c63b7ad561a6303fa41528430b2618e5ce4669dc8",
+    "Home.dc.html": "9e2f7d8ded446ea6ab446ecdd86c46f93650d69791bc794b92f30594c932dec7",
+    "Nosotros.dc.html": "701eda68c525885344926330aa155aebc1c9a1956c5e5ecd9785f9d8bb6fe5b2",
     "Main.dc.html": "746d6f90b441b5d92b9700f2d46292fe30496d6e319e5102638c7168727e91a8",
     "Assistant.dc.html": "73e0f20d7e4d4b77012f29145217eb7fa0f3e7cf767ca2a7a79f7480f77f59ed",
     "Foundations.dc.html": "8b5ed4ff36b9028d4640104ea353c8ea5c0b697fcffd7b55e3006815ca6fa296",
