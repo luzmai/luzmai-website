@@ -74,7 +74,7 @@ jobs:
       - run: pnpm build
       - run: pnpm check:built
       # The production build, as Workers Builds makes it on main (src/analytics.ts): while
-      # analyticsLive is off, check:built expects no beacon.
+      # analyticsLive is on, check:built expects the beacon.
       - run: pnpm build && pnpm check:built
         env:
           WORKERS_CI_BRANCH: main

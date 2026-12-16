@@ -9,12 +9,12 @@
  */
 
 /**
- * Off until the cutover. While the luzmai.com site in Web Analytics is in automatic setup (it still
- * counts the old site), Cloudflare refuses the beacon's reports: a console error on every page and
- * nothing counted. The cutover switches the site to manual setup, then a one-line change turns this
- * on (docs/deploy.md, Web Analytics at the cutover).
+ * On since 2026-12-15, with Privacy Policy 2.1 in force. Cloudflare accepts the beacon's reports
+ * only while the luzmai.com site in Web Analytics is in manual setup; in automatic setup it refuses
+ * them, a console error on every page, and injects a script of its own (docs/deploy.md, Web
+ * Analytics at the cutover). Turn this off if that state is ever lost.
  */
-export const analyticsLive = false;
+export const analyticsLive = true;
 
 /**
  * Whether this build carries the beacon. `LUZMAI_ANALYTICS_LIVE=1` stands in for `analyticsLive` in
