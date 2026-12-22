@@ -1,0 +1,52 @@
+---
+/*
+ * The Business card's picture on Home: three bookings of a day, each a white strip on the card's
+ * navy. The services and the states are the Business page's example. Always inside the card's
+ * aria-hidden picture.
+ */
+import { formatDate } from "../../i18n/format";
+import business from "../../i18n/pages/business";
+import type { Lang } from "../../i18n/routing";
+import Pill from "../Pill.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = business[lang].agenda;
+
+// Spanish on the 24-hour clock ("09:00"), English on en-US's own ("9:00 AM"), as AgendaExample.
+const clock: Intl.DateTimeFormatOptions =
+  lang === "es" ? { hour: "2-digit", hourCycle: "h23" } : { hour: "numeric" };
+const time = (hhmm: string) =>
+  formatDate(new Date(`2025-12-04T${hhmm}:00-06:00`), lang, {
+    ...clock,
+    minute: "2-digit",
+  });
+const confirmed = { label: copy.confirmed, tone: "mint" } as const;
+const pending = { label: copy.pending, tone: "line" } as const;
+const rows = [
+  { at: "09:00", state: confirmed },
+  { at: "10:30", state: pending },
+  { at: "15:00", state: confirmed },
+].map((row, index) => ({ ...row, service: copy.bookings[index]?.service }));
+---
+
+{rows.map((row) => (
+  <span class="flex min-h-16 flex-1 items-center gap-4 rounded-panel bg-paper px-4 py-2 sm:px-5">
+    <span
+      class:list={[
+        "flex-none font-medium whitespace-nowrap",
+        lang === "es" ? "w-12" : "w-18",
+      ]}
+    >
+      {time(row.at)}
+    </span>
+    {/* On a narrow card the state drops under the service. */}
+    <span class="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-1">
+      <span>{row.service}</span>
+      <Pill tone={row.state.tone}>{row.state.label}</Pill>
+    </span>
+  </span>
+))}

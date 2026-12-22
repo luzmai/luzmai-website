@@ -117,11 +117,11 @@ const en: typeof es = {
     initials: "SA",
     business: "Salón Aurora",
     role: "AI assistant",
-    // The times as Intl writes them for en-US, the admin's English format.
+    // The times as Intl writes them for en-US, the admin's English format, never split over a line.
     question: "Hi, do you have an opening tomorrow for a haircut?",
     answer:
-      "Hi! Tomorrow there are openings at 10:30 AM and 3:00 PM. Which works for you?",
-    choice: "10:30 AM, please.",
+      "Hi! Tomorrow there are openings at 10:30\u00a0AM and 3:00\u00a0PM. Which works for you?",
+    choice: "10:30\u00a0AM, please.",
   },
   ways: {
     eyebrow: "Three ways to help",

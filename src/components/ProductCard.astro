@@ -1,19 +1,18 @@
 ---
 /*
- * A product, as one link: its name, what it is, the call to open its page, and a picture of the
- * product (the default slot) on a white panel, hidden from assistive technology. Luzmai Business is navy; Luzmai Assistant is rose.
+ * A product, as one link: its name, what it is, and a picture of the product (the default slot),
+ * set straight on the card's color and hidden from assistive technology. Luzmai Business is navy;
+ * Luzmai Assistant is rose.
  *
- * The call is the link, and its ::after covers the card, so the whole card is one target and one
+ * The name is the link, and its ::after covers the card, so the whole card is one target and one
  * focus stop (the "block link" pattern). Its name is the words it shows, as WCAG 2.5.3 asks; the
  * pill and the statement describe it. Making the card itself the link would name the link with
- * all its text, or, with aria-labelledby, with less than the text it shows. The focus ring is
- * drawn around the card. The arrow takes no clicks: its transform lifts it above the link's
- * ::after, and a click on it must still reach the link.
+ * all its text. The focus ring is drawn around the card. The arrow takes no clicks: its transform
+ * lifts it above the link's ::after, and a click on it must still reach the link.
  *
- * From lg, two cards side by side in a grid share its rows (subgrid): the name and what it is, the
- * call, and the picture each start on one line in both cards, however many lines either text takes.
- * The name's row is as tall as the pill, so the text under it starts at the same height with or
- * without one.
+ * From lg, two cards side by side in a grid share its rows (subgrid): what the product is, and the
+ * picture, each start on one line in both cards, however many lines either text takes. The
+ * picture's pieces spread over its row, so both pictures also end on one line.
  */
 import Pill from "./Pill.astro";
 
@@ -24,10 +23,9 @@ interface Props {
   /** A pill beside the name: "Próximamente". */
   pill?: string;
   statement: string;
-  cta: string;
 }
 
-const { href, tone, name, pill, statement, cta } = Astro.props;
+const { href, tone, name, pill, statement } = Astro.props;
 
 const navy = tone === "navy";
 const id = `product-${href.replace(/\W+/g, "")}`;
@@ -38,51 +36,46 @@ const describedBy = pill ? `${id}-pill ${id}-statement` : `${id}-statement`;
   data-product-card
   data-surface={navy ? "dark" : undefined}
   class:list={[
-    "group relative flex flex-col gap-8 overflow-hidden rounded-media pt-8 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-navy sm:pt-10 lg:row-span-3 lg:grid lg:grid-rows-subgrid",
+    "group relative flex flex-col gap-12 overflow-hidden rounded-media p-6 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-navy sm:p-10 lg:row-span-2 lg:grid lg:grid-rows-subgrid lg:gap-16",
     navy ? "bg-navy text-paper" : "bg-rose text-ink",
   ]}
 >
-  <span class="flex flex-col gap-3 px-8 sm:px-10">
-    <span data-product-name class="flex min-h-8 flex-wrap items-center gap-3">
-      <span class="text-subtitle">{name}</span>
-      {pill && (
-        <span id={`${id}-pill`} class="flex">
-          <Pill tone="ink" caps size="sm">
-            {pill}
-          </Pill>
-        </span>
-      )}
+  <span class="flex flex-col gap-4">
+    <span class="flex items-center justify-between gap-4">
+      <span class="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <a
+          href={href}
+          aria-describedby={describedBy}
+          class:list={[
+            "text-label uppercase after:absolute after:inset-0 focus-visible:outline-none",
+            { "text-mint": navy },
+          ]}
+        >
+          {name}
+        </a>
+        {pill && (
+          <span id={`${id}-pill`} class="flex">
+            <Pill tone="ink" caps size="sm">
+              {pill}
+            </Pill>
+          </span>
+        )}
+      </span>
+      <span
+        aria-hidden="true"
+        class="pointer-events-none flex size-12 flex-none items-center justify-center rounded-full bg-paper text-ink transition-transform group-hover:translate-x-1"
+      >
+        →
+      </span>
     </span>
-    <span
-      id={`${id}-statement`}
-      class:list={["max-w-md text-lead text-balance", { "text-mist": navy }]}
-    >
+    <span id={`${id}-statement`} class="text-statement text-balance">
       {statement}
     </span>
   </span>
-  <span class="flex items-center gap-3 px-8 text-body font-medium sm:px-10">
-    <a
-      href={href}
-      aria-describedby={describedBy}
-      class="after:absolute after:inset-0 focus-visible:outline-none"
-    >
-      {cta}
-    </a>
-    <span
-      aria-hidden="true"
-      class:list={[
-        "pointer-events-none flex size-10 flex-none items-center justify-center rounded-full transition-transform group-hover:translate-x-1",
-        navy ? "bg-paper text-ink" : "bg-ink text-paper",
-      ]}
-    >
-      →
-    </span>
-  </span>
-  {/* One height in both cards, with the card's own margin around it, so the card keeps its
-      outline on a white page. */}
   <span
+    data-product-picture
     aria-hidden="true"
-    class="mx-4 mb-4 flex h-94 flex-col overflow-hidden rounded-panel bg-paper text-small text-ink sm:mx-10 sm:mb-10 lg:h-80"
+    class="flex flex-col justify-between gap-2 text-body text-ink"
   >
     <slot />
   </span>

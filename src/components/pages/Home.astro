@@ -27,8 +27,8 @@ import Lines from "../Lines.astro";
 import ProductCard from "../ProductCard.astro";
 import SectionHeader from "../SectionHeader.astro";
 import StoryBlock from "../StoryBlock.astro";
+import BookingsPreview from "../home/BookingsPreview.astro";
 import ChatPreview from "../home/ChatPreview.astro";
-import WeekExample from "../home/WeekExample.astro";
 import VideoCarousel from "../media/VideoCarousel.astro";
 import Plans from "../sections/Plans.astro";
 
@@ -93,9 +93,8 @@ const assistant = copy.products.assistant;
           tone="navy"
           name={t("business")}
           statement={business.statement}
-          cta={business.cta}
         >
-          <WeekExample lang={lang} />
+          <BookingsPreview lang={lang} />
         </ProductCard>
         <ProductCard
           href={links.assistant}
@@ -103,7 +102,6 @@ const assistant = copy.products.assistant;
           name={t("assistant")}
           pill={t("soon")}
           statement={assistant.statement}
-          cta={assistant.cta}
         >
           <ChatPreview lang={lang} />
         </ProductCard>
