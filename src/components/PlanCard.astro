@@ -1,7 +1,8 @@
 ---
 /*
  * A plan (Componentes, "Tarjeta de plan"): a white card with the one shadow on the mist band. The
- * featured plan has the 2 px mint border; Premium is the green card. The price always shows its
+ * featured plan has the 2 px rose border, and the Basic and Plus checks are rose; Premium is the
+ * green card, with mint. The price always shows its
  * total with IVA beside it, and the button is always filled.
  */
 import Button from "./Button.astro";
@@ -50,7 +51,7 @@ const dark = tone === "premium";
   class:list={[
     "flex flex-col gap-4 rounded-card p-8",
     dark ? "bg-green text-paper" : "bg-paper text-ink shadow-card",
-    { "inset-ring-2 inset-ring-mint": tone === "featured" },
+    { "inset-ring-2 inset-ring-rose": tone === "featured" },
   ]}
 >
   <div class="flex min-h-9 flex-wrap items-center justify-between gap-3">
@@ -88,5 +89,10 @@ const dark = tone === "premium";
   >
     {featuresIntro}
   </p>
-  <CheckList items={features} surface={dark ? "dark" : "light"} size="sm" />
+  <CheckList
+    items={features}
+    surface={dark ? "dark" : "light"}
+    accent="rose"
+    size="sm"
+  />
 </article>

@@ -1,10 +1,11 @@
 ---
 /*
- * The mint check of the plan lists and their footnotes. Filled on a light card; outlined on the
+ * The check of the plan lists and their footnotes. Filled on a light surface: rose with a paper
+ * check on the Basic and Plus cards, mint with an ink check elsewhere. Outlined in mint on the
  * green Premium card, where mint is the accent and ink would not show.
  */
 interface Props {
-  tone?: "filled" | "outline";
+  tone?: "filled" | "outline" | "rose";
   size?: "md" | "sm";
 }
 
@@ -16,7 +17,11 @@ const { tone = "filled", size = "md" } = Astro.props;
   class:list={[
     "flex flex-none items-center justify-center rounded-full",
     size === "md" ? "size-5" : "size-4",
-    tone === "filled" ? "bg-mint text-ink" : "border border-mint text-mint",
+    {
+      filled: "bg-mint text-ink",
+      rose: "bg-rose text-paper",
+      outline: "border border-mint text-mint",
+    }[tone],
   ]}
 >
   <svg
