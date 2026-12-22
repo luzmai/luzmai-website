@@ -1,0 +1,105 @@
+---
+/*
+ * The Business card's picture on Home: three days of the admin's agenda, redrawn with the site's
+ * tokens rather than captured, so it is sharp at any size, exists in both languages, and holds no
+ * real person. The people and services are the Business page's example. Always inside an
+ * aria-hidden panel.
+ */
+import { formatDate } from "../../i18n/format";
+import business from "../../i18n/pages/business";
+import type { Lang } from "../../i18n/routing";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+// The block is narrow: it names the customer, not the "with" that follows the dot.
+const bookings = business[lang].agenda.bookings.map(({ service, who }) => ({
+  service,
+  who: who.split(" · ")[0],
+}));
+
+const clock: Intl.DateTimeFormatOptions =
+  lang === "es"
+    ? { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }
+    : { hour: "numeric" };
+const hours = ["09", "10", "11", "12", "13"].map((hour) =>
+  formatDate(new Date(`2025-12-04T${hour}:00:00-06:00`), lang, clock),
+);
+const tones = {
+  mint: "border-mint bg-mint/25",
+  rose: "border-rose bg-rose/15",
+  line: "border-slate-soft bg-line",
+};
+// An hour is 64 px (h-16), so a block's place is its time.
+const days = [
+  {
+    date: "2025-12-03",
+    blocks: [
+      { ...bookings[1], tone: tones.rose, place: "top-2 h-14" },
+      { ...bookings[2], tone: tones.mint, place: "top-24 h-22" },
+    ],
+  },
+  {
+    date: "2025-12-04",
+    today: true,
+    blocks: [
+      { ...bookings[0], tone: tones.mint, place: "top-10 h-14" },
+      { ...bookings[3], tone: tones.line, place: "top-34 h-14" },
+    ],
+  },
+  {
+    date: "2025-12-05",
+    blocks: [{ ...bookings[2], tone: tones.rose, place: "top-18 h-22" }],
+  },
+];
+const weekday = (date: string) =>
+  formatDate(new Date(`${date}T12:00:00-06:00`), lang, { weekday: "short" });
+---
+
+<span class="grid min-w-108 lg:min-w-0 grid-cols-[4rem_repeat(3,minmax(0,1fr))]">
+  <span class="border-b border-line"></span>
+  {days.map((day) => (
+    <span class="flex h-14 items-center gap-2 border-b border-l border-line px-3">
+      <span class="text-slate">{weekday(day.date)}</span>
+      <span
+        class:list={[
+          "font-medium",
+          {
+            "flex size-7 items-center justify-center rounded-full bg-navy text-paper":
+              day.today,
+          },
+        ]}
+      >
+        {Number(day.date.slice(-2))}
+      </span>
+    </span>
+  ))}
+  <span class="flex flex-col">
+    {hours.map((hour) => (
+      <span class="h-16 px-2 pt-2 text-right whitespace-nowrap text-slate-soft">
+        {hour}
+      </span>
+    ))}
+  </span>
+  {days.map((day) => (
+    <span class="relative flex flex-col border-l border-line">
+      {hours.map(() => (
+        <span class="h-16 border-b border-line"></span>
+      ))}
+      {day.blocks.map((block) => (
+        <span
+          class:list={[
+            "absolute inset-x-1 flex flex-col overflow-hidden rounded-tail border-l-3 px-2 py-1",
+            block.tone,
+            block.place,
+          ]}
+        >
+          <span class="truncate font-medium">{block.service}</span>
+          <span class="truncate text-slate">{block.who}</span>
+        </span>
+      ))}
+    </span>
+  ))}
+</span>

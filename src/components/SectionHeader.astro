@@ -1,7 +1,7 @@
 ---
 /*
  * Label, title and lead, always in that order and aligned left (Componentes, "Encabezado de
- * sección").
+ * sección"). Every section of every page opens with it, on a light surface or on navy.
  */
 import Eyebrow from "./Eyebrow.astro";
 
@@ -9,15 +9,29 @@ interface Props {
   eyebrow: string;
   title: string;
   lead?: string;
+  surface?: "light" | "dark";
   /** The title's heading level; a page's first header is its h1. */
   as?: "h1" | "h2";
 }
 
-const { eyebrow, title, lead, as: Heading = "h2" } = Astro.props;
+const {
+  eyebrow,
+  title,
+  lead,
+  surface = "light",
+  as: Heading = "h2",
+} = Astro.props;
+const dark = surface === "dark";
 ---
 
 <div class="flex max-w-text flex-col gap-4">
-  <Eyebrow>{eyebrow}</Eyebrow>
-  <Heading class="text-title text-ink">{title}</Heading>
-  {lead && <p class="text-lead text-slate">{lead}</p>}
+  <Eyebrow surface={surface}>{eyebrow}</Eyebrow>
+  <Heading
+    class:list={["text-title text-balance", dark ? "text-paper" : "text-ink"]}
+  >
+    {title}
+  </Heading>
+  {lead && (
+    <p class:list={["text-lead", dark ? "text-mist" : "text-slate"]}>{lead}</p>
+  )}
 </div>

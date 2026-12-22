@@ -52,29 +52,11 @@ const es = {
       statement:
         "Su agenda, sus servicios, sus clientes y su equipo, en un solo lugar.",
       cta: "Conocer Luzmai Business",
-      today: "Citas de hoy",
-      confirmed: "Confirmado",
-      pending: "Pendiente",
-      services: ["Corte de cabello", "Manicura"],
     },
     assistant: {
       statement:
         "Un asistente con inteligencia artificial que conoce su negocio.",
       cta: "Conocer Luzmai Assistant",
-      rows: [
-        {
-          title: "Para sus clientes",
-          text: "Los atiende por WhatsApp, agenda y cambia sus citas.",
-        },
-        {
-          title: "Para usted",
-          text: "Le responde sobre su agenda, sus servicios y sus números.",
-        },
-        {
-          title: "Para su equipo",
-          text: "Dentro de Luzmai Business: crea servicios y enseña a usarlo.",
-        },
-      ],
     },
   },
   story: {
@@ -110,28 +92,10 @@ const en: typeof es = {
       statement:
         "Your schedule, your services, your customers, and your team, in one place.",
       cta: "Learn about Luzmai Business",
-      today: "Today's bookings",
-      confirmed: "Confirmed",
-      pending: "Pending",
-      services: ["Haircut", "Manicure"],
     },
     assistant: {
       statement: "An AI assistant that will know your business.",
       cta: "Learn about Luzmai Assistant",
-      rows: [
-        {
-          title: "For your customers",
-          text: "Will attend to them on WhatsApp, and book and change their bookings.",
-        },
-        {
-          title: "For you",
-          text: "Will answer you about your schedule, your services, and your numbers.",
-        },
-        {
-          title: "For your team",
-          text: "Inside Luzmai Business: will create services and teach how to use it.",
-        },
-      ],
     },
   },
   story: {

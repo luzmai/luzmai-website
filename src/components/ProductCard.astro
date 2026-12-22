@@ -1,7 +1,7 @@
 ---
 /*
- * A product, as one link: its name, what it is, an illustration on a white panel (the default
- * slot), and the call to open its page. Luzmai Business is navy; Luzmai Assistant is rose.
+ * A product, as one link: its name, what it is, the call to open its page, and a picture of the
+ * product (the default slot) on a white panel, hidden from assistive technology. Luzmai Business is navy; Luzmai Assistant is rose.
  *
  * The call is the link, and its ::after covers the card, so the whole card is one target and one
  * focus stop (the "block link" pattern). Its name is the words it shows, as WCAG 2.5.3 asks; the
@@ -11,7 +11,7 @@
  * ::after, and a click on it must still reach the link.
  *
  * From lg, two cards side by side in a grid share its rows (subgrid): the name and what it is, the
- * panel, and the call each start on one line in both cards, however many lines either text takes.
+ * call, and the picture each start on one line in both cards, however many lines either text takes.
  * The name's row is as tall as the pill, so the text under it starts at the same height with or
  * without one.
  */
@@ -25,19 +25,9 @@ interface Props {
   pill?: string;
   statement: string;
   cta: string;
-  /** Hides the illustration from assistive technology when it only pictures the product. */
-  decorative?: boolean;
 }
 
-const {
-  href,
-  tone,
-  name,
-  pill,
-  statement,
-  cta,
-  decorative = false,
-} = Astro.props;
+const { href, tone, name, pill, statement, cta } = Astro.props;
 
 const navy = tone === "navy";
 const id = `product-${href.replace(/\W+/g, "")}`;
@@ -48,34 +38,29 @@ const describedBy = pill ? `${id}-pill ${id}-statement` : `${id}-statement`;
   data-product-card
   data-surface={navy ? "dark" : undefined}
   class:list={[
-    "group relative flex min-h-130 flex-col justify-between gap-8 overflow-hidden rounded-media p-8 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-navy sm:p-10 lg:row-span-3 lg:grid lg:min-h-0 lg:grid-rows-subgrid lg:justify-normal",
+    "group relative flex flex-col gap-8 overflow-hidden rounded-media pt-8 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-navy sm:pt-10 lg:row-span-3 lg:grid lg:grid-rows-subgrid",
     navy ? "bg-navy text-paper" : "bg-rose text-ink",
   ]}
 >
-  <span class="flex flex-col gap-4">
+  <span class="flex flex-col gap-3 px-8 sm:px-10">
     <span data-product-name class="flex min-h-8 flex-wrap items-center gap-3">
-      <span class:list={["text-label uppercase", { "text-mint": navy }]}>
-        {name}
-      </span>
+      <span class="text-subtitle">{name}</span>
       {pill && (
         <span id={`${id}-pill`} class="flex">
-          <Pill tone="ink" caps>
+          <Pill tone="ink" caps size="sm">
             {pill}
           </Pill>
         </span>
       )}
     </span>
-    <span id={`${id}-statement`} class="text-subtitle font-light text-balance">
+    <span
+      id={`${id}-statement`}
+      class:list={["max-w-md text-lead text-balance", { "text-mist": navy }]}
+    >
       {statement}
     </span>
   </span>
-  <span
-    class="flex flex-col overflow-hidden rounded-panel bg-paper text-small text-ink lg:self-start"
-    aria-hidden={decorative ? "true" : undefined}
-  >
-    <slot />
-  </span>
-  <span class="flex items-center justify-between gap-4 text-body font-medium">
+  <span class="flex items-center gap-3 px-8 text-body font-medium sm:px-10">
     <a
       href={href}
       aria-describedby={describedBy}
@@ -86,11 +71,19 @@ const describedBy = pill ? `${id}-pill ${id}-statement` : `${id}-statement`;
     <span
       aria-hidden="true"
       class:list={[
-        "pointer-events-none flex size-12 flex-none items-center justify-center rounded-full transition-transform group-hover:translate-x-1",
+        "pointer-events-none flex size-10 flex-none items-center justify-center rounded-full transition-transform group-hover:translate-x-1",
         navy ? "bg-paper text-ink" : "bg-ink text-paper",
       ]}
     >
       →
     </span>
+  </span>
+  {/* One height in both cards, with the card's own margin around it, so the card keeps its
+      outline on a white page. */}
+  <span
+    aria-hidden="true"
+    class="mx-4 mb-4 flex h-94 flex-col overflow-hidden rounded-panel bg-paper text-small text-ink sm:mx-10 sm:mb-10 lg:h-80"
+  >
+    <slot />
   </span>
 </div>

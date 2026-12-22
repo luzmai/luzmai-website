@@ -27,28 +27,34 @@ const links = localizedLinks(lang);
   description={copy.meta.description}
   image="about"
 >
-  <section class="px-gutter pt-16 pb-section">
-    <div class="mx-auto flex max-w-page flex-col gap-6">
-      <Eyebrow>{copy.eyebrow}</Eyebrow>
-      <h1 class="max-w-5xl text-display-xl">{copy.heading}</h1>
-      <p class="max-w-xl text-lead text-slate">{copy.lead}</p>
-    </div>
-  </section>
-
-  <section class="px-gutter pb-section">
-    <div class="mx-auto grid max-w-page items-end gap-12 lg:grid-cols-2 lg:gap-x-20">
+  {/* Text and picture side by side, as the opening of the other pages. */}
+  <section class="px-gutter pt-8 pb-section">
+    <div class="mx-auto grid max-w-page items-center gap-12 lg:grid-cols-11 lg:gap-x-16">
+      <div class="flex min-w-0 flex-col gap-6 lg:col-span-5">
+        <Eyebrow>{copy.eyebrow}</Eyebrow>
+        <h1 class="text-display text-slate">{copy.heading}</h1>
+        <p class="text-lead text-slate">{copy.lead}</p>
+      </div>
       {/* The page's largest paint on a phone and on a wide screen, so it loads first. */}
       <Picture
         src={luzMaria}
         alt={copy.founder.photoAlt}
         formats={["avif", "webp"]}
         widths={[320, 480, 640, 800]}
-        sizes="(min-width: 1264px) 560px, (min-width: 1024px) calc((100vw - 9rem) / 2), calc(100vw - 4rem)"
+        sizes="(min-width: 1264px) 625px, (min-width: 1024px) calc((100vw - 8rem) * 6 / 11), calc(100vw - 4rem)"
         priority
-        class="aspect-4/5 max-h-160 w-full rounded-media object-cover object-[50%_30%]"
+        pictureAttributes={{ class: "lg:col-span-6" }}
+        class="aspect-4/5 max-h-150 w-full rounded-media object-cover object-[50%_6%]"
       />
-      <div class="flex flex-col gap-6">
-        <p class="text-statement text-ink">{copy.founder.statement}</p>
+    </div>
+  </section>
+
+  <section class="px-gutter pb-section">
+    <div class="mx-auto grid max-w-page gap-6 border-t border-line pt-12 lg:grid-cols-11 lg:gap-x-16">
+      <p class="text-statement text-ink lg:col-span-5">
+        {copy.founder.statement}
+      </p>
+      <div class="flex flex-col gap-6 lg:col-span-6">
         <p class="text-lead text-slate">{copy.founder.body}</p>
         <p class="text-body font-medium text-ink">{copy.founder.signature}</p>
       </div>
@@ -56,21 +62,26 @@ const links = localizedLinks(lang);
   </section>
 
   <section aria-labelledby="story-heading" class="bg-mist px-gutter py-section">
-    <div class="mx-auto flex max-w-text flex-col gap-16">
-      <h2 id="story-heading" class="text-title text-ink">
+    <div class="mx-auto grid max-w-page gap-12 lg:grid-cols-11 lg:gap-x-16">
+      <h2
+        id="story-heading"
+        class="text-title text-balance text-ink lg:sticky lg:top-28 lg:col-span-5 lg:self-start"
+      >
         {copy.story.heading}
       </h2>
-      {copy.story.chapters.map((chapter, index) => (
-        <article class="flex flex-col gap-4">
-          <h3 class="flex items-center gap-3">
-            <span class="text-small font-medium text-slate">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <span class="text-label text-ink uppercase">{chapter.title}</span>
-          </h3>
-          <p class="text-lead text-ink">{chapter.text}</p>
-        </article>
-      ))}
+      <div class="flex max-w-text flex-col gap-12 lg:col-span-6">
+        {copy.story.chapters.map((chapter, index) => (
+          <article class="flex flex-col gap-4">
+            <h3 class="flex items-center gap-3">
+              <span class="text-small font-medium text-slate">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span class="text-label text-ink uppercase">{chapter.title}</span>
+            </h3>
+            <p class="text-lead text-ink">{chapter.text}</p>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -99,23 +110,23 @@ const links = localizedLinks(lang);
         ></circle>
         <circle cx="64" cy="12" r="10" fill="currentColor"></circle>
       </svg>
-      <blockquote class="max-w-5xl text-display">{copy.quote.text}</blockquote>
-      {/* Smaller and quieter on a phone, so the quote leads: paper at 70 % on navy is 8.2:1. */}
-      <p class="max-w-text text-body text-paper/70 lg:text-lead">
-        {copy.quote.body}
-      </p>
+      <blockquote class="max-w-text text-title text-balance">
+        {copy.quote.text}
+      </blockquote>
+      {/* Quieter, so the quote leads: paper at 70 % on navy is 8.2:1. */}
+      <p class="max-w-text text-lead text-paper/70">{copy.quote.body}</p>
     </div>
   </section>
 
   <section aria-labelledby="closing-heading" class="px-gutter py-section">
-    <div class="mx-auto flex max-w-page flex-col items-center justify-center gap-12 lg:flex-row lg:gap-20">
+    <div class="mx-auto grid max-w-page items-center gap-12 lg:grid-cols-2 lg:gap-x-20">
       <Video
         webm={webm}
         mp4={mp4}
         poster={{ avif, jpg }}
         pauseLabel={copy.closing.pauseVideo}
         playLabel={copy.closing.playVideo}
-        class="aspect-16/11 w-full max-w-120 rounded-media bg-mist"
+        class="aspect-16/11 w-full rounded-media bg-mist"
       />
       <div class="flex w-full max-w-120 flex-col items-start gap-4">
         <h2 id="closing-heading" class="text-title text-ink">

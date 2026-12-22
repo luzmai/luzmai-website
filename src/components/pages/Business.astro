@@ -79,13 +79,11 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
 
   <section class="px-gutter">
     <div class="mx-auto grid max-w-page gap-12 pb-section lg:grid-cols-2 lg:gap-20">
-      <div class="flex min-w-0 flex-col gap-6">
-        <Eyebrow>{copy.problem.eyebrow}</Eyebrow>
-        <h2 class="text-title text-ink">{copy.problem.title}</h2>
-        <p class="text-lead text-slate">
-          {copy.problem.where} {copy.problem.body}
-        </p>
-      </div>
+      <SectionHeader
+        eyebrow={copy.problem.eyebrow}
+        title={copy.problem.title}
+        lead={`${copy.problem.where} ${copy.problem.body}`}
+      />
       <div class="flex min-w-0 flex-col justify-end">
         <ol data-cases>
           {copy.problem.cases.map((item, index) => (
@@ -155,11 +153,12 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
 
   <section class="bg-navy px-gutter text-paper" data-surface="dark">
     <div class="mx-auto flex max-w-page flex-col gap-12 py-section">
-      <div class="flex max-w-text min-w-0 flex-col gap-6">
-        <Eyebrow surface="dark">{copy.chat.eyebrow}</Eyebrow>
-        <h2 class="text-title">{copy.chat.title}</h2>
-        <p class="text-lead text-mist">{copy.chat.body}</p>
-      </div>
+      <SectionHeader
+        surface="dark"
+        eyebrow={copy.chat.eyebrow}
+        title={copy.chat.title}
+        lead={copy.chat.body}
+      />
       <div class="grid gap-12 lg:grid-cols-12 lg:gap-20">
         <div class="min-w-0 lg:col-span-7">
           <ChatExample lang={lang} />
