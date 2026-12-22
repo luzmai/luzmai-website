@@ -34,7 +34,7 @@ The page SHALL hold, in this order: the hero (label, one `h1`, lead) beside the 
 
 - **WHEN** the page is shown at 1440 and at 390 CSS px
 - **THEN** at 1440 the photo is beside the `h1` and the video beside the closing text, as in the artboard
-- **AND** at 390 each pair stacks, the image first
+- **AND** at 390 each pair stacks: the hero's text before its photo, the closing's video before its text
 - **AND** at 320 nothing scrolls sideways
 
 ### Requirement: FR-3 The copy is the artboard's, in Spanish and English

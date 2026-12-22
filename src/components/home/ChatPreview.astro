@@ -32,7 +32,8 @@ const copy = assistant[lang].conversation;
   <span class="max-w-4/5 self-start rounded-bubble rounded-bl-tail bg-mist px-4 py-3">
     {copy.choice}
   </span>
-  <span class="flex self-end rounded-bubble rounded-br-tail bg-navy p-4">
+  {/* Where the messages wrap onto more lines, the panel's edge would cut this last bubble. */}
+  <span class="flex self-end rounded-bubble rounded-br-tail bg-navy p-4 max-[22.5rem]:hidden lg:max-[68.75rem]:hidden">
     <TypingDots />
   </span>
 </span>
