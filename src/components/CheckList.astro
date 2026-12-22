@@ -1,17 +1,15 @@
 ---
-/* What a plan includes, one line per item, each with a check. */
+/* What a plan includes, one line per item, each with the mint check. */
 import CheckMark from "./CheckMark.astro";
 
 interface Props {
   items: string[];
   surface?: "light" | "dark";
-  /** The filled check's color on a light surface: rose on the Basic and Plus cards. */
-  accent?: "mint" | "rose";
   /** "sm" is 14 px, on the plan cards. */
   size?: "md" | "sm";
 }
 
-const { items, surface = "light", accent = "mint", size = "md" } = Astro.props;
+const { items, surface = "light", size = "md" } = Astro.props;
 ---
 
 <ul
@@ -23,15 +21,7 @@ const { items, surface = "light", accent = "mint", size = "md" } = Astro.props;
   {items.map((item) => (
     <li class="flex gap-2">
       <span class="flex h-lh items-center">
-        <CheckMark
-          tone={
-            surface === "dark"
-              ? "outline"
-              : accent === "rose"
-                ? "rose"
-                : "filled"
-          }
-        />
+        <CheckMark tone={surface === "light" ? "filled" : "outline"} />
       </span>
       <span>{item}</span>
     </li>

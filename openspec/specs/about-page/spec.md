@@ -23,7 +23,7 @@ The site SHALL serve the about page at `/about` in Spanish and at `/en/about` in
 
 ### Requirement: FR-2 The sections follow the artboard
 
-The page SHALL hold, in this order: the hero (label, one `h1`, lead); the photo of Luz María beside the founder's paragraph and signature; the band with the title "La historia de Luz María" and four chapters, each with its number, title and text; the navy quote with the three dots; and the closing with the video on one side and the heading, paragraph and button on the other.
+The page SHALL hold, in this order: the hero (label, one `h1`, lead) beside the photo of Luz María; the founder's statement, paragraph and signature; the band with the title "La historia de Luz María" and four chapters, each with its number, title and text; the navy quote with the three dots; and the closing with the video on one side and the heading, paragraph and button on the other.
 
 #### Scenario: AC-3 Structure
 
@@ -33,7 +33,7 @@ The page SHALL hold, in this order: the hero (label, one `h1`, lead); the photo 
 #### Scenario: AC-4 Layout at a wide and a narrow width
 
 - **WHEN** the page is shown at 1440 and at 390 CSS px
-- **THEN** at 1440 the photo is beside the founder's text and the video beside the closing text, as in the artboard
+- **THEN** at 1440 the photo is beside the `h1` and the video beside the closing text, as in the artboard
 - **AND** at 390 each pair stacks, the image first
 - **AND** at 320 nothing scrolls sideways
 

@@ -24,7 +24,7 @@ a{color:#12161C}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 @keyframes lgw{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes lgd{0%{opacity:0;transform:translateY(6px)}35%{opacity:1;transform:translateY(-3px)}60%{transform:translateY(0)}80%{transform:translateY(-1.5px)}100%{opacity:1;transform:none}}.lg-w{animation:lgw .7s cubic-bezier(.2,.7,.2,1) both}.lg-d{transform-box:fill-box;transform-origin:50% 100%;animation:lgd .5s ease-out both}.lg-d1{animation-delay:.3s}.lg-d2{animation-delay:.4s}.lg-d3{animation-delay:.5s}@media (prefers-reduced-motion: reduce){.lg-w,.lg-d,.td{animation:none}}
 @keyframes td{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}.td{animation:td 1.4s ease-in-out 3}.td2{animation-delay:.16s}.td3{animation-delay:.32s}@media (prefers-reduced-motion: reduce){.td{animation:none}}
-@media (max-width: 1023px){.g2,.g3,.gh,.gc{grid-template-columns:1fr !important}.gh>*,.gc>*{grid-column:auto !important}.cl{flex-direction:column !important}}
+@media (max-width: 1023px){.g2,.g3,.gh,.gc{grid-template-columns:1fr !important}.gh>*,.gc>*{grid-column:auto !important}.cl{grid-template-columns:1fr !important}}
 </style>
 </helmet>
 <div style="width: 100%; color: #12161C">
@@ -61,7 +61,7 @@ a{color:#12161C}
 <div style="grid-column: span 5; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.5; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #50617A"><span>Luzmai Assistant <span style="margin-left: 4px; display: inline-flex; vertical-align: middle"><span style="display: inline-flex; flex: none; align-items: center; padding: 4px 12px; border-radius: 9999px; background: #75DCCB; color: #12161C; font-size: 13px; line-height: 1.5; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">Próximamente</span></span></span></p>
 <h1 style="margin: 0; font-size: clamp(40px, 4.4vw, 64px); line-height: 1.03; font-weight: 300; letter-spacing: -0.025em; color: #50617A">Un asistente con inteligencia artificial que conoce su negocio.</h1>
-<p style="margin: 0; max-width: 576px; font-size: 20px; line-height: 1.45; font-weight: 300; color: #50617A">Trabaja con la misma agenda, los mismos servicios y los mismos clientes de Luzmai Business. Atiende a sus clientes, le responde a usted y acompaña a su equipo.</p>
+<p style="margin: 0; max-width: 576px; font-size: 18px; line-height: 1.55; font-weight: 400; color: #50617A">Trabaja con la misma agenda, los mismos servicios y los mismos clientes de Luzmai Business. Atiende a sus clientes, le responde a usted y acompaña a su equipo.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
 <a class="b1" href="https://app.luzmai.com" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; box-sizing: border-box; border-radius: 12px; background: #12161C; color: #FDFEFE; font-size: 16px; line-height: 1.5; font-weight: 400; font-weight: 500; text-decoration: none">Probar Luzmai Business</a>
 <p style="margin: 0; font-size: 14px; line-height: 1.45; font-weight: 400; color: #64748D">Su agenda puede empezar hoy.</p>
@@ -90,13 +90,13 @@ a{color:#12161C}
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
 <div style="max-width: 760px; display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.5; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #50617A"><span>Tres formas de ayudar</span></p>
-<h2 style="margin: 0; font-size: clamp(34px, 4vw, 52px); line-height: 1.05; font-weight: 300; letter-spacing: -0.02em; color: #12161C">Para sus clientes, para usted y para su equipo.</h2>
+<h2 style="margin: 0; text-wrap: balance; font-size: clamp(30px, 2.8vw, 40px); line-height: 1.1; font-weight: 300; letter-spacing: -0.02em; color: #12161C">Para sus clientes, para usted y para su equipo.</h2>
 </div>
 <div class="g3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
 <sc-for list="{{ faces }}" as="f" hint-placeholder-count="3">
 <div style="min-width: 0; border-radius: 24px; padding: 32px; background: #FDFEFE; box-shadow: 0 2px 5px -1px rgba(14, 38, 52, 0.14), 0 1px 3px -1px rgba(18, 22, 28, 0.16); display: flex; flex-direction: column; gap: 16px">
 <svg aria-hidden="true" width="34" height="10" viewBox="0 0 34 10" style="flex: none"><circle cx="5" cy="5" r="4" fill="#DC7586" fill-opacity="{{ f.o1 }}"></circle><circle cx="17" cy="5" r="4" fill="#DC7586" fill-opacity="{{ f.o2 }}"></circle><circle cx="29" cy="5" r="4" fill="#DC7586" fill-opacity="{{ f.o3 }}"></circle></svg>
-<h3 style="margin: 0; font-size: 26px; line-height: 1.12; font-weight: 400">{{ f.title }}</h3>
+<h3 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 400">{{ f.title }}</h3>
 <p style="margin: 0; min-height: 72px; font-size: 16px; line-height: 1.5; font-weight: 400; color: #50617A">{{ f.text }}</p>
 <div style="padding-top: 16px; border-top: 1px solid #E4F1FA">
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.5; font-weight: 400">
@@ -111,14 +111,14 @@ a{color:#12161C}
 
 <section style="background: #0E2634; color: #FDFEFE; padding: 128px 32px">
 <div class="gc" style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; gap: 48px 80px">
-<div style="grid-column: span 7; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div style="grid-column: span 7; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.5; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #75DCCB"><span>Una sola agenda</span></p>
-<h2 style="margin: 0; font-size: clamp(34px, 4vw, 52px); line-height: 1.05; font-weight: 300; letter-spacing: -0.02em">Lo que agenda el asistente, lo ve su equipo.</h2>
-<p style="margin: 0; font-size: 20px; line-height: 1.45; font-weight: 300; color: #F2F9FD">Luzmai Assistant usa la misma agenda, los mismos servicios y los mismos clientes de Luzmai Business. Una cita es la misma, la cree su equipo, su herramienta de chat o el asistente.</p>
+<h2 style="margin: 0; text-wrap: balance; font-size: clamp(30px, 2.8vw, 40px); line-height: 1.1; font-weight: 300; letter-spacing: -0.02em">Lo que agenda el asistente, lo ve su equipo.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; font-weight: 400; color: #F2F9FD">Luzmai Assistant usa la misma agenda, los mismos servicios y los mismos clientes de Luzmai Business. Una cita es la misma, la cree su equipo, su herramienta de chat o el asistente.</p>
 </div>
 <div style="grid-column: span 5; min-width: 0; border-radius: 24px; border: 1px solid rgba(253, 254, 254, 0.16); padding: 40px; display: flex; flex-direction: column; gap: 24px">
 <p style="margin: 0; font-size: 13px; line-height: 1.5; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #F2F9FD">Cómo se comporta</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 24px; font-size: 20px; line-height: 1.45; font-weight: 300">
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 24px; font-size: 18px; line-height: 1.55; font-weight: 400">
 <sc-for list="{{ manners }}" as="m" hint-placeholder-count="3">
 <li style="display: flex; align-items: baseline; gap: 12px"><span aria-hidden="true" style="width: 10px; height: 10px; flex: none; border-radius: 9999px; background: #75DCCB; transform: translateY(-2px)"></span><span>{{ m }}</span></li>
 </sc-for>
@@ -131,12 +131,12 @@ a{color:#12161C}
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
 <div style="max-width: 760px; display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.5; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #50617A"><span>Después</span></p>
-<h2 style="margin: 0; font-size: clamp(34px, 4vw, 52px); line-height: 1.05; font-weight: 300; letter-spacing: -0.02em; color: #12161C">Lo que viene después.</h2>
+<h2 style="margin: 0; text-wrap: balance; font-size: clamp(30px, 2.8vw, 40px); line-height: 1.1; font-weight: 300; letter-spacing: -0.02em; color: #12161C">Lo que viene después.</h2>
 </div>
 <div class="g2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px">
 <sc-for list="{{ later }}" as="l" hint-placeholder-count="2">
 <div style="min-width: 0; padding: 32px 0; border-top: 1px solid #E4F1FA; display: flex; flex-direction: column; gap: 8px">
-<h3 style="margin: 0; font-size: 26px; line-height: 1.12; font-weight: 400">{{ l.title }}</h3>
+<h3 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 400">{{ l.title }}</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.5; font-weight: 400; color: #50617A">{{ l.text }}</p>
 </div>
 </sc-for>
@@ -145,12 +145,12 @@ a{color:#12161C}
 </section>
 
 <section aria-labelledby="closing-heading" style="padding: 128px 32px">
-<div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px">
-<div class="cl" style="display: flex; justify-content: center; align-items: center; gap: 48px 80px">
-<img src="/_blob/e399871d4b1b1ba98e9abd132c561eae" alt="" style="flex: 0 1 480px; min-width: 0; width: 100%; aspect-ratio: 16 / 11; border-radius: 32px; object-fit: cover; display: block; background: #F2F9FD">
-<div style="flex: 0 1 480px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 16px">
-<h2 id="closing-heading" style="margin: 0; font-size: clamp(34px, 4vw, 52px); line-height: 1.05; font-weight: 300; letter-spacing: -0.02em">Empiece hoy con Luzmai Business.</h2>
-<p style="margin: 0; font-size: 20px; line-height: 1.45; font-weight: 300; color: #50617A">Su agenda, sus servicios y sus clientes pueden estar en Luzmai desde hoy. Luzmai Assistant trabajará con lo que usted ya tiene.</p>
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px">
+<div class="cl" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 48px 80px">
+<img src="/_blob/e399871d4b1b1ba98e9abd132c561eae" alt="" style="min-width: 0; width: 100%; aspect-ratio: 16 / 11; border-radius: 32px; object-fit: cover; display: block; background: #F2F9FD">
+<div style="max-width: 480px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 16px">
+<h2 id="closing-heading" style="margin: 0; text-wrap: balance; font-size: clamp(30px, 2.8vw, 40px); line-height: 1.1; font-weight: 300; letter-spacing: -0.02em">Empiece hoy con Luzmai Business.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; font-weight: 400; color: #50617A">Su agenda, sus servicios y sus clientes pueden estar en Luzmai desde hoy. Luzmai Assistant trabajará con lo que usted ya tiene.</p>
 <div style="padding-top: 16px"><a class="b1" href="https://app.luzmai.com" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; box-sizing: border-box; border-radius: 12px; background: #12161C; color: #FDFEFE; font-size: 16px; line-height: 1.5; font-weight: 400; font-weight: 500; text-decoration: none">Probar Luzmai</a></div>
 </div>
 </div>
@@ -184,7 +184,7 @@ a{color:#12161C}
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3605}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3617}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
