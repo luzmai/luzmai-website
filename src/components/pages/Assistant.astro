@@ -124,10 +124,13 @@ const links = localizedLinks(lang);
 
   <section class="bg-navy px-gutter py-section text-paper" data-surface="dark">
     <div class="mx-auto grid max-w-page items-center gap-12 lg:grid-cols-12 lg:gap-x-20">
-      <div class="flex flex-col gap-6 lg:col-span-7">
-        <Eyebrow surface="dark">{copy.agenda.eyebrow}</Eyebrow>
-        <h2 class="text-title">{copy.agenda.title}</h2>
-        <p class="text-lead text-mist">{copy.agenda.body}</p>
+      <div class="lg:col-span-7">
+        <SectionHeader
+          surface="dark"
+          eyebrow={copy.agenda.eyebrow}
+          title={copy.agenda.title}
+          lead={copy.agenda.body}
+        />
       </div>
       <div class="flex flex-col gap-6 rounded-card border border-paper/16 p-8 sm:p-10 lg:col-span-5">
         <p class="text-label text-mist uppercase">{copy.agenda.mannersTitle}</p>
@@ -161,20 +164,20 @@ const links = localizedLinks(lang);
   </section>
 
   <section aria-labelledby="closing-heading" class="px-gutter py-section">
-    <div class="mx-auto flex max-w-260 flex-col gap-16">
-      <div class="flex flex-col items-center justify-center gap-12 lg:flex-row lg:gap-20">
-        {/* Decorative, in the box of the about page's closing video: 480 px wide at most. */}
+    <div class="mx-auto flex max-w-page flex-col gap-16">
+      <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-x-20">
+        {/* Decorative, in the box of the about page's closing video. */}
         <Picture
           src={closingPhoto}
           alt=""
           formats={["avif", "webp"]}
-          widths={[320, 480, 640, 960]}
-          sizes="(min-width: 544px) 480px, calc(100vw - 4rem)"
+          widths={[320, 480, 640, 960, 1120]}
+          sizes="(min-width: 1264px) 560px, (min-width: 1024px) calc((100vw - 9rem) / 2), calc(100vw - 4rem)"
           width={960}
           height={660}
           loading="lazy"
-          pictureAttributes={{ class: "w-full max-w-120" }}
-          class="aspect-16/11 w-full max-w-120 rounded-media object-cover"
+          pictureAttributes={{ class: "w-full" }}
+          class="aspect-16/11 w-full rounded-media object-cover"
         />
         <div class="flex w-full max-w-120 flex-col items-start gap-4">
           <h2 id="closing-heading" class="text-title text-ink">

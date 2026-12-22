@@ -14,6 +14,8 @@ import PlanFootnotes from "../components/PlanFootnotes.astro";
 import ProductCard from "../components/ProductCard.astro";
 import SectionHeader from "../components/SectionHeader.astro";
 import StoryBlock from "../components/StoryBlock.astro";
+import ChatPreview from "../components/home/ChatPreview.astro";
+import WeekExample from "../components/home/WeekExample.astro";
 import { formatPrice } from "../i18n/format";
 import type { Lang } from "../i18n/routing";
 import { localizedLinks } from "../i18n/ui";
@@ -47,32 +49,12 @@ const copy = {
     statement:
       "Su agenda, sus servicios, sus clientes y su equipo, en un solo lugar.",
     cta: "Conocer Luzmai Business",
-    today: "Citas de hoy",
-    date: "jue, 4 dic",
-    rows: [
-      { time: "09:00", service: "Corte de cabello", state: "confirmed" },
-      { time: "10:30", service: "Manicura", state: "pending" },
-    ],
   },
   assistant: {
     name: "Luzmai Assistant",
     statement:
       "Un asistente con inteligencia artificial que conoce su negocio.",
     cta: "Conocer Luzmai Assistant",
-    rows: [
-      {
-        title: "Para sus clientes",
-        text: "Los atiende por WhatsApp, agenda y cambia sus citas.",
-      },
-      {
-        title: "Para usted",
-        text: "Le responde sobre su agenda, sus servicios y sus números.",
-      },
-      {
-        title: "Para su equipo",
-        text: "Dentro de Luzmai Business: crea servicios y enseña a usarlo.",
-      },
-    ],
   },
   perMonth: "+ IVA al mes",
   withTax: (value: number) => `${usd(value)} con IVA`,
@@ -242,7 +224,7 @@ const propsClass = "text-small text-slate";
         </h2>
         <div class="grid gap-6 lg:grid-cols-2">
           <div class="rounded-panel border border-line p-8">
-            <CheckList items={copy.basic.features} accent="rose" size="sm" />
+            <CheckList items={copy.basic.features} size="sm" />
           </div>
           <div
             data-surface="dark"
@@ -264,31 +246,8 @@ const propsClass = "text-small text-slate";
             name={copy.business.name}
             statement={copy.business.statement}
             cta={copy.business.cta}
-            decorative
           >
-            <span class="flex justify-between border-b border-line px-4 py-3">
-              <span>{copy.business.today}</span>
-              <span class="text-slate-soft">{copy.business.date}</span>
-            </span>
-            {copy.business.rows.map((row, index) => (
-              <span
-                class:list={[
-                  "flex items-center gap-4 px-4 py-3",
-                  {
-                    "border-b border-line":
-                      index < copy.business.rows.length - 1,
-                  },
-                ]}
-              >
-                <span class="w-11 font-medium">{row.time}</span>
-                <span class="flex-1">{row.service}</span>
-                {row.state === "confirmed" ? (
-                  <Pill>{copy.confirmed}</Pill>
-                ) : (
-                  <Pill tone="line">{copy.pending}</Pill>
-                )}
-              </span>
-            ))}
+            <WeekExample lang={lang} />
           </ProductCard>
           <ProductCard
             href={links.assistant}
@@ -298,20 +257,7 @@ const propsClass = "text-small text-slate";
             statement={copy.assistant.statement}
             cta={copy.assistant.cta}
           >
-            {copy.assistant.rows.map((row, index) => (
-              <span
-                class:list={[
-                  "flex flex-col gap-0.5 px-4 py-3",
-                  {
-                    "border-b border-line":
-                      index < copy.assistant.rows.length - 1,
-                  },
-                ]}
-              >
-                <span class="font-medium">{row.title}</span>
-                <span class="text-slate">{row.text}</span>
-              </span>
-            ))}
+            <ChatPreview lang={lang} />
           </ProductCard>
         </div>
       </section>

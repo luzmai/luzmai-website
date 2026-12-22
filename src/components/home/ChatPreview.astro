@@ -1,0 +1,39 @@
+---
+/*
+ * The Assistant card's picture on Home: the start of the example conversation of the Assistant
+ * page, in its words and its chat card. Always inside an aria-hidden panel.
+ */
+import assistant from "../../i18n/pages/assistant";
+import type { Lang } from "../../i18n/routing";
+import TypingDots from "../assistant/TypingDots.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = assistant[lang].conversation;
+---
+
+<span class="flex h-14 flex-none items-center gap-3 border-b border-line px-5">
+  <span class="flex size-8 flex-none items-center justify-center rounded-full bg-navy text-small font-medium text-paper">
+    {copy.initials}
+  </span>
+  <span class="flex-none font-medium">{copy.business}</span>
+  <span class="truncate text-slate-soft">{copy.role}</span>
+</span>
+<span class="flex flex-col gap-2 p-5">
+  <span class="max-w-4/5 self-start rounded-bubble rounded-bl-tail bg-mist px-4 py-3">
+    {copy.question}
+  </span>
+  <span class="max-w-4/5 self-end rounded-bubble rounded-br-tail bg-navy px-4 py-3 text-paper">
+    {copy.answer}
+  </span>
+  <span class="max-w-4/5 self-start rounded-bubble rounded-bl-tail bg-mist px-4 py-3">
+    {copy.choice}
+  </span>
+  {/* Where the messages wrap onto more lines, the panel's edge would cut this last bubble. */}
+  <span class="flex self-end rounded-bubble rounded-br-tail bg-navy p-4 max-[22.5rem]:hidden lg:max-[68.75rem]:hidden">
+    <TypingDots />
+  </span>
+</span>

@@ -69,7 +69,7 @@ The carousel SHALL show the three hero videos, one at a time, crossfading to the
 
 ### Requirement: FR-4 Products
 
-The products section SHALL show two product cards, each a single link: Luzmai Business (navy) to the Business page and Luzmai Assistant (rose, with the "Próximamente" / "Soon" pill) to the Assistant page. The arrow moves on hover.
+The products section SHALL show two product cards, each a single link: Luzmai Business (navy) to the Business page and Luzmai Assistant (rose, with the "Próximamente" / "Soon" pill) to the Assistant page. Each card holds the product's name, its statement, its call, and a picture of the product drawn with the site's tokens (three days of the schedule; the start of a conversation), in the page's language, with invented people, and hidden from assistive technology. The arrow moves on hover.
 
 #### Scenario: AC-10 Product links
 

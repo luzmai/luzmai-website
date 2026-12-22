@@ -4,9 +4,9 @@ import { describe, expect, it } from "vitest";
 import { dist, readDist } from "./dist";
 
 /*
- * The two product cards of Home say what each product is at the subtitle size and in the light
- * weight, as every large text of the site, under the section's title and not beside it. From lg they sit side by side and share their three rows (the name and
- * what it is, the white panel, the call), so the titles, the panels and the calls each start on one
+ * The two product cards of Home say what each product is under its name: the name
+ * at the subtitle size, the sentence at the lead size, as a section's title and lead. From lg they sit side by side and share their three rows (the name and
+ * what it is, the call, the picture), so the names, the calls and the pictures each start on one
  * line whatever the number of lines a title takes.
  *
  * CI has no browser, so the positions are measured in the pull request that changes them. The
@@ -55,21 +55,26 @@ describe("what the home product cards say", () => {
     },
   );
 
-  it.each(homes)("is set at the subtitle size on %s", (page) => {
+  it.each(homes)("is set at the lead size on %s", (page) => {
     const sizes = statements(readDist(page)).map(({ classes }) =>
-      classes.filter((name) => /^text-(statement|subtitle)$/.test(name)),
+      classes.filter((name) => /^text-(statement|subtitle|lead)$/.test(name)),
     );
 
-    expect(sizes).toEqual([["text-subtitle"], ["text-subtitle"]]);
+    expect(sizes).toEqual([["text-lead"], ["text-lead"]]);
   });
 
-  it.each(homes)("is set in the light weight on %s", (page) => {
-    const weights = statements(readDist(page)).map(({ classes }) =>
-      classes.filter((name) => /^font-(light|normal|medium)$/.test(name)),
-    );
+  it.each(homes)(
+    "hides both pictures from assistive technology on %s",
+    (page) => {
+      const cards = readDist(page).split("data-product-card").slice(1);
 
-    expect(weights).toEqual([["font-light"], ["font-light"]]);
-  });
+      expect(
+        cards.map((card) =>
+          /<span aria-hidden="true" class="[^"]*rounded-panel/.test(card),
+        ),
+      ).toEqual([true, true]);
+    },
+  );
 
   it.each(homes)("balances its lines, so no word ends alone, on %s", (page) => {
     const wraps = statements(readDist(page)).map(({ classes }) =>

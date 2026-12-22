@@ -5,8 +5,8 @@
  * technology (role="img" and the copy's name); its words still come from the copy file, so the
  * English page shows an English agenda.
  *
- * Not Home's strip inside the Business product card: that one is two rows, hidden from assistive
- * technology, with no customer line and no free times.
+ * Not Home's picture inside the Business product card (WeekExample): that one is three days of the
+ * calendar, hidden from assistive technology, with no states and no free times.
  */
 import { formatDate } from "../../i18n/format";
 import business from "../../i18n/pages/business";
@@ -22,7 +22,7 @@ const copy = business[lang].agenda;
 
 // The artboard draws "jue, 4 dic", a Thursday, which 4 December is in 2025. Spanish keeps the
 // artboard's 24-hour clock ("09:00"); English takes en-US's own 12-hour clock ("9:00 AM"), as the
-// footer's hours and Home's example write it. The time column is as wide as each language's longest
+// footer's hours write it. The time column is as wide as each language's longest
 // time ("10:30", "10:30 AM") and never wraps.
 const day = "2025-12-04";
 const today = formatDate(new Date(`${day}T12:00:00-06:00`), lang, {
