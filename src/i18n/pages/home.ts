@@ -51,12 +51,10 @@ const es = {
     business: {
       statement:
         "Su agenda, sus servicios, sus clientes y su equipo, en un solo lugar.",
-      cta: "Conocer Luzmai Business",
     },
     assistant: {
       statement:
         "Un asistente con inteligencia artificial que conoce su negocio.",
-      cta: "Conocer Luzmai Assistant",
     },
   },
   story: {
@@ -91,11 +89,9 @@ const en: typeof es = {
     business: {
       statement:
         "Your schedule, your services, your customers, and your team, in one place.",
-      cta: "Learn about Luzmai Business",
     },
     assistant: {
       statement: "An AI assistant that will know your business.",
-      cta: "Learn about Luzmai Assistant",
     },
   },
   story: {

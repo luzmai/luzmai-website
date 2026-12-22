@@ -77,7 +77,7 @@ The Productos disclosure was checked again on 2026-12-15, in Chromium and WebKit
 - **Header.** `banner` > `navigation "Principal"` / `"Main"` > the logo link "Luzmai, inicio" / "Luzmai, home" and a list. "Productos" is a `button`, collapsed; open, it is `[expanded]` and its list follows it with two links, each named by all its words ("Luzmai Business Agenda en línea y reserva de citas"). The switch is a link "English" / "Español".
 - **Phone menu.** Closed, the navigation holds only the logo and `button "Menú principal"`; the list is out of the tree. Open, the button is `[expanded]` and the same list follows; Productos expands inside it.
 - **Carousel.** `region "Videos de presentación"`, role description "carrusel" ("Introduction videos", "carousel"), with four buttons: "Ver video 1 de 3" to "3 de 3" and the pause control, whose name is "Pausar los videos" while it plays and "Reanudar los videos" once paused. The videos are hidden from the tree (`aria-hidden`), and there is no live region: the slides are silent pictures with no text, so there is nothing to announce when they change. The current dot carries `aria-current="true"` in the DOM; Chrome's tree does not list it as a property, so the manual script below checks whether VoiceOver says it.
-- **`role="img"` examples.** `img "Ejemplo de la agenda de un día"` (`/business`) and `img "Ejemplo de una conversación: un cliente pide una cita y el asistente le ofrece los horarios libres"` (`/assistant`), each one node: the rows and the bubbles are not read one by one. English: "Example of one day's schedule", "Example of a conversation: …". The home page's agenda strip is `aria-hidden`; its card's text says what it shows.
+- **`role="img"` examples.** `img "Ejemplo de la agenda de un día"` (`/business`) and `img "Ejemplo de una conversación: un cliente pide una cita y el asistente le ofrece los horarios libres"` (`/assistant`), each one node: the rows and the bubbles are not read one by one. English: "Example of one day's schedule", "Example of a conversation: …". The home page's bookings and chat are `aria-hidden`; its card's text says what it shows.
 - **About video.** One `button "Pausar el video"` / "Pause the video"; the video itself is hidden.
 
 ### VoiceOver, by hand
@@ -89,7 +89,7 @@ A script for a Mac, Safari, VoiceOver on (Command-F5). VO is Control-Option. Run
 3. VO-U, Landmarks: banner, navigation "Principal", main, content information. VO-U, Headings: one heading level 1, then level 2 headings in page order, no level skipped.
 4. Tab to "Productos". Expected: "Productos, contraído, botón". Space: "expandido". Tab: "Luzmai Business, Agenda en línea y reserva de citas, enlace". Escape: back on "Productos, contraído".
 5. `/` only. VO-Right to the videos. Expected: "Videos de presentación, carrusel". Tab to the first dot: "Ver video 1 de 3, botón". Does VoiceOver say "actual" (current) on the current dot? Note yes or no. The next Tab reaches "Reanudar los videos, botón" (focus on a dot paused the carousel); Space: "Pausar los videos".
-6. `/` only. Tab on: "Conocer Luzmai Business, enlace", one stop per product card.
+6. `/` only. Tab on: "Luzmai Business, enlace", one stop per product card.
 7. `/` only. VO-Right through the Plans band. Note how VoiceOver reads "US$29 + IVA al mes" and "US$32,77 con IVA" (it may say "U S dólares" or "dólares estadounidenses").
 8. Tab to the language switch. Expected: "English, enlace", read in an English voice. Return opens `/en`.
 9. `/business`: VO-Right to the agenda picture. Expected: "Ejemplo de la agenda de un día, imagen", with no row read on its own.
@@ -146,6 +146,8 @@ Since canvas version `1796512551-692a` the artboards draw the built site at 1440
 The two header rows of 2026-12-15 are drawn since canvas version `1797340353-5654`: every artboard's header has the 14 px labels and the 24 px after the switch, and Componentes states the hover rule in its header note.
 
 The review of 2026-12-21 is drawn since canvas version `1797901553-a7d2`: a smaller type scale (section title 40 px, statement 28, subtitle 24, lead 18 at weight 400, no larger display for About), the product cards with a picture of the product, and About on the page's columns. The founder saw the plan cards in rose and in mint and kept mint.
+
+The product cards of 2026-12-22, drawn since canvas version `1797947618-56df`, replace those of the day before, whose week and chat panels competed with the text. The founder compared three drawings and chose the one with no panel: the statement leads at 28 px, the bookings and the messages sit straight on the card's color, and a white arrow takes the top corner of both cards.
 
 | Where                     | Artboard                                                          | Build                                                          | Reason                                                                                                            |
 | ------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |

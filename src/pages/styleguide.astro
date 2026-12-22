@@ -14,8 +14,8 @@ import PlanFootnotes from "../components/PlanFootnotes.astro";
 import ProductCard from "../components/ProductCard.astro";
 import SectionHeader from "../components/SectionHeader.astro";
 import StoryBlock from "../components/StoryBlock.astro";
+import BookingsPreview from "../components/home/BookingsPreview.astro";
 import ChatPreview from "../components/home/ChatPreview.astro";
-import WeekExample from "../components/home/WeekExample.astro";
 import { formatPrice } from "../i18n/format";
 import type { Lang } from "../i18n/routing";
 import { localizedLinks } from "../i18n/ui";
@@ -48,7 +48,6 @@ const copy = {
     name: "Luzmai Business",
     statement:
       "Su agenda, sus servicios, sus clientes y su equipo, en un solo lugar.",
-    cta: "Conocer Luzmai Business",
   },
   assistant: {
     name: "Luzmai Assistant",
@@ -245,9 +244,8 @@ const propsClass = "text-small text-slate";
             tone="navy"
             name={copy.business.name}
             statement={copy.business.statement}
-            cta={copy.business.cta}
           >
-            <WeekExample lang={lang} />
+            <BookingsPreview lang={lang} />
           </ProductCard>
           <ProductCard
             href={links.assistant}
@@ -255,7 +253,6 @@ const propsClass = "text-small text-slate";
             name={copy.assistant.name}
             pill={copy.soon}
             statement={copy.assistant.statement}
-            cta={copy.assistant.cta}
           >
             <ChatPreview lang={lang} />
           </ProductCard>
