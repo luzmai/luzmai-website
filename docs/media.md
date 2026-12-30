@@ -132,4 +132,6 @@ import story from "../assets/media/story-hands-dough.jpg";
 - **Crop.** A box with another aspect crops with `object-cover` and `object-position` from the design (the story photo: 62 % 55 %; Luz María: 50 % 30 %). The Assistant's closing photo is cut to its 16:11 box in `scripts/media/build.sh`, so the page shows the whole file.
 - **`alt`.** Says what the photo shows, in Spanish, from the design. Luz María's photo is used only on /about.
 
+Two kinds of file are not made by `scripts/media/build.sh`. `products-night.jpg` is kept as Pexels serves it. The four `agenda-day-*.png` are screenshots of Luzmai Business running locally, at 2x, with an invented salon and invented people, cut to the calendar; take them again when the app's calendar changes its look, and check that the rose mark of `NightScene.astro` still lands on Mariana's booking.
+
 The logo is the Logo component (LUZWEB-6).

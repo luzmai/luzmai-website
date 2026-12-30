@@ -54,7 +54,7 @@ The section's copy SHALL live in one dictionary with `es` and `en`, checked for 
 
 ### Requirement: FR-5 Calculator
 
-The section SHALL hold a green card, "Calcule su plan" / "Work out your plan", that asks how many people attend and shows the plan, the total with IVA a month, and the sum it comes from. One person is Basic; two or more are Plus; each person past the tenth adds US$5 + IVA. It starts at one person. The number changes with − and + or by typing it; − does nothing at one. Its button leads to sign-up with the plan it shows. It says that reception and administration join at no cost, that spaces and equipment do not count, and, for several businesses, "Escríbanos." with no discount named. It names no founding price and no Luzmai Assistant price. Below 1024 px it comes first, under the section's title and outside the carousel.
+The section SHALL hold a green card, "Calcule su plan" / "Work out your plan", that asks how many people attend and shows the plan, the total with IVA a month, and the sum it comes from. One person is Basic; two or more are Plus; each person past the tenth adds US$5 + IVA. It starts at one person. The number changes with − and + or by typing it; − does nothing at one. Its button leads to sign-up with the plan it shows. It says that reception and administration join at no cost, that spaces and equipment do not count, and, for several businesses, "Escríbanos." with no discount named. It names no founding price and no Luzmai Assistant price. Below 1024 px it comes first, on screen and in focus order, under the section's title and outside the carousel.
 
 #### Scenario: AC-7 Fourteen people
 

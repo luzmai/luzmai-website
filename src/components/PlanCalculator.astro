@@ -6,6 +6,7 @@
  *
  * It is built for one person, so without JavaScript it reads as Basic's price, with its controls
  * disabled; the script enables them. The price is src/plans/price.ts's, the same the cards show.
+ * With large text on a phone the number takes its own line, above the two buttons.
  * A screen reader hears the new total once the number rests, not at every step.
  */
 import { formatPrice } from "../i18n/format";
@@ -27,7 +28,7 @@ const t = useTranslations(lang);
 const links = localizedLinks(lang);
 const start = planFor(1);
 const stepClass =
-  "grid size-12 flex-none cursor-pointer place-items-center rounded-control bg-paper text-ink hover:bg-mist aria-disabled:cursor-default aria-disabled:bg-paper/40";
+  "grid size-12 flex-none cursor-pointer @max-[11.5rem]:w-auto @max-[11.5rem]:flex-1 place-items-center rounded-control bg-paper text-ink hover:bg-mist aria-disabled:cursor-default aria-disabled:bg-paper/40";
 ---
 
 <article
@@ -51,7 +52,7 @@ const stepClass =
   <label for="plan-people" class="text-body text-mist lg:min-h-12">
     {copy.question}
   </label>
-  <div class="flex items-center justify-between gap-2 rounded-control bg-paper/10 p-1.5">
+  <div class="flex items-center justify-between gap-2 @max-[11.5rem]:flex-wrap rounded-control bg-paper/10 p-1.5">
     <button
       type="button"
       disabled
@@ -83,7 +84,7 @@ const stepClass =
       autocomplete="off"
       disabled
       data-people
-      class="h-12 w-full min-w-0 [appearance:textfield] rounded-control bg-transparent text-center text-title text-paper [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+      class="h-12 w-full min-w-0 @max-[11.5rem]:order-first @max-[11.5rem]:basis-full [appearance:textfield] rounded-control bg-transparent text-center text-title text-paper [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
     />
     <button
       type="button"
@@ -140,7 +141,7 @@ const stepClass =
     {copy.several}
     <a
       href={links.support}
-      class="font-medium whitespace-nowrap text-paper underline underline-offset-4 hover:text-mint"
+      class="font-medium whitespace-nowrap text-paper underline underline-offset-4 hover:text-mint any-pointer-coarse:inline-flex any-pointer-coarse:min-h-11 any-pointer-coarse:items-center"
     >
       {copy.write}
     </a>
@@ -223,8 +224,5 @@ const stepClass =
     });
 
     for (const control of [input, ...steps]) control.disabled = false;
-    // A browser that restores the form on Back brings the last number with it.
-    if (Number.isFinite(input.valueAsNumber))
-      show(inRange(input.valueAsNumber));
   }
 </script>

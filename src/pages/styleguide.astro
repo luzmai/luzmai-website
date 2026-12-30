@@ -213,20 +213,8 @@ const propsClass = "text-small text-slate";
         <h2 id="sg-check-list" class={nameClass}>
           CheckList
         </h2>
-        <div class="grid gap-6 lg:grid-cols-2">
-          <div class="rounded-panel border border-line p-8">
-            <CheckList items={copy.basic.features} size="sm" />
-          </div>
-          <div
-            data-surface="dark"
-            class="rounded-panel bg-green p-8 text-paper"
-          >
-            <CheckList
-              items={["Hasta 10 personas que atienden"]}
-              surface="dark"
-              size="sm"
-            />
-          </div>
+        <div class="rounded-panel border border-line p-8">
+          <CheckList items={copy.basic.features} size="sm" />
         </div>
       </section>
 

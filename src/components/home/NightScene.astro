@@ -39,7 +39,7 @@ const agenda = {
     formats={["avif", "webp"]}
     widths={[480, 720, 960, 1280, 1880]}
     width={1280}
-    sizes="(min-width: 1024px) 924px, 712px"
+    sizes="(min-width: 1024px) 924px, (min-width: 776px) calc(100vw - 64px), 712px"
     loading="lazy"
     class="h-100 w-full rounded-media object-cover object-top lg:absolute lg:top-0 lg:left-0 lg:h-130 lg:w-[52%]"
   />
@@ -96,7 +96,7 @@ const agenda = {
       alt=""
       formats={["avif", "webp"]}
       widths={[354, 708]}
-      sizes="400px"
+      sizes="(min-width: 464px) 400px, calc(100vw - 80px)"
       width={708}
       loading="lazy"
       class="block w-full"

@@ -1,22 +1,17 @@
 ---
-/*
- * The mint check of the plan lists and their footnotes. Filled on a light card; outlined on the
- * green surface, where mint is the accent and ink would not show.
- */
+/* The mint check of the plan lists and their footnotes. */
 interface Props {
-  tone?: "filled" | "outline";
   size?: "md" | "sm";
 }
 
-const { tone = "filled", size = "md" } = Astro.props;
+const { size = "md" } = Astro.props;
 ---
 
 <span
   aria-hidden="true"
   class:list={[
-    "flex flex-none items-center justify-center rounded-full",
+    "flex flex-none items-center justify-center rounded-full bg-mint text-ink",
     size === "md" ? "size-5" : "size-4",
-    tone === "filled" ? "bg-mint text-ink" : "border border-mint text-mint",
   ]}
 >
   <svg
