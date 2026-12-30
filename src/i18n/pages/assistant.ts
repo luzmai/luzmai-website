@@ -24,11 +24,11 @@ const es = {
     initials: "SA",
     business: "Salón Aurora",
     role: "Asistente con inteligencia artificial",
-    // The times as the app writes them (src/i18n/format.ts, formatTime).
+    // As Luzmai Assistant writes: it says it is an AI, asks for a name and a contact, and writes "a. m.".
     question: "Hola, ¿tienen espacio mañana para un corte?",
     answer:
-      "¡Hola! Mañana hay espacio a las 10:30\u00a0AM y a las 3:00\u00a0PM. ¿Cuál le sirve?",
-    choice: "A las 10:30\u00a0AM, por favor.",
+      "Hola, le escribe el asistente de inteligencia artificial de Salón Aurora. Mañana hay espacio a las 10:30\u00a0a.\u00a0m. y a las 3:00\u00a0p.\u00a0m. ¿Cuál le sirve? Indíqueme también su nombre completo y un teléfono o correo.",
+    choice: "A las 10:30\u00a0a.\u00a0m. Soy Ana Mora, ana@example.com.",
   },
   ways: {
     eyebrow: "Tres formas de ayudar",
@@ -116,11 +116,11 @@ const en: typeof es = {
     initials: "SA",
     business: "Salón Aurora",
     role: "AI assistant",
-    // The times as Intl writes them for en-US, the admin's English format, never split over a line.
+    // As Luzmai Assistant writes in English, "a. m." included; the times are never split over a line.
     question: "Hi, do you have an opening tomorrow for a haircut?",
     answer:
-      "Hi! Tomorrow there are openings at 10:30\u00a0AM and 3:00\u00a0PM. Which works for you?",
-    choice: "10:30\u00a0AM, please.",
+      "Hello, you are chatting with the artificial intelligence assistant of Salón Aurora. Tomorrow there are openings at 10:30\u00a0a.\u00a0m. and 3:00\u00a0p.\u00a0m. Which works for you? Please also tell me your full name and a phone or email.",
+    choice: "10:30\u00a0a.\u00a0m. I am Ana Mora, ana@example.com.",
   },
   ways: {
     eyebrow: "Three ways to help",
