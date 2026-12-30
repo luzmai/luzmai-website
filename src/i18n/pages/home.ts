@@ -47,7 +47,10 @@ const es = {
     play: "Reanudar los videos",
   },
   products: {
-    title: ["Le escriben de noche.", "La cita amanece en su agenda."],
+    title: [
+      "De día o de noche, su negocio avanza",
+      "mientras usted atiende lo importante.",
+    ],
     scene: {
       label:
         "Ejemplo: a las 9:04 de la noche una clienta pide una cita por mensaje, el asistente se la agenda y la cita aparece en la agenda del negocio",
@@ -102,8 +105,8 @@ const en: typeof es = {
   },
   products: {
     title: [
-      "They write at night.",
-      "The booking is in your schedule by morning.",
+      "Day or night, your business moves forward",
+      "while you take care of what matters.",
     ],
     scene: {
       label:
