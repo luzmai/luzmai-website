@@ -74,7 +74,7 @@ const es = {
     manners: [
       "Dice que es un asistente con inteligencia artificial.",
       "Le avisa por correo cuando un cliente necesita a una persona.",
-      "Responde solo a quien usted elija.",
+      "Usted elige a quién le responde.",
     ],
   },
   later: {
@@ -166,7 +166,7 @@ const en: typeof es = {
     manners: [
       "It says it is an AI assistant.",
       "It emails you when a customer needs a person.",
-      "It answers only the people you choose.",
+      "You choose who it answers.",
     ],
   },
   later: {

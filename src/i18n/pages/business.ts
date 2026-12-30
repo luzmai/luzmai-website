@@ -60,7 +60,7 @@ const es = {
       },
     ],
     assistant: {
-      text: "Y si quiere que alguien responda por usted, Luzmai Assistant atiende el WhatsApp de su negocio.",
+      text: "Luzmai Assistant puede responder a sus clientes por usted.",
       cta: "Conocer Luzmai Assistant",
     },
   },
@@ -173,7 +173,7 @@ const es = {
   },
   closing: {
     title: "Pruebe Luzmai Business 14 días.",
-    body: "Sin tarjeta. No se cobra nada por sí solo.",
+    body: "Sin tarjeta. Luzmai no le cobra automáticamente.",
     cta: "Probar Luzmai",
   },
 };
@@ -219,7 +219,7 @@ const en: typeof es = {
       },
     ],
     assistant: {
-      text: "And if you want someone to answer for you, Luzmai Assistant attends to your business's WhatsApp.",
+      text: "Luzmai Assistant can answer your customers for you.",
       cta: "Learn about Luzmai Assistant",
     },
   },

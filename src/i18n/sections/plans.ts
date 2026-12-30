@@ -68,7 +68,7 @@ const es = {
   },
   // An add-on, not a plan. Its price is not published; when it is, it goes in this strip.
   assistant: {
-    text: "Se agrega a cualquier plan. Responde por WhatsApp a sus clientes y crea sus citas.",
+    text: "Se agrega a cualquier plan. Responde a sus clientes por usted y crea sus citas.",
     cta: "Conocer Luzmai Assistant",
   },
   carousel: {
@@ -122,7 +122,7 @@ const en: typeof es = {
     ],
   },
   assistant: {
-    text: "An add-on to any plan. It answers your customers on WhatsApp and creates their bookings.",
+    text: "An add-on to any plan. It answers your customers for you and creates their bookings.",
     cta: "Learn about Luzmai Assistant",
   },
   carousel: {
