@@ -39,7 +39,7 @@ a{color:#12161C}
 <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
 <div id="menu-productos" style="position: absolute; top: 52px; left: -24px; width: 336px; padding: 8px; box-sizing: border-box; border-radius: 24px; background: #FDFEFE; border: 1px solid #E4F1FA; box-shadow: 0 2px 5px -1px rgba(14, 38, 52, 0.14), 0 1px 3px -1px rgba(18, 22, 28, 0.16); display: flex; flex-direction: column">
 <a class="mi" href="Main.dc.html" aria-current="page" style="display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 12px; text-decoration: none; color: #12161C"><span style="font-weight: 500">Luzmai Business</span><span style="font-size: 14px; line-height: 1.45; font-weight: 400; color: #50617A">Agenda en línea y reserva de citas</span></a>
-<a class="mi" href="Assistant.dc.html" style="display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 12px; text-decoration: none; color: #12161C"><span style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 500">Luzmai Assistant<span style="display: inline-flex; flex: none; align-items: center; padding: 4px 12px; border-radius: 9999px; background: #75DCCB; color: #12161C; font-size: 11px; line-height: 1.5; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">Próximamente</span></span><span style="font-size: 14px; line-height: 1.45; font-weight: 400; color: #50617A">Asistente con inteligencia artificial</span></a>
+<a class="mi" href="Assistant.dc.html" style="display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 12px; text-decoration: none; color: #12161C"><span style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 500">Luzmai Assistant</span><span style="font-size: 14px; line-height: 1.45; font-weight: 400; color: #50617A">Asistente con inteligencia artificial</span></a>
 </div>
 </sc-if>
 </li>
@@ -71,15 +71,15 @@ a{color:#12161C}
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 24px; border-bottom: 1px solid #E4F1FA"><span style="font-size: 16px; line-height: 1.5; font-weight: 400">Citas de hoy</span><span style="font-size: 14px; line-height: 1.45; font-weight: 400; color: #64748D">jue, 4 dic</span></div>
 <sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
 <div style="display: flex; align-items: flex-start; gap: 16px; padding: 12px 24px; border-bottom: 1px solid #E4F1FA">
-<span style="width: 48px; flex: none; font-size: 16px; line-height: 1.5; font-weight: 400; font-weight: 500">{{ r.time }}</span>
+<span style="width: 72px; flex: none; white-space: nowrap; font-size: 16px; line-height: 1.5; font-weight: 400; font-weight: 500">{{ r.time }}</span>
 <span style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px"><span style="display: flex; flex-direction: column"><span style="font-size: 16px; line-height: 1.5; font-weight: 400">{{ r.service }}</span><span style="font-size: 14px; line-height: 1.45; font-weight: 400; color: #64748D">{{ r.who }}</span></span><span style="display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 9999px; font-size: 13px; line-height: 1.5; font-weight: 500; background: {{ r.bg }}">{{ r.status }}</span></span>
 </div>
 </sc-for>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 16px 24px">
 <span style="margin-right: 4px; font-size: 14px; line-height: 1.45; font-weight: 400; color: #64748D">Libres hoy</span>
-<span style="padding: 4px 12px; border-radius: 9999px; border: 1px solid #75DCCB; font-size: 14px; line-height: 1.45; font-weight: 400">11:30</span>
-<span style="padding: 4px 12px; border-radius: 9999px; border: 1px solid #75DCCB; font-size: 14px; line-height: 1.45; font-weight: 400">14:00</span>
-<span style="padding: 4px 12px; border-radius: 9999px; border: 1px solid #75DCCB; font-size: 14px; line-height: 1.45; font-weight: 400">16:30</span>
+<span style="padding: 4px 12px; border-radius: 9999px; border: 1px solid #75DCCB; font-size: 14px; line-height: 1.45; font-weight: 400">11:30 AM</span>
+<span style="padding: 4px 12px; border-radius: 9999px; border: 1px solid #75DCCB; font-size: 14px; line-height: 1.45; font-weight: 400">2:00 PM</span>
+<span style="padding: 4px 12px; border-radius: 9999px; border: 1px solid #75DCCB; font-size: 14px; line-height: 1.45; font-weight: 400">4:30 PM</span>
 </div>
 </div>
 </div>
@@ -91,7 +91,7 @@ a{color:#12161C}
 <div style="min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.5; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #50617A"><span>Quién responde</span></p>
 <h2 style="margin: 0; text-wrap: balance; font-size: clamp(30px, 2.8vw, 40px); line-height: 1.1; font-weight: 300; letter-spacing: -0.02em">Sus clientes le escriben para pedir una cita.</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; font-weight: 400; color: #50617A">Le escriben por WhatsApp, Instagram o Facebook. Luzmai no recibe esos mensajes. Les da una sola agenda, con sus servicios y sus cupos libres, a quienes responden: un bot en su herramienta o su equipo.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; font-weight: 400; color: #50617A">Le escriben por WhatsApp, Instagram o Facebook. Luzmai Business no recibe esos mensajes. Les da una sola agenda, con sus servicios y sus cupos libres, a quienes responden: un bot en su herramienta o su equipo.</p>
 </div>
 <div style="min-width: 0; display: flex; flex-direction: column; justify-content: flex-end">
 <ol style="margin: 0; padding: 0; list-style: none">
@@ -99,7 +99,7 @@ a{color:#12161C}
 <li style="display: flex; align-items: baseline; gap: 24px; padding: 28px 0; border-bottom: 1px solid #E4F1FA"><span style="font-size: 14px; line-height: 1.45; font-weight: 500; color: #50617A">02</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 400">Si su equipo responde</h3><p style="margin: 0; font-size: 16px; line-height: 1.5; font-weight: 400; color: #50617A">Todos ven los mismos cupos libres y crean las citas en la misma agenda, para que nadie ofrezca dos veces el mismo cupo.</p></div></li>
 </ol>
 <div style="padding-top: 28px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px">
-<p style="margin: 0; font-size: 16px; line-height: 1.5; font-weight: 400; color: #50617A">Muy pronto, Luzmai Assistant responderá a sus clientes por usted.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; font-weight: 400; color: #50617A">Luzmai Assistant puede responder por usted a los clientes que elija.</p>
 <a class="nl" href="Assistant.dc.html" style="min-height: 48px; display: inline-flex; align-items: center; gap: 12px; border-radius: 12px; font-size: 16px; line-height: 1.5; font-weight: 500; color: #12161C; text-decoration: none">Conocer Luzmai Assistant<span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 9999px; background: #12161C; color: #FDFEFE; display: flex; align-items: center; justify-content: center">→</span></a>
 </div>
 </div>
@@ -140,9 +140,9 @@ a{color:#12161C}
 <li style="max-width: 80%; align-self: flex-start; border-radius: 18px 18px 18px 4px; background: #F2F9FD; padding: 12px 16px"><span class="sr">Cliente: </span>Hola, quisiera una cita para mañana.</li>
 <li style="max-width: 80%; align-self: flex-end; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; border-radius: 18px 18px 4px 18px; background: #0E2634; color: #FDFEFE; padding: 12px 16px"><span><span class="sr">Bot: </span>¡Hola! Con gusto. ¿Qué servicio desea?</span><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px"><li style="border-radius: 9999px; border: 1px solid #75DCCB; padding: 4px 12px; font-size: 14px; line-height: 1.45; font-weight: 400; white-space: nowrap">Corte de cabello</li><li style="border-radius: 9999px; border: 1px solid #75DCCB; padding: 4px 12px; font-size: 14px; line-height: 1.45; font-weight: 400; white-space: nowrap">Manicura</li><li style="border-radius: 9999px; border: 1px solid #75DCCB; padding: 4px 12px; font-size: 14px; line-height: 1.45; font-weight: 400; white-space: nowrap">Tinte</li></ul></li>
 <li style="max-width: 80%; align-self: flex-start; border-radius: 18px 18px 18px 4px; background: #F2F9FD; padding: 12px 16px"><span class="sr">Cliente: </span>Corte de cabello.</li>
-<li style="max-width: 80%; align-self: flex-end; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; border-radius: 18px 18px 4px 18px; background: #0E2634; color: #FDFEFE; padding: 12px 16px"><span><span class="sr">Bot: </span>Mañana tengo estos horarios disponibles:</span><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px"><li style="border-radius: 9999px; border: 1px solid #75DCCB; padding: 4px 12px; font-size: 14px; line-height: 1.45; font-weight: 400; white-space: nowrap">11:30</li><li style="border-radius: 9999px; border: 1px solid #75DCCB; padding: 4px 12px; font-size: 14px; line-height: 1.45; font-weight: 400; white-space: nowrap">14:00</li><li style="border-radius: 9999px; border: 1px solid #75DCCB; padding: 4px 12px; font-size: 14px; line-height: 1.45; font-weight: 400; white-space: nowrap">16:30</li></ul></li>
-<li style="max-width: 80%; align-self: flex-start; border-radius: 18px 18px 18px 4px; background: #F2F9FD; padding: 12px 16px"><span class="sr">Cliente: </span>A las 14:00, por favor.</li>
-<li style="max-width: 80%; align-self: flex-end; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; border-radius: 18px 18px 4px 18px; background: #0E2634; color: #FDFEFE; padding: 12px 16px"><span><span class="sr">Bot: </span>Listo. Su cita quedó confirmada: corte de cabello, mañana a las 14:00.</span></li>
+<li style="max-width: 80%; align-self: flex-end; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; border-radius: 18px 18px 4px 18px; background: #0E2634; color: #FDFEFE; padding: 12px 16px"><span><span class="sr">Bot: </span>Mañana tengo estos horarios disponibles:</span><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px"><li style="border-radius: 9999px; border: 1px solid #75DCCB; padding: 4px 12px; font-size: 14px; line-height: 1.45; font-weight: 400; white-space: nowrap">11:30 AM</li><li style="border-radius: 9999px; border: 1px solid #75DCCB; padding: 4px 12px; font-size: 14px; line-height: 1.45; font-weight: 400; white-space: nowrap">2:00 PM</li><li style="border-radius: 9999px; border: 1px solid #75DCCB; padding: 4px 12px; font-size: 14px; line-height: 1.45; font-weight: 400; white-space: nowrap">4:30 PM</li></ul></li>
+<li style="max-width: 80%; align-self: flex-start; border-radius: 18px 18px 18px 4px; background: #F2F9FD; padding: 12px 16px"><span class="sr">Cliente: </span>A las 2:00 PM, por favor.</li>
+<li style="max-width: 80%; align-self: flex-end; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; border-radius: 18px 18px 4px 18px; background: #0E2634; color: #FDFEFE; padding: 12px 16px"><span><span class="sr">Bot: </span>Listo. Su cita quedó confirmada: corte de cabello, mañana a las 2:00 PM.</span></li>
 </ol>
 </div>
 </figure>
@@ -151,7 +151,7 @@ a{color:#12161C}
 <ol aria-labelledby="chat-flow" style="margin: 0; padding: 0; list-style: none">
 <li style="border-radius: 24px; border: 1px solid rgba(253, 254, 254, 0.16); padding: 20px 24px; font-size: 18px; line-height: 1.55; font-weight: 400">Su herramienta de chat</li>
 <li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#75DCCB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; margin: 8px auto"><path d="M12 4v16M6 14l6 6 6-6"></path></svg><div style="border-radius: 24px; border: 1px solid rgba(253, 254, 254, 0.16); padding: 32px; display: flex; flex-direction: column; gap: 20px"><p style="margin: 0; font-size: 13px; line-height: 1.5; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #F2F9FD">Tres operaciones</p><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px; font-size: 18px; line-height: 1.55; font-weight: 400"><li style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="width: 10px; height: 10px; flex: none; border-radius: 9999px; background: rgba(117, 220, 203, 0.5)"></span>Listar ofertas</li><li style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="width: 10px; height: 10px; flex: none; border-radius: 9999px; background: rgba(117, 220, 203, 0.75)"></span>Consultar cupos libres</li><li style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="width: 10px; height: 10px; flex: none; border-radius: 9999px; background: #75DCCB"></span>Crear cita</li></ul></div></li>
-<li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#75DCCB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; margin: 8px auto"><path d="M12 4v16M6 14l6 6 6-6"></path></svg><div style="border-radius: 24px; background: #FDFEFE; color: #12161C; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px"><p style="margin: 0; font-size: 18px; line-height: 1.55; font-weight: 400">Su agenda en Luzmai</p><p style="margin: 0; padding-top: 16px; border-top: 1px solid #E4F1FA; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px"><span style="min-width: 0; display: flex; flex-direction: column"><span style="font-size: 16px; line-height: 1.5; font-weight: 400">Corte de cabello</span><span style="font-size: 14px; line-height: 1.45; font-weight: 400; color: #64748D">mañana 14:00</span></span><span style="display: inline-flex; flex: none; align-items: center; padding: 4px 12px; border-radius: 9999px; background: #75DCCB; color: #12161C; font-size: 13px; line-height: 1.5; font-weight: 500">Confirmado</span></p></div></li>
+<li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#75DCCB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; margin: 8px auto"><path d="M12 4v16M6 14l6 6 6-6"></path></svg><div style="border-radius: 24px; background: #FDFEFE; color: #12161C; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px"><p style="margin: 0; font-size: 18px; line-height: 1.55; font-weight: 400">Su agenda en Luzmai</p><p style="margin: 0; padding-top: 16px; border-top: 1px solid #E4F1FA; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px"><span style="min-width: 0; display: flex; flex-direction: column"><span style="font-size: 16px; line-height: 1.5; font-weight: 400">Corte de cabello</span><span style="font-size: 14px; line-height: 1.45; font-weight: 400; color: #64748D">mañana 2:00 PM</span></span><span style="display: inline-flex; flex: none; align-items: center; padding: 4px 12px; border-radius: 9999px; background: #75DCCB; color: #12161C; font-size: 13px; line-height: 1.5; font-weight: 500">Confirmado</span></p></div></li>
 </ol>
 <p style="margin: 0; padding-top: 20px; border-top: 1px solid rgba(253, 254, 254, 0.16); font-size: 16px; line-height: 1.5; font-weight: 400; color: #F2F9FD">Una cita es la misma, la cree su equipo en el panel o su herramienta de chat.</p>
 </div>
@@ -193,28 +193,29 @@ a{color:#12161C}
 <p style="margin: 0; font-size: 16px; line-height: 1.5; font-weight: 400; color: #50617A">US$55,37 con IVA</p>
 </div>
 <a class="b1" href="https://app.luzmai.com" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; box-sizing: border-box; border-radius: 12px; background: #12161C; color: #FDFEFE; font-size: 16px; line-height: 1.5; font-weight: 400; font-weight: 500; text-decoration: none; width: 100%">Probar Luzmai</a>
-<p style="margin: 8px 0 0; padding-top: 16px; border-top: 1px solid #E4F1FA; font-size: 14px; line-height: 1.45; font-weight: 400; font-weight: 500">Todo lo de Basic, más:</p>
+<p style="margin: 8px 0 0; padding-top: 16px; border-top: 1px solid #E4F1FA; font-size: 14px; line-height: 1.45; font-weight: 400; font-weight: 500">Incluye:</p>
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.45; font-weight: 400">
 <sc-for list="{{ plus }}" as="f" hint-placeholder-count="3"><li style="display: flex; gap: 8px"><span style="display: flex; align-items: center; height: 1lh"><span aria-hidden="true" style="flex: none; width: 20px; height: 20px; border-radius: 9999px; background: #75DCCB; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#12161C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span></span><span>{{ f }}</span></li></sc-for>
 </ul>
 </article>
 <article style="min-width: 0; border-radius: 24px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; background: #425048; color: #FDFEFE">
-<div style="min-height: 36px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px"><h3 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 400">Premium</h3><span style="display: inline-flex; flex: none; align-items: center; padding: 4px 12px; border-radius: 9999px; background: #75DCCB; color: #12161C; font-size: 11px; line-height: 1.5; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">Próximamente</span></div>
-<p style="margin: 0; min-height: 48px; font-size: 16px; line-height: 1.5; font-weight: 400; color: #F2F9FD">Luzmai Business con Luzmai Assistant.</p>
-<div style="display: flex; flex-direction: column; gap: 4px">
-<p style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px"><span style="font-size: clamp(30px, 2.8vw, 40px); line-height: 1.1; font-weight: 300; letter-spacing: -0.02em; line-height: 1">Pronto</span></p>
-<p style="margin: 0; font-size: 16px; line-height: 1.5; font-weight: 400; color: #F2F9FD">Precio por anunciar</p>
+<div style="min-height: 36px; display: flex; align-items: center"><h3 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 400">Calcule su plan</h3></div>
+<label for="plan-people" style="min-height: 48px; font-size: 16px; line-height: 1.5; font-weight: 400; color: #F2F9FD">¿Cuántas personas atienden en su negocio?</label>
+<div style="display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 12px; background: rgba(253, 254, 254, 0.1)"><button type="button" aria-label="Una persona menos" aria-disabled="true" style="width: 48px; height: 48px; flex: none; border: 0; border-radius: 12px; color: #12161C; display: grid; place-items: center; cursor: pointer; background: rgba(253, 254, 254, 0.4)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"></path></svg></button><input id="plan-people" inputmode="numeric" value="1" readonly style="width: 100%; min-width: 0; height: 48px; border: 0; background: transparent; color: #FDFEFE; font-family: inherit; text-align: center; font-size: clamp(30px, 2.8vw, 40px); line-height: 1.1; font-weight: 300; letter-spacing: -0.02em"><button type="button" aria-label="Una persona más" style="width: 48px; height: 48px; flex: none; border: 0; border-radius: 12px; color: #12161C; display: grid; place-items: center; cursor: pointer; background: #FDFEFE"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12M12 6v12"></path></svg></button></div>
+<div style="margin-top: 8px; display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; font-size: 16px; line-height: 1.5; font-weight: 400; color: #F2F9FD">Le corresponde <span style="font-weight: 500; color: #75DCCB">Basic</span></p>
+<p style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px"><span style="font-size: 51px; line-height: 1; font-weight: 300; letter-spacing: -0.025em">US$32,77</span><span style="font-size: 16px; line-height: 1.5; font-weight: 400; color: #F2F9FD">al mes, con IVA</span></p>
+<p style="margin: 0; min-height: 40px; font-size: 14px; line-height: 1.45; font-weight: 400; color: #F2F9FD">US$29 + IVA</p>
 </div>
-<a class="b4" href="Assistant.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; box-sizing: border-box; border-radius: 12px; background: #FDFEFE; color: #12161C; font-size: 16px; line-height: 1.5; font-weight: 400; font-weight: 500; text-decoration: none; width: 100%">Conocer Luzmai Assistant</a>
-<p style="margin: 8px 0 0; padding-top: 16px; border-top: 1px solid rgba(253, 254, 254, 0.2); font-size: 14px; line-height: 1.45; font-weight: 400; font-weight: 500">Todo lo de Plus, más:</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.45; font-weight: 400">
-<sc-for list="{{ premium }}" as="f" hint-placeholder-count="3"><li style="display: flex; gap: 8px"><span style="display: flex; align-items: center; height: 1lh"><span aria-hidden="true" style="flex: none; width: 20px; height: 20px; border-radius: 9999px; border: 1px solid #75DCCB; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#75DCCB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span></span><span>{{ f }}</span></li></sc-for>
-</ul>
+<a class="b4" href="https://app.luzmai.com" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; box-sizing: border-box; border-radius: 12px; background: #FDFEFE; color: #12161C; font-size: 16px; line-height: 1.5; font-weight: 500; text-decoration: none; width: 100%">Probar Luzmai</a>
+<p style="margin: 8px 0 0; padding-top: 16px; border-top: 1px solid rgba(253, 254, 254, 0.2); font-size: 14px; line-height: 1.45; font-weight: 400; color: #F2F9FD">Recepción y administración entran sin costo. Los espacios y los equipos tampoco cuentan.</p>
+<p style="margin: auto 0 0; font-size: 14px; line-height: 1.45; font-weight: 400; color: #F2F9FD">¿Tiene varios negocios? <a href="mailto:soporte@luzmai.com" style="font-weight: 500; color: #FDFEFE; text-underline-offset: 4px">Escríbanos.</a></p>
 </article>
 </div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 24px; border-radius: 24px; padding: 32px; background: #FDFEFE; box-shadow: 0 2px 5px -1px rgba(14, 38, 52, 0.14), 0 1px 3px -1px rgba(18, 22, 28, 0.16)"><div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 400">Luzmai Assistant</h3><p style="margin: 0; font-size: 16px; line-height: 1.5; font-weight: 400; color: #50617A">Se agrega a cualquier plan. Responde a los clientes que usted elija y agenda sus citas.</p></div><a class="bs" href="Assistant.dc.html" style="flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; box-sizing: border-box; border-radius: 12px; background: rgba(220, 117, 134, 0.15); color: #12161C; font-size: 16px; line-height: 1.5; font-weight: 500; text-decoration: none">Conocer Luzmai Assistant</a></div>
 <ul aria-label="Condiciones" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; font-size: 14px; line-height: 1.45; font-weight: 400; color: #50617A">
 <li style="padding: 0 32px; display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="flex: none; width: 16px; height: 16px; border-radius: 9999px; background: #75DCCB; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#12161C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span><span>Prueba de 14 días, sin tarjeta.</span></li>
-<li style="padding: 0 32px; display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="flex: none; width: 16px; height: 16px; border-radius: 9999px; background: #75DCCB; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#12161C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span><span>No se cobra nada por sí solo.</span></li>
+<li style="padding: 0 32px; display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="flex: none; width: 16px; height: 16px; border-radius: 9999px; background: #75DCCB; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#12161C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span><span>Luzmai no le cobra automáticamente.</span></li>
 <li style="padding: 0 32px; display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="flex: none; width: 16px; height: 16px; border-radius: 9999px; background: #75DCCB; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#12161C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span><span>Cancele cuando quiera.</span></li>
 </ul>
 </div>
@@ -242,7 +243,7 @@ a{color:#12161C}
 <div style="border-radius: 32px; background: #F2F9FD; padding: 72px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px 48px">
 <div style="max-width: 760px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <h2 style="margin: 0; text-wrap: balance; font-size: clamp(30px, 2.8vw, 40px); line-height: 1.1; font-weight: 300; letter-spacing: -0.02em">Pruebe Luzmai Business 14 días.</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; font-weight: 400; color: #50617A">Sin tarjeta. No se cobra nada por sí solo.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; font-weight: 400; color: #50617A">Sin tarjeta. Luzmai no le cobra automáticamente.</p>
 </div>
 <a class="b1" href="https://app.luzmai.com" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; box-sizing: border-box; border-radius: 12px; background: #12161C; color: #FDFEFE; font-size: 16px; line-height: 1.5; font-weight: 400; font-weight: 500; text-decoration: none">Probar Luzmai</a>
 </div>
@@ -269,13 +270,13 @@ a{color:#12161C}
 </ul>
 <div style="display: flex; flex-direction: column">
 <a class="fl" href="mailto:soporte@luzmai.com" style="margin: 0 -8px; padding: 0 8px; min-height: 32px; display: inline-flex; align-items: center; border-radius: 12px; color: #F2F9FD; text-decoration: none">soporte@luzmai.com</a>
-<p style="margin: 0">Lunes a viernes, de 8:00 a 17:00 (hora de Costa Rica)</p>
+<p style="margin: 0">Lunes a viernes, de 8:00 AM a 5:00 PM (hora de Costa Rica)</p>
 </div>
 </div>
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5999}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6250}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -289,17 +290,17 @@ class Component extends DCLogic {
       chevron: menu ? '180deg' : '0deg',
       toggleMenu: () => this.setState({ menu: !menu }),
       rows: [
-        { time: '09:00', service: 'Corte de cabello', who: 'Ana Rojas · con Sofía', status: 'Confirmado', bg: '#75DCCB' },
-        { time: '10:30', service: 'Manicura', who: 'Carlos Mora · con Lucía', status: 'Pendiente', bg: '#E4F1FA' },
-        { time: '13:00', service: 'Tinte', who: 'Laura Jiménez · con Sofía', status: 'Confirmado', bg: '#75DCCB' },
-        { time: '15:30', service: 'Corte de cabello', who: 'Diego Vargas · con Andrés', status: 'Pendiente', bg: '#E4F1FA' }
+        { time: '9:00 AM', service: 'Corte de cabello', who: 'Ana Rojas · con Sofía', status: 'Confirmado', bg: '#75DCCB' },
+        { time: '10:30 AM', service: 'Manicura', who: 'Carlos Mora · con Lucía', status: 'Pendiente', bg: '#E4F1FA' },
+        { time: '1:00 PM', service: 'Tinte', who: 'Laura Jiménez · con Sofía', status: 'Confirmado', bg: '#75DCCB' },
+        { time: '3:30 PM', service: 'Corte de cabello', who: 'Diego Vargas · con Andrés', status: 'Pendiente', bg: '#E4F1FA' }
       ],
       features: [
-        { title: 'Catálogo', text: 'Sus servicios y productos en un solo lugar, con duración y precio.', icon: 'M3 12V4h8l10 10-8 8zM7.5 7.5h.01' },
+        { title: 'Catálogo', text: 'Sus servicios y productos, con duración y precio. Si un servicio tiene variantes, cada una lleva el suyo.', icon: 'M3 12V4h8l10 10-8 8zM7.5 7.5h.01' },
         { title: 'Agenda', text: 'El horario semanal de cada recurso, con sus franjas y días cerrados.', icon: 'M3 6h18v15H3zM3 10h18M8 3v4M16 3v4' },
-        { title: 'Citas', text: 'Cree, confirme y reprograme citas. Usted decide si se confirman solas.', icon: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2' },
-        { title: 'Clientes', text: 'Cada cliente con su historial de citas.', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-6 8-6s8 2 8 6' },
-        { title: 'Recordatorios', text: 'Recordatorios por correo antes de cada cita, y un correo cuando se confirma, se cancela o se reprograma.', icon: 'M3 5h18v14H3zM3 7l9 6 9-6' },
+        { title: 'Citas', text: 'Cree, confirme y reprograme citas, también las que se repiten. Usted decide si se confirman solas.', icon: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2' },
+        { title: 'Clientes y seguimientos', text: 'Cada cliente con su historial de citas, y las fechas pendientes que no son una cita, como una llamada o una renovación.', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-6 8-6s8 2 8 6' },
+        { title: 'Recordatorios', text: 'Recordatorios por correo de cada cita y cada seguimiento, y un correo cuando una cita se confirma, se cancela o se reprograma.', icon: 'M3 5h18v14H3zM3 7l9 6 9-6' },
         { title: 'Equipo', text: 'Invite a su equipo con tres roles fijos. Las cuentas de su equipo no tienen costo.', icon: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M16 3.5a4 4 0 0 1 0 7M22 21c0-3-1.5-5-4-6' }
       ],
       steps: [
@@ -317,18 +318,18 @@ class Component extends DCLogic {
       ],
       basic: [
         '1 persona que atiende',
-        'Catálogo, agenda, citas y clientes',
+        'Catálogo, agenda, citas, seguimientos y clientes',
         'Recordatorios por correo antes de cada cita',
         'Conexión con su herramienta de chat',
         'Las cuentas de su equipo no tienen costo'
       ],
       plus: [
         'Hasta 10 personas que atienden',
+        'Catálogo, agenda, citas, seguimientos y clientes',
+        'Recordatorios por correo antes de cada cita',
+        'Conexión con su herramienta de chat',
+        'Las cuentas de su equipo no tienen costo',
         'Cada persona más: US$5 + IVA al mes (US$5,65 con IVA)'
-      ],
-      premium: [
-        'Luzmai Assistant',
-        'Varios negocios con una sola cuenta'
       ],
     };
   }

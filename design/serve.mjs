@@ -16,6 +16,7 @@ const types = {
   ".json": "application/json",
   ".svg": "image/svg+xml",
   ".jpg": "image/jpeg",
+  ".png": "image/png",
 };
 
 createServer(async (request, response) => {
