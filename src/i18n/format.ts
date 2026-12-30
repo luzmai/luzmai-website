@@ -39,3 +39,18 @@ export function formatDate(
     timeZone: "America/Costa_Rica",
   }).format(date);
 }
+
+/**
+ * A time of day, "3:30 PM" in both languages, as the app writes it (luzmai-core,
+ * src/lib/i18n/format.ts): es-CR's own "3:30 p. m." is not the app's form. The space does not
+ * break.
+ */
+export function formatTime(hhmm: string): string {
+  return new Intl.DateTimeFormat("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: "UTC",
+  })
+    .format(new Date(`2025-12-04T${hhmm}:00Z`))
+    .replace(/\s/, "\u00a0");
+}

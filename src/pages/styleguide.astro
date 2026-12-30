@@ -84,11 +84,6 @@ const copy = {
     description: "Para quien tiene varios negocios propios.",
     price: "Pronto",
     detail: "Precio por anunciar",
-    intro: "Incluirá:",
-    features: [
-      "Todos sus negocios con una sola cuenta",
-      "Cada negocio con sus propias citas, clientes y equipo",
-    ],
   },
   conditionsLabel: "Condiciones",
   conditions: [
@@ -232,7 +227,11 @@ const propsClass = "text-small text-slate";
             data-surface="dark"
             class="rounded-panel bg-green p-8 text-paper"
           >
-            <CheckList items={copy.premium.features} surface="dark" size="sm" />
+            <CheckList
+              items={["Hasta 10 personas que atienden"]}
+              surface="dark"
+              size="sm"
+            />
           </div>
         </div>
       </section>
@@ -296,8 +295,6 @@ const propsClass = "text-small text-slate";
               description={copy.premium.description}
               price={copy.premium.price}
               priceDetail={copy.premium.detail}
-              featuresIntro={copy.premium.intro}
-              features={copy.premium.features}
             />
           </div>
           <PlanFootnotes label={copy.conditionsLabel} items={copy.conditions} />

@@ -60,7 +60,7 @@ const es = {
       },
     ],
     assistant: {
-      text: "Luzmai Assistant puede responder a sus clientes por usted.",
+      text: "Luzmai Assistant puede responder por usted a los clientes que elija.",
       cta: "Conocer Luzmai Assistant",
     },
   },
@@ -118,11 +118,11 @@ const es = {
     operations: ["Listar ofertas", "Consultar cupos libres", "Crear cita"],
     agenda: "Su agenda en Luzmai",
     // The booking the example conversation creates, as it appears in the agenda.
-    booking: { service: "Corte de cabello", when: "mañana 14:00" },
+    booking: { service: "Corte de cabello", when: "mañana 2:00 PM" },
     note: "Una cita es la misma, la cree su equipo en el panel o su herramienta de chat.",
   },
   // The example beside the flow: a made-up salon, the agenda example's services and free times.
-  // The times are on the 24-hour clock, as the agenda example writes them.
+  // The times are written as the app writes them, as in the agenda example.
   conversation: {
     label: "Ejemplo de conversación",
     initials: "SA",
@@ -135,10 +135,10 @@ const es = {
     services: ["Corte de cabello", "Manicura", "Tinte"],
     serviceChoice: "Corte de cabello.",
     timesQuestion: "Mañana tengo estos horarios disponibles:",
-    times: ["11:30", "14:00", "16:30"],
-    timeChoice: "A las 14:00, por favor.",
+    times: ["11:30 AM", "2:00 PM", "4:30 PM"],
+    timeChoice: "A las 2:00 PM, por favor.",
     confirmation:
-      "Listo. Su cita quedó confirmada: corte de cabello, mañana a las 14:00.",
+      "Listo. Su cita quedó confirmada: corte de cabello, mañana a las 2:00 PM.",
   },
   data: {
     eyebrow: "Sus datos",
@@ -167,7 +167,7 @@ const es = {
       {
         // The claims page's "99,5 %", with a no-break space (U+00A0) so "%" never falls onto a line of its own.
         title: "Disponibilidad y soporte",
-        text: "Procuramos una disponibilidad del 99,5\u00a0%. Primera respuesta en un día hábil.",
+        text: "Procuramos una disponibilidad del 99,5 %. Primera respuesta en un día hábil.",
       },
     ],
   },
@@ -219,7 +219,7 @@ const en: typeof es = {
       },
     ],
     assistant: {
-      text: "Luzmai Assistant can answer your customers for you.",
+      text: "Luzmai Assistant can answer for you the customers you choose.",
       cta: "Learn about Luzmai Assistant",
     },
   },

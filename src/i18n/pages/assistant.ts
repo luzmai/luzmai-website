@@ -11,11 +11,11 @@ const es = {
   meta: {
     title: "Luzmai Assistant — Asistente con inteligencia artificial",
     description:
-      "Un asistente con inteligencia artificial que responde por WhatsApp a sus clientes y agenda, cambia y cancela citas. Se agrega a cualquier plan de Luzmai.",
+      "Un asistente con inteligencia artificial que responde por WhatsApp a los clientes que usted elija y agenda sus citas. Se agrega a cualquier plan.",
   },
   eyebrow: "Luzmai Assistant",
   heading: "Un asistente con inteligencia artificial que conoce su negocio.",
-  lead: "Responde a sus clientes en el WhatsApp de su negocio, y agenda, cambia y cancela citas en la misma agenda de Luzmai Business.",
+  lead: "Responde a los clientes que usted elija en el WhatsApp de su negocio, y agenda, cambia y cancela citas en la misma agenda de Luzmai Business.",
   cta: "Probar Luzmai Business",
   ctaNote: "Luzmai Assistant se agrega a cualquier plan.",
   conversation: {
@@ -24,11 +24,11 @@ const es = {
     initials: "SA",
     business: "Salón Aurora",
     role: "Asistente con inteligencia artificial",
-    // The times are the artboard's, on the 24-hour clock, as the footer's support hours write them.
+    // The times as the app writes them (src/i18n/format.ts, formatTime).
     question: "Hola, ¿tienen espacio mañana para un corte?",
     answer:
-      "¡Hola! Mañana hay espacio a las 10:30 y a las 15:00. ¿Cuál le sirve?",
-    choice: "A las 10:30, por favor.",
+      "¡Hola! Mañana hay espacio a las 10:30\u00a0AM y a las 3:00\u00a0PM. ¿Cuál le sirve?",
+    choice: "A las 10:30\u00a0AM, por favor.",
   },
   ways: {
     eyebrow: "Tres formas de ayudar",
@@ -37,9 +37,9 @@ const es = {
       {
         title: "Para sus clientes",
         soon: false,
-        text: "Atiende el WhatsApp de su negocio con lo que usted ofrece y los horarios que de verdad están libres.",
+        text: "Atiende con lo que usted ofrece y los horarios que de verdad están libres.",
         items: [
-          "Responde qué ofrece y cuánto cuesta",
+          "Responde qué servicios ofrece y sus precios",
           "Agenda, cambia y cancela citas",
           "Usted sigue usando WhatsApp Business en el mismo número",
         ],
@@ -95,7 +95,7 @@ const es = {
     heading: "Empiece con Luzmai Business.",
     body: "Pruébelo 14 días, sin tarjeta. Cuando quiera agregar Luzmai Assistant, escríbanos a soporte@luzmai.com.",
     cta: "Probar Luzmai",
-    note: "Luzmai Assistant es un servicio aparte de Luzmai Business. Meta le cobra directamente a su negocio los mensajes de WhatsApp.",
+    note: "Luzmai Assistant es un servicio aparte de Luzmai Business. Meta le cobra directamente a su negocio los mensajes de WhatsApp que tengan costo.",
   },
 };
 
@@ -103,11 +103,11 @@ const en: typeof es = {
   meta: {
     title: "Luzmai Assistant — AI assistant",
     description:
-      "An AI assistant that answers your customers on WhatsApp and creates, changes, and cancels bookings. An add-on to any Luzmai plan.",
+      "An AI assistant that answers the customers you choose on WhatsApp and creates, changes, and cancels their bookings. An add-on to any plan.",
   },
   eyebrow: "Luzmai Assistant",
   heading: "An AI assistant that knows your business.",
-  lead: "It answers your customers on your business's WhatsApp, and creates, changes, and cancels bookings in the same schedule as Luzmai Business.",
+  lead: "It answers the customers you choose on your business's WhatsApp, and creates, changes, and cancels bookings in the same schedule as Luzmai Business.",
   cta: "Try Luzmai Business",
   ctaNote: "Luzmai Assistant is an add-on to any plan.",
   conversation: {
@@ -129,9 +129,9 @@ const en: typeof es = {
       {
         title: "For your customers",
         soon: false,
-        text: "It answers your business's WhatsApp with what you offer and the times that are truly free.",
+        text: "It answers with what you offer and the times that are truly free.",
         items: [
-          "Answers what you offer and what it costs",
+          "Answers what services you offer and their prices",
           "Creates, changes, and cancels bookings",
           "You keep using WhatsApp Business on the same number",
         ],
@@ -187,7 +187,7 @@ const en: typeof es = {
     heading: "Start with Luzmai Business.",
     body: "Try it for 14 days, no card needed. When you want to add Luzmai Assistant, write to us at soporte@luzmai.com.",
     cta: "Try Luzmai",
-    note: "Luzmai Assistant is a separate service from Luzmai Business. Meta charges your business directly for WhatsApp messages.",
+    note: "Luzmai Assistant is a separate service from Luzmai Business. Meta charges your business directly for the WhatsApp messages that have a cost.",
   },
 };
 

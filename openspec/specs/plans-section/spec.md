@@ -8,7 +8,7 @@ The plans band of luzmai.com: the three plans (Basic, Plus, Premium), their pric
 
 ### Requirement: FR-1 Plans and prices
 
-The section SHALL show Basic, Plus (mint border, "Para equipos" / "For teams"), and Premium (green, "Próximamente" / "Soon"), the later plan for an owner of several businesses. Under the cards a strip SHALL name Luzmai Assistant as added to any plan, with no price. Each price SHALL show the price before IVA, in US dollars, by the month, and beside it the total with IVA (`docs/claims-and-words.md` rule 5), written for the page's language: "US$32,77" in Spanish, "US$32.77" in English.
+The section SHALL show Basic, Plus (mint border, "Para equipos" / "For teams"), and Premium (green, "Próximamente" / "Soon"), the later plan for an owner of several businesses. Under the cards a strip SHALL name Luzmai Assistant as added to any plan, with no price. Premium has no list until it is known what it adds. Each price SHALL show the price before IVA, in US dollars, by the month, and beside it the total with IVA (`docs/claims-and-words.md` rule 5), written for the page's language: "US$32,77" in Spanish, "US$32.77" in English.
 
 #### Scenario: AC-1 Prices in Spanish
 

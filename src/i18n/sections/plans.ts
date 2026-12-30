@@ -60,15 +60,10 @@ const es = {
     description: "Para quien tiene varios negocios propios.",
     price: "Pronto",
     priceDetail: "Precio por anunciar",
-    featuresIntro: "Incluirá:",
-    features: [
-      "Todos sus negocios con una sola cuenta",
-      "Cada negocio con sus propias citas, clientes y equipo",
-    ],
   },
   // An add-on, not a plan. Its price is not published; when it is, it goes in this strip.
   assistant: {
-    text: "Se agrega a cualquier plan. Responde a sus clientes por usted y crea sus citas.",
+    text: "Se agrega a cualquier plan. Responde a los clientes que usted elija y agenda sus citas.",
     cta: "Conocer Luzmai Assistant",
   },
   carousel: {
@@ -81,6 +76,7 @@ const es = {
   conditionsLabel: "Condiciones",
   conditions: [
     "Prueba de 14 días, sin tarjeta.",
+    // True while a business pays by hand: it changes the day a card is charged by itself.
     "Luzmai no le cobra automáticamente.",
     "Cancele cuando quiera.",
   ],
@@ -115,14 +111,9 @@ const en: typeof es = {
     description: "For an owner of several businesses.",
     price: "Coming soon",
     priceDetail: "Price to be announced",
-    featuresIntro: "It will include:",
-    features: [
-      "All your businesses with one account",
-      "Each business with its own bookings, customers, and team",
-    ],
   },
   assistant: {
-    text: "An add-on to any plan. It answers your customers for you and creates their bookings.",
+    text: "An add-on to any plan. It answers the customers you choose and books their appointments.",
     cta: "Learn about Luzmai Assistant",
   },
   carousel: {

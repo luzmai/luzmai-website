@@ -317,7 +317,7 @@ describe("guards for what CI cannot see", () => {
           /<ul class="([^"]*)"/.exec(card)?.[1]?.includes("text-small"),
         ),
         premiumPill: /rounded-full[^"]*\btext-label-sm\b/.test(cards[2] ?? ""),
-      }).toEqual({ lists: [true, true, true], premiumPill: true });
+      }).toEqual({ lists: [true, true, undefined], premiumPill: true });
     },
   );
 });

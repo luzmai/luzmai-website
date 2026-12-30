@@ -67,7 +67,7 @@ Every string a person reads on the page SHALL come from the page's copy file (or
 #### Scenario: AC-12 The note
 
 - **WHEN** a person reads the end of the page
-- **THEN** it says "Luzmai Assistant es un servicio aparte de Luzmai Business. Meta le cobra directamente a su negocio los mensajes de WhatsApp." in Spanish and "Luzmai Assistant is a separate service from Luzmai Business. Meta charges your business directly for WhatsApp messages." in English
+- **THEN** it says "Luzmai Assistant es un servicio aparte de Luzmai Business. Meta le cobra directamente a su negocio los mensajes de WhatsApp que tengan costo." in Spanish and "Luzmai Assistant is a separate service from Luzmai Business. Meta charges your business directly for the WhatsApp messages that have a cost." in English
 
 #### Scenario: AC-8 Same keys in both languages
 

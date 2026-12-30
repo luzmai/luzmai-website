@@ -8,7 +8,7 @@
  * Not Home's picture inside the Business product card (BookingsPreview): that one is three
  * bookings, hidden from assistive technology, with no customers and no free times.
  */
-import { formatDate } from "../../i18n/format";
+import { formatDate, formatTime } from "../../i18n/format";
 import business from "../../i18n/pages/business";
 import type { Lang } from "../../i18n/routing";
 import Pill from "../Pill.astro";
@@ -20,24 +20,13 @@ interface Props {
 const { lang } = Astro.props;
 const copy = business[lang].agenda;
 
-// The artboard draws "jue, 4 dic", a Thursday, which 4 December is in 2025. Spanish keeps the
-// artboard's 24-hour clock ("09:00"); English takes en-US's own 12-hour clock ("9:00 AM"), as the
-// footer's hours write it. The time column is as wide as each language's longest
-// time ("10:30", "10:30 AM") and never wraps.
+// The artboard draws "jue, 4 dic", a Thursday, which 4 December is in 2025.
 const day = "2025-12-04";
 const today = formatDate(new Date(`${day}T12:00:00-06:00`), lang, {
   weekday: "short",
   day: "numeric",
   month: "short",
 });
-const clock: Intl.DateTimeFormatOptions =
-  lang === "es" ? { hour: "2-digit", hourCycle: "h23" } : { hour: "numeric" };
-const time = (hhmm: string) =>
-  formatDate(new Date(`${day}T${hhmm}:00-06:00`), lang, {
-    ...clock,
-    minute: "2-digit",
-  });
-
 const states = {
   confirmed: { label: copy.confirmed, tone: "mint" },
   pending: { label: copy.pending, tone: "line" },
@@ -52,7 +41,7 @@ const rows = copy.bookings.map((booking, index) => ({
   ...booking,
   ...schedule[index],
 }));
-const free = ["11:30", "14:00", "16:30"].map(time);
+const free = ["11:30", "14:00", "16:30"].map(formatTime);
 ---
 
 <div
@@ -74,7 +63,7 @@ const free = ["11:30", "14:00", "16:30"].map(time);
             lang === "es" ? "w-12" : "w-18",
           ]}
         >
-          {time(row.at)}
+          {formatTime(row.at)}
         </span>
         <span class="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-1">
           <span class="flex min-w-0 flex-col">
