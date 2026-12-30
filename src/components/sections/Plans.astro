@@ -1,11 +1,13 @@
 ---
 /*
- * The plans band (Inicio, "Planes"): Basic, Plus (the featured one), and Premium, then Luzmai
- * Assistant, which is added to any of them, and the conditions that hold for every plan. One section with its own copy (src/i18n/sections/plans.ts),
+ * The plans band (Inicio, "Planes"): Basic, Plus (the featured one), and the calculator, which
+ * says the plan and the price for a number of people, then Luzmai Assistant, which is added to any
+ * plan, and the conditions that hold for every plan. One section with its own copy (src/i18n/sections/plans.ts),
  * shown as it is on the home page and the Business page. Its id is the plans anchor the header's
  * "Planes" links to. It has no outer margin: the page sets the space around it.
  *
- * From lg the plans are a grid of three. Below lg they are a carousel: one row that scrolls
+ * From lg the plans and the calculator are a grid of three. Below lg the calculator comes first, in
+ * sight under the title, and the plans are a carousel under it: one row that scrolls
  * sideways edge to edge, with native scroll snap holding the current card in the center and its
  * neighbours peeking at both sides; each card's snap stop keeps a fast swipe from passing it. The
  * spacers before and after the cards (the track's ::before and ::after) let the first and the last
@@ -17,9 +19,12 @@
 import type { ComponentProps } from "astro/types";
 import { formatPrice } from "../../i18n/format";
 import type { Lang } from "../../i18n/routing";
-import plans, { planNames, planPrices } from "../../i18n/sections/plans";
+import { planNames } from "../../i18n/plan-names";
+import plans from "../../i18n/sections/plans";
 import { localizedLinks, plansAnchor, useTranslations } from "../../i18n/ui";
+import { planPrices } from "../../plans/price";
 import Button from "../Button.astro";
+import PlanCalculator from "../PlanCalculator.astro";
 import PlanCard from "../PlanCard.astro";
 import PlanFootnotes from "../PlanFootnotes.astro";
 import SectionHeader from "../SectionHeader.astro";
@@ -43,8 +48,8 @@ const cards: ComponentProps<typeof PlanCard>[] = [
     priceSuffix: copy.perMonth,
     priceDetail: copy.withTax(usd(basic.total)),
     cta: { label: t("tryLuzmai"), href: links.signUpBasic },
-    featuresIntro: copy.basic.featuresIntro,
-    features: copy.basic.features,
+    featuresIntro: copy.featuresIntro,
+    features: [copy.basic.people, ...copy.features],
   },
   {
     name: planNames.plus,
@@ -55,19 +60,12 @@ const cards: ComponentProps<typeof PlanCard>[] = [
     priceSuffix: copy.perMonth,
     priceDetail: copy.withTax(usd(plus.total)),
     cta: { label: t("tryLuzmai"), href: links.signUpPlus },
-    featuresIntro: copy.plus.featuresIntro,
+    featuresIntro: copy.featuresIntro,
     features: [
-      ...copy.plus.features,
+      copy.plus.people,
+      ...copy.features,
       copy.plus.extraPerson(usd(extraPerson.price), usd(extraPerson.total)),
     ],
-  },
-  {
-    name: planNames.premium,
-    tone: "premium",
-    pill: { label: t("soon"), tone: "mint", caps: true, size: "sm" },
-    description: copy.premium.description,
-    price: copy.premium.price,
-    priceDetail: copy.premium.priceDetail,
   },
 ];
 const start = Math.max(
@@ -79,79 +77,82 @@ const start = Math.max(
 <section id={plansAnchor[lang]} class="bg-mist px-gutter">
   <div class="mx-auto flex max-w-page flex-col gap-12 py-section">
     <SectionHeader eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
-    <div
-      data-plans
-      data-label={copy.eyebrow}
-      data-role-description={copy.carousel.roleDescription}
-      class="flex flex-col gap-8"
-    >
+    <div class="grid gap-6 max-lg:gap-8 lg:grid-cols-3">
       <div
-        data-plans-track
-        data-start={start}
-        class="grid gap-6 lg:grid-cols-3 max-lg:-mx-gutter max-lg:-my-2 max-lg:flex max-lg:snap-x max-lg:snap-mandatory max-lg:gap-4 max-lg:overflow-x-auto max-lg:py-2 max-lg:[scrollbar-width:none] max-lg:[--plan:min(100%_-_2*var(--spacing-gutter),--spacing(96))] max-lg:*:w-(--plan) max-lg:*:shrink-0 max-lg:*:snap-center max-lg:*:snap-always max-lg:data-moving:*:snap-normal max-lg:before:w-[calc((100%_-_var(--plan))/2_-_--spacing(4))] max-lg:before:shrink-0 max-lg:after:w-[calc((100%_-_var(--plan))/2_-_--spacing(4))] max-lg:after:shrink-0"
+        data-plans
+        data-label={copy.eyebrow}
+        data-role-description={copy.carousel.roleDescription}
+        class="flex min-w-0 flex-col gap-8 lg:col-span-2"
       >
-        {cards.map((card) => (
-          <PlanCard {...card} />
-        ))}
-      </div>
-      <div
-        data-plans-controls
-        class="invisible flex items-center justify-center gap-4 data-ready:visible lg:hidden"
-      >
-        <button
-          type="button"
-          aria-label={copy.carousel.previous}
-          data-plans-step="-1"
-          class="grid size-11 cursor-pointer place-items-center rounded-full bg-navy text-paper aria-disabled:cursor-default aria-disabled:bg-navy/40"
+        <div
+          data-plans-track
+          data-start={start}
+          class="grid gap-6 lg:grow lg:grid-cols-2 max-lg:-mx-gutter max-lg:-my-2 max-lg:flex max-lg:snap-x max-lg:snap-mandatory max-lg:gap-4 max-lg:overflow-x-auto max-lg:py-2 max-lg:[scrollbar-width:none] max-lg:[--plan:min(100%_-_2*var(--spacing-gutter),--spacing(96))] max-lg:*:w-(--plan) max-lg:*:shrink-0 max-lg:*:snap-center max-lg:*:snap-always max-lg:data-moving:*:snap-normal max-lg:before:w-[calc((100%_-_var(--plan))/2_-_--spacing(4))] max-lg:before:shrink-0 max-lg:after:w-[calc((100%_-_var(--plan))/2_-_--spacing(4))] max-lg:after:shrink-0"
         >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="size-5"
-          >
-            <path d="M19 12H5M11 6l-6 6 6 6"></path>
-          </svg>
-        </button>
-        <div class="flex items-center rounded-full bg-navy/80 px-1">
-          {cards.map((card, index) => (
-            <button
-              type="button"
-              aria-label={copy.carousel.show(card.name)}
-              aria-current={index === start ? "true" : "false"}
-              data-plans-dot
-              data-position={copy.carousel.position(index + 1, cards.length)}
-              class="group relative grid h-6 w-6 cursor-pointer place-items-center rounded-full any-pointer-coarse:after:absolute any-pointer-coarse:after:inset-x-0 any-pointer-coarse:after:-inset-y-2.5"
-            >
-              <span class="block size-1.5 rounded-full bg-paper/50 transition-[width] duration-300 group-aria-[current=true]:w-4.5 group-aria-[current=true]:bg-paper" />
-            </button>
+          {cards.map((card) => (
+            <PlanCard {...card} />
           ))}
         </div>
-        <button
-          type="button"
-          aria-label={copy.carousel.next}
-          data-plans-step="1"
-          class="grid size-11 cursor-pointer place-items-center rounded-full bg-navy text-paper aria-disabled:cursor-default aria-disabled:bg-navy/40"
+        <div
+          data-plans-controls
+          class="invisible flex items-center justify-center gap-4 data-ready:visible lg:hidden"
         >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="size-5"
+          <button
+            type="button"
+            aria-label={copy.carousel.previous}
+            data-plans-step="-1"
+            class="grid size-11 cursor-pointer place-items-center rounded-full bg-navy text-paper aria-disabled:cursor-default aria-disabled:bg-navy/40"
           >
-            <path d="M5 12h14M13 6l6 6-6 6"></path>
-          </svg>
-        </button>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="size-5"
+            >
+              <path d="M19 12H5M11 6l-6 6 6 6"></path>
+            </svg>
+          </button>
+          <div class="flex items-center rounded-full bg-navy/80 px-1">
+            {cards.map((card, index) => (
+              <button
+                type="button"
+                aria-label={copy.carousel.show(card.name)}
+                aria-current={index === start ? "true" : "false"}
+                data-plans-dot
+                data-position={copy.carousel.position(index + 1, cards.length)}
+                class="group relative grid h-6 w-6 cursor-pointer place-items-center rounded-full any-pointer-coarse:after:absolute any-pointer-coarse:after:inset-x-0 any-pointer-coarse:after:-inset-y-2.5"
+              >
+                <span class="block size-1.5 rounded-full bg-paper/50 transition-[width] duration-300 group-aria-[current=true]:w-4.5 group-aria-[current=true]:bg-paper" />
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            aria-label={copy.carousel.next}
+            data-plans-step="1"
+            class="grid size-11 cursor-pointer place-items-center rounded-full bg-navy text-paper aria-disabled:cursor-default aria-disabled:bg-navy/40"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="size-5"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </button>
+        </div>
+        <p data-plans-status aria-live="polite" class="sr-only"></p>
       </div>
-      <p data-plans-status aria-live="polite" class="sr-only"></p>
+      <PlanCalculator lang={lang} class="max-lg:order-first" />
     </div>
     <div class="flex flex-col items-start justify-between gap-6 rounded-card bg-paper p-8 shadow-card lg:flex-row lg:items-center">
       <div class="flex flex-col gap-2">

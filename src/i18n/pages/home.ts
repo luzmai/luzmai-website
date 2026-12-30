@@ -47,14 +47,30 @@ const es = {
     play: "Reanudar los videos",
   },
   products: {
-    title: "Un mismo propósito, devolverle tiempo.",
+    title: ["Le escriben de noche.", "La cita amanece en su agenda."],
+    scene: {
+      label:
+        "Ejemplo: a las 9:04 de la noche una clienta pide una cita por mensaje, el asistente se la agenda y la cita aparece en la agenda del negocio",
+      initials: "SA",
+      business: "Salón Aurora",
+      time: "Hoy, 9:04 PM",
+      // As Luzmai Assistant writes, in the order it follows: the customer's messages are the odd ones.
+      messages: [
+        "Hola, quiero un corte mañana a las 10:30. Soy Mariana Solís, 8888\u00a01001.",
+        "Hola, le escribe el asistente de inteligencia artificial de Salón Aurora. Corte de cabello, mañana a las 10:30\u00a0a.\u00a0m. ¿Me confirma si está correcto?",
+        "Sí, gracias.",
+        "Su cita quedó registrada, a nombre de Mariana Solís.",
+      ],
+    },
+    more: "Conocer más",
+    about: (product: string) => `sobre ${product}`,
     business: {
       statement:
-        "Su agenda, sus servicios, sus clientes y su equipo, en un solo lugar.",
+        "Su agenda, su equipo, sus clientes, sus seguimientos y mucho más.",
     },
+    // It answers only the people the business lists: "a todos" is written the day the app offers it.
     assistant: {
-      statement:
-        "Un asistente con inteligencia artificial que conoce su negocio.",
+      statement: "Responde y agenda citas en su WhatsApp, a quien usted elija.",
     },
   },
   story: {
@@ -85,13 +101,31 @@ const en: typeof es = {
     play: "Resume the videos",
   },
   products: {
-    title: "One purpose: to give you back your time.",
+    title: [
+      "They write at night.",
+      "The booking is in your schedule by morning.",
+    ],
+    scene: {
+      label:
+        "Example: at 9:04 at night a customer asks for a booking by message, the assistant books it, and the booking appears in the business's schedule",
+      initials: "SA",
+      business: "Salón Aurora",
+      time: "Today, 9:04 PM",
+      messages: [
+        "Hi, I'd like a haircut tomorrow at 10:30. I'm Mariana Solís, 8888\u00a01001.",
+        "Hello, you are chatting with the artificial intelligence assistant of Salón Aurora. Haircut, tomorrow at 10:30\u00a0a.\u00a0m. Do you confirm this booking?",
+        "Yes, thank you.",
+        "Your booking is made, under the name Mariana Solís.",
+      ],
+    },
+    more: "Learn more",
+    about: (product: string) => `about ${product}`,
     business: {
-      statement:
-        "Your schedule, your services, your customers, and your team, in one place.",
+      statement: "Your schedule, team, customers, follow-ups, and much more.",
     },
     assistant: {
-      statement: "An AI assistant that knows your business.",
+      statement:
+        "It answers and books on your WhatsApp, for whoever you choose.",
     },
   },
   story: {

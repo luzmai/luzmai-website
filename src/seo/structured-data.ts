@@ -12,8 +12,10 @@ import type {
   Thing,
 } from "schema-dts";
 import type { Lang } from "../i18n/routing";
-import plans, { planNames, planPrices } from "../i18n/sections/plans";
+import { planNames } from "../i18n/plan-names";
+import plans from "../i18n/sections/plans";
 import { ui } from "../i18n/ui";
+import { planPrices } from "../plans/price";
 
 const organizationId = (site: URL) => new URL("/#organization", site).href;
 
@@ -64,7 +66,7 @@ function offer(plan: "basic" | "plus", lang: Lang, url: string): Offer {
 
 /**
  * Luzmai Business on its own page, in that page's language: the page's description, and Basic and
- * Plus with their prices. Premium has no price yet, so it is not an offer.
+ * Plus with their prices.
  */
 export function softwareApplication(
   site: URL,

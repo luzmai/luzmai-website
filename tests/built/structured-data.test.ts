@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { planPrices } from "../../src/i18n/sections/plans";
+import { planPrices } from "../../src/plans/price";
 import { builtPages } from "./dist";
 
 /*

@@ -15,8 +15,8 @@ function count(text: string, word: string): number {
 
 describe("What comes later keeps its mark, and nothing else has it", () => {
   it.each([
-    ["index.html", "Próximamente", 1],
-    ["business.html", "Próximamente", 1],
+    ["index.html", "Próximamente", 0],
+    ["business.html", "Próximamente", 0],
     ["assistant.html", "Próximamente", 2],
   ])("in Spanish on %s", (page, word, times) => {
     expect(count(words(page), word)).toBe(times);

@@ -26,15 +26,15 @@ alwaysApply: true
 
 The glossary's words, in both languages, with no synonyms. The ones a page of the site uses most:
 
-| Thing                      | Español              | English              | Never                                            |
-| -------------------------- | -------------------- | -------------------- | ------------------------------------------------ |
-| The app                    | Luzmai Business      | Luzmai Business      | Luzmai Negocios, LB, translated or shortened     |
-| The brand                  | Luzmai               | Luzmai               | an initialism                                    |
-| A booking                  | cita / citas         | booking / bookings   | another word for the same thing on the same page |
-| The plans                  | Basic, Plus, Premium | Basic, Plus, Premium | Básico, Más, Prémium, Starter, Team              |
-| The offer on Basic or Plus | precio fundador      | founding price       | Founder, Fundadores                              |
-| The trial                  | prueba               | trial                | período de prueba, demo, versión gratuita        |
-| The tax                    | IVA                  | IVA                  | VAT, impuesto                                    |
+| Thing                      | Español         | English            | Never                                            |
+| -------------------------- | --------------- | ------------------ | ------------------------------------------------ |
+| The app                    | Luzmai Business | Luzmai Business    | Luzmai Negocios, LB, translated or shortened     |
+| The brand                  | Luzmai          | Luzmai             | an initialism                                    |
+| A booking                  | cita / citas    | booking / bookings | another word for the same thing on the same page |
+| The plans                  | Basic, Plus     | Basic, Plus        | Básico, Más, Premium, Starter, Team              |
+| The offer on Basic or Plus | precio fundador | founding price     | Founder, Fundadores                              |
+| The trial                  | prueba          | trial              | período de prueba, demo, versión gratuita        |
+| The tax                    | IVA             | IVA                | VAT, impuesto                                    |
 
 Product and plan names are names: the same in Spanish and English, never translated. A word the glossary does not hold is asked for before it is written; it is not invented on a page.
 

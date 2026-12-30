@@ -23,12 +23,12 @@ The site SHALL serve the assistant page at `/assistant` in Spanish and at `/en/a
 
 ### Requirement: FR-2 The sections follow the artboard
 
-The page SHALL hold, in this order: the hero (label, one `h1`, lead, "Probar Luzmai Business" with its note, the example conversation); "Tres formas de ayudar" (three cards with the 1-of-3 dot marker and three checked lines each; the second and the third, which come later, with the "Próximamente" / "Soon" pill); "Una sola agenda" on navy with "Cómo se comporta"; "Lo que viene después" (two items); the closing (rose box with typing dots, heading, paragraph, "Probar Luzmai"); and the note.
+The page SHALL hold, in this order: the hero (label, one `h1`, lead, "Probar Luzmai Business" with its note, the example conversation); "Tres formas de ayudar" (three cards with the 1-of-3 dot marker and three checked lines each; the second and the third, which come later, with the "Próximamente" / "Soon" pill); "Una sola agenda" on navy with "Cómo se comporta"; the closing (rose box with typing dots, heading, paragraph, "Probar Luzmai"); and the note.
 
 #### Scenario: AC-3 Structure
 
 - **WHEN** the built page is read as an accessibility tree, in either language
-- **THEN** it has one `h1`, then `h2` for each of the four following sections, and `h3` for the three cards and the two later items, with no skipped level
+- **THEN** it has one `h1`, then `h2` for each of the three following sections, and `h3` for the three cards, with no skipped level
 
 #### Scenario: AC-4 Layout at a wide and a narrow width
 
@@ -62,7 +62,7 @@ The typing dots in the conversation and in the closing box SHALL animate with CS
 
 ### Requirement: FR-5 The copy says what exists today and marks what comes later
 
-Every string a person reads on the page SHALL come from the page's copy file (or the header's `soon` key), in Spanish and in English, with the same keys in both. What Luzmai Assistant does today SHALL be in the present tense; what comes later SHALL be in the future and carry the pill or be under "Después" / "Later". The page SHALL show no price and no date, and SHALL end with the note.
+Every string a person reads on the page SHALL come from the page's copy file (or the header's `soon` key), in Spanish and in English, with the same keys in both. What Luzmai Assistant does today SHALL be in the present tense; what comes later SHALL be in the future and carry the pill. The page SHALL show no price and no date, and SHALL end with the note.
 
 #### Scenario: AC-12 The note
 

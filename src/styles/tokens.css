@@ -111,6 +111,10 @@
   --shadow-card:
     0 2px 5px -1px color-mix(in srgb, var(--color-navy) 14%, transparent),
     0 1px 3px -1px color-mix(in srgb, var(--color-ink) 16%, transparent);
+  /* What floats over a photo in Home's products scene: the same navy, deeper and softer. */
+  --shadow-float:
+    0 24px 48px -16px color-mix(in srgb, var(--color-navy) 18%, transparent),
+    0 4px 12px color-mix(in srgb, var(--color-navy) 6%, transparent);
 }
 
 /* One section spacing for every page: py-section grows to the wide value from Tailwind's lg width,

@@ -77,20 +77,6 @@ const es = {
       "Usted elige a quién le responde.",
     ],
   },
-  later: {
-    eyebrow: "Después",
-    title: "Lo que viene después.",
-    items: [
-      {
-        title: "Enlaces de pago",
-        text: "Para que sus clientes paguen una cita desde la conversación.",
-      },
-      {
-        title: "Campañas programadas",
-        text: "Mensajes a sus clientes con las herramientas que usted ya usa, como ManyChat o n8n, o por API.",
-      },
-    ],
-  },
   closing: {
     heading: "Empiece con Luzmai Business.",
     body: "Pruébelo 14 días, sin tarjeta. Cuando quiera agregar Luzmai Assistant, escríbanos a soporte@luzmai.com.",
@@ -167,20 +153,6 @@ const en: typeof es = {
       "It says it is an AI assistant.",
       "It emails you when a customer needs a person.",
       "You choose who it answers.",
-    ],
-  },
-  later: {
-    eyebrow: "Later",
-    title: "What comes later.",
-    items: [
-      {
-        title: "Payment links",
-        text: "So your customers can pay for a booking from the conversation.",
-      },
-      {
-        title: "Scheduled campaigns",
-        text: "Messages to your customers through the tools you already use, such as ManyChat or n8n, or through the API.",
-      },
     ],
   },
   closing: {

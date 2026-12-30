@@ -151,20 +151,6 @@ const links = localizedLinks(lang);
     </div>
   </section>
 
-  <section class="px-gutter pt-section">
-    <div class="mx-auto flex max-w-page flex-col gap-12">
-      <SectionHeader eyebrow={copy.later.eyebrow} title={copy.later.title} />
-      <div class="grid lg:grid-cols-2 lg:gap-x-10">
-        {copy.later.items.map((item) => (
-          <div class="flex flex-col gap-2 border-t border-line py-8">
-            <h3 class="text-subtitle">{item.title}</h3>
-            <p class="text-body text-slate">{item.text}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <section aria-labelledby="closing-heading" class="px-gutter py-section">
     <div class="mx-auto flex max-w-page flex-col gap-16">
       <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-x-20">

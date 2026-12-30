@@ -9,13 +9,12 @@ import Button from "../components/Button.astro";
 import CheckList from "../components/CheckList.astro";
 import Eyebrow from "../components/Eyebrow.astro";
 import Pill from "../components/Pill.astro";
+import PlanCalculator from "../components/PlanCalculator.astro";
 import PlanCard from "../components/PlanCard.astro";
 import PlanFootnotes from "../components/PlanFootnotes.astro";
-import ProductCard from "../components/ProductCard.astro";
+import ProductRow from "../components/ProductRow.astro";
 import SectionHeader from "../components/SectionHeader.astro";
 import StoryBlock from "../components/StoryBlock.astro";
-import BookingsPreview from "../components/home/BookingsPreview.astro";
-import ChatPreview from "../components/home/ChatPreview.astro";
 import { formatPrice } from "../i18n/format";
 import type { Lang } from "../i18n/routing";
 import { localizedLinks } from "../i18n/ui";
@@ -44,15 +43,16 @@ const copy = {
   forTeams: "Para equipos",
   confirmed: "Confirmado",
   pending: "Pendiente",
+  more: "Conocer más",
+  about: (product: string) => `sobre ${product}`,
   business: {
     name: "Luzmai Business",
     statement:
-      "Su agenda, sus servicios, sus clientes y su equipo, en un solo lugar.",
+      "Su agenda, su equipo, sus clientes, sus seguimientos y mucho más.",
   },
   assistant: {
     name: "Luzmai Assistant",
-    statement:
-      "Un asistente con inteligencia artificial que conoce su negocio.",
+    statement: "Responde y agenda citas en su WhatsApp, a quien usted elija.",
     cta: "Conocer Luzmai Assistant",
   },
   perMonth: "+ IVA al mes",
@@ -73,17 +73,11 @@ const copy = {
     name: "Plus",
     description:
       "Para un negocio con personal: un spa, un salón, una academia.",
-    intro: "Todo lo de Basic, más:",
+    intro: "Incluye:",
     features: [
       "Hasta 10 personas que atienden",
       `Cada persona más: ${usd(5)} + IVA al mes (${usd(5.65)} con IVA)`,
     ],
-  },
-  premium: {
-    name: "Premium",
-    description: "Para quien tiene varios negocios propios.",
-    price: "Pronto",
-    detail: "Precio por anunciar",
   },
   conditionsLabel: "Condiciones",
   conditions: [
@@ -236,33 +230,31 @@ const propsClass = "text-small text-slate";
         </div>
       </section>
 
-      <section class={sectionClass} aria-labelledby="sg-product-card">
-        <h2 id="sg-product-card" class={nameClass}>
-          ProductCard
+      <section class={sectionClass} aria-labelledby="sg-product-row">
+        <h2 id="sg-product-row" class={nameClass}>
+          ProductRow
         </h2>
-        <div class="grid gap-5 lg:grid-cols-2">
-          <ProductCard
+        <div>
+          <ProductRow
             href={links.business}
-            tone="navy"
             name={copy.business.name}
             statement={copy.business.statement}
-          >
-            <BookingsPreview lang={lang} />
-          </ProductCard>
-          <ProductCard
+            more={copy.more}
+            about={copy.about(copy.business.name)}
+          />
+          <ProductRow
             href={links.assistant}
-            tone="rose"
             name={copy.assistant.name}
             statement={copy.assistant.statement}
-          >
-            <ChatPreview lang={lang} />
-          </ProductCard>
+            more={copy.more}
+            about={copy.about(copy.assistant.name)}
+          />
         </div>
       </section>
 
       <section class={sectionClass} aria-labelledby="sg-plan-card">
         <h2 id="sg-plan-card" class={nameClass}>
-          PlanCard, PlanFootnotes
+          PlanCard, PlanCalculator, PlanFootnotes
         </h2>
         <div class="flex flex-col gap-12 rounded-card bg-mist p-6 sm:p-8">
           <div class="grid gap-6 lg:grid-cols-3">
@@ -288,14 +280,7 @@ const propsClass = "text-small text-slate";
               featuresIntro={copy.plus.intro}
               features={copy.plus.features}
             />
-            <PlanCard
-              name={copy.premium.name}
-              tone="premium"
-              pill={{ label: copy.soon, tone: "mint", caps: true, size: "sm" }}
-              description={copy.premium.description}
-              price={copy.premium.price}
-              priceDetail={copy.premium.detail}
-            />
+            <PlanCalculator lang={lang} />
           </div>
           <PlanFootnotes label={copy.conditionsLabel} items={copy.conditions} />
         </div>
