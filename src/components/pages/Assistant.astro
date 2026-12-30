@@ -1,6 +1,6 @@
 ---
 /*
- * The Luzmai Assistant coming-soon page, in the language of its URL: src/pages/assistant.astro and
+ * The Luzmai Assistant page, in the language of its URL: src/pages/assistant.astro and
  * src/pages/en/assistant.astro both render it. Layout from design/canvas/Assistant.dc.html; values
  * from the tokens.
  */
@@ -31,12 +31,7 @@ const links = localizedLinks(lang);
   <section class="px-gutter pt-8 pb-section">
     <div class="mx-auto grid max-w-page items-center gap-12 lg:grid-cols-11 lg:gap-x-16">
       <div class="flex flex-col gap-6 lg:col-span-5">
-        <Eyebrow>
-          {copy.eyebrow}{" "}
-          <span class="ms-1 inline-flex align-middle">
-            <Pill caps>{t("soon")}</Pill>
-          </span>
-        </Eyebrow>
+        <Eyebrow>{copy.eyebrow}</Eyebrow>
         <h1 class="text-display text-slate">{copy.heading}</h1>
         <p class="max-w-xl text-lead text-slate">{copy.lead}</p>
         <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -111,7 +106,14 @@ const links = localizedLinks(lang);
                 />
               ))}
             </svg>
-            <h3 class="text-subtitle">{card.title}</h3>
+            <div class="flex min-h-8 flex-wrap items-center gap-3">
+              <h3 class="text-subtitle">{card.title}</h3>
+              {card.soon && (
+                <Pill caps size="sm">
+                  {t("soon")}
+                </Pill>
+              )}
+            </div>
             <p class="text-body text-slate lg:min-h-18">{card.text}</p>
             <div class="border-t border-line pt-4">
               <CheckList items={card.items} />

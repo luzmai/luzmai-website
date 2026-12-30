@@ -1,13 +1,9 @@
 /*
- * The assistant page's copy. Spanish is the Assistant artboard's, word for word
- * (design/canvas/Assistant.dc.html, the cards, the manners and the later items from its data
- * block). The meta title is the product's name and the header's summary of it (src/i18n/ui.ts); the
- * meta description is the heading and the lead, shortened, with the header's "Próximamente". "Próximamente" is the header's `soon` key in
- * src/i18n/ui.ts. The shape is home.ts's: `en` is typed as `typeof es`.
- *
- * The English says what Luzmai Assistant will do, never that it is available now: the product is
- * in development (the note), and the English carries the same claim as the Spanish, not a stronger
- * one (docs/claims-and-words.md).
+ * The assistant page's copy. The first card is what Luzmai Assistant does today; the other two are
+ * what comes later, so each carries the header's `soon` word (src/i18n/ui.ts) and is written in
+ * the future. No price is published: when it is, it goes in the hero's note and in the plans'
+ * strip (src/i18n/sections/plans.ts). The shape is home.ts's: `en` is typed as `typeof es`, and
+ * carries the same claim as the Spanish, not a stronger one (docs/claims-and-words.md).
  */
 import type { Lang } from "../routing";
 
@@ -15,13 +11,13 @@ const es = {
   meta: {
     title: "Luzmai Assistant — Asistente con inteligencia artificial",
     description:
-      "Un asistente con inteligencia artificial que conoce su negocio. Atiende a sus clientes, le responde a usted y acompaña a su equipo. Próximamente.",
+      "Un asistente con inteligencia artificial que responde por WhatsApp a sus clientes y agenda, cambia y cancela citas. Se agrega a cualquier plan de Luzmai.",
   },
   eyebrow: "Luzmai Assistant",
   heading: "Un asistente con inteligencia artificial que conoce su negocio.",
-  lead: "Trabaja con la misma agenda, los mismos servicios y los mismos clientes de Luzmai Business. Atiende a sus clientes, le responde a usted y acompaña a su equipo.",
+  lead: "Responde a sus clientes en el WhatsApp de su negocio, y agenda, cambia y cancela citas en la misma agenda de Luzmai Business.",
   cta: "Probar Luzmai Business",
-  ctaNote: "Su agenda puede empezar hoy.",
+  ctaNote: "Luzmai Assistant se agrega a cualquier plan.",
   conversation: {
     label:
       "Ejemplo de una conversación: un cliente pide una cita y el asistente le ofrece los horarios libres",
@@ -40,16 +36,18 @@ const es = {
     cards: [
       {
         title: "Para sus clientes",
+        soon: false,
         text: "Atiende el WhatsApp de su negocio con lo que usted ofrece y los horarios que de verdad están libres.",
         items: [
           "Responde qué ofrece y cuánto cuesta",
           "Agenda, cambia y cancela citas",
-          "Habla con las palabras de su negocio",
+          "Usted sigue usando WhatsApp Business en el mismo número",
         ],
       },
       {
         title: "Para usted",
-        text: "Su asistente personal. Pregúntele lo que necesita saber de su negocio, sin abrir una pantalla.",
+        soon: true,
+        text: "Su asistente personal. Podrá preguntarle lo que necesita saber de su negocio, sin abrir una pantalla.",
         items: [
           "Su agenda del día y de la semana",
           "Cómo va el mes",
@@ -58,11 +56,12 @@ const es = {
       },
       {
         title: "Para su equipo",
-        text: "Dentro de Luzmai Business, acompaña a quien está aprendiendo y hace el trabajo repetido.",
+        soon: true,
+        text: "Dentro de Luzmai Business, acompañará a quien está aprendiendo y hará el trabajo repetido.",
         items: [
-          "Crea servicios cuando se lo piden",
-          "Explica cómo se usa cada pantalla",
-          "Lleva a donde hace falta",
+          "Creará servicios cuando se lo pidan",
+          "Explicará cómo se usa cada pantalla",
+          "Llevará a donde hace falta",
         ],
       },
     ],
@@ -74,8 +73,8 @@ const es = {
     mannersTitle: "Cómo se comporta",
     manners: [
       "Dice que es un asistente con inteligencia artificial.",
-      "Le pasa la conversación a su equipo cuando hace falta.",
-      "Usa sus palabras: cita o reserva, cliente o paciente.",
+      "Le avisa por correo cuando un cliente necesita a una persona.",
+      "Responde solo a quien usted elija.",
     ],
   },
   later: {
@@ -93,10 +92,10 @@ const es = {
     ],
   },
   closing: {
-    heading: "Empiece hoy con Luzmai Business.",
-    body: "Su agenda, sus servicios y sus clientes pueden estar en Luzmai desde hoy. Luzmai Assistant trabajará con lo que usted ya tiene.",
+    heading: "Empiece con Luzmai Business.",
+    body: "Pruébelo 14 días, sin tarjeta. Cuando quiera agregar Luzmai Assistant, escríbanos a soporte@luzmai.com.",
     cta: "Probar Luzmai",
-    note: "Luzmai Assistant está en desarrollo. Lo que describe esta página puede cambiar antes de su lanzamiento. Precio por anunciar.",
+    note: "Luzmai Assistant es un servicio aparte de Luzmai Business. Meta le cobra directamente a su negocio los mensajes de WhatsApp.",
   },
 };
 
@@ -104,13 +103,13 @@ const en: typeof es = {
   meta: {
     title: "Luzmai Assistant — AI assistant",
     description:
-      "An AI assistant that will know your business. It will attend to your customers, answer you, and support your team. Coming soon.",
+      "An AI assistant that answers your customers on WhatsApp and creates, changes, and cancels bookings. An add-on to any Luzmai plan.",
   },
   eyebrow: "Luzmai Assistant",
-  heading: "An AI assistant that will know your business.",
-  lead: "It will work with the same schedule, the same services, and the same customers as Luzmai Business. It will attend to your customers, answer you, and support your team.",
+  heading: "An AI assistant that knows your business.",
+  lead: "It answers your customers on your business's WhatsApp, and creates, changes, and cancels bookings in the same schedule as Luzmai Business.",
   cta: "Try Luzmai Business",
-  ctaNote: "Your schedule can start today.",
+  ctaNote: "Luzmai Assistant is an add-on to any plan.",
   conversation: {
     label:
       "Example of a conversation: a customer asks for a booking and the assistant offers the free times",
@@ -129,15 +128,17 @@ const en: typeof es = {
     cards: [
       {
         title: "For your customers",
-        text: "It will answer your business's WhatsApp with what you offer and the times that are truly free.",
+        soon: false,
+        text: "It answers your business's WhatsApp with what you offer and the times that are truly free.",
         items: [
           "Answers what you offer and what it costs",
           "Creates, changes, and cancels bookings",
-          "Speaks in your business's words",
+          "You keep using WhatsApp Business on the same number",
         ],
       },
       {
         title: "For you",
+        soon: true,
         text: "Your personal assistant. You will be able to ask it what you need to know about your business, without opening a screen.",
         items: [
           "Your schedule for the day and the week",
@@ -147,24 +148,25 @@ const en: typeof es = {
       },
       {
         title: "For your team",
+        soon: true,
         text: "Inside Luzmai Business, it will guide whoever is learning and do the repetitive work.",
         items: [
-          "Creates services when asked",
-          "Explains how each screen is used",
-          "Takes people where they need to go",
+          "Will create services when asked",
+          "Will explain how each screen is used",
+          "Will take people where they need to go",
         ],
       },
     ],
   },
   agenda: {
     eyebrow: "One schedule",
-    title: "What the assistant books, your team will see.",
-    body: "Luzmai Assistant will use the same schedule, the same services, and the same customers as Luzmai Business. A booking will be the same whether your team, your chat tool, or the assistant creates it.",
-    mannersTitle: "How it will behave",
+    title: "What the assistant books, your team sees.",
+    body: "Luzmai Assistant uses the same schedule, the same services, and the same customers as Luzmai Business. A booking is the same whether your team, your chat tool, or the assistant creates it.",
+    mannersTitle: "How it behaves",
     manners: [
-      "It will say it is an AI assistant.",
-      "It will hand the conversation to your team when needed.",
-      "It will use your words: booking or reservation, customer or patient.",
+      "It says it is an AI assistant.",
+      "It emails you when a customer needs a person.",
+      "It answers only the people you choose.",
     ],
   },
   later: {
@@ -182,10 +184,10 @@ const en: typeof es = {
     ],
   },
   closing: {
-    heading: "Start today with Luzmai Business.",
-    body: "Your schedule, your services, and your customers can be in Luzmai starting today. Luzmai Assistant will work with what you already have.",
+    heading: "Start with Luzmai Business.",
+    body: "Try it for 14 days, no card needed. When you want to add Luzmai Assistant, write to us at soporte@luzmai.com.",
     cta: "Try Luzmai",
-    note: "Luzmai Assistant is in development. What this page describes may change before launch. Price to be announced.",
+    note: "Luzmai Assistant is a separate service from Luzmai Business. Meta charges your business directly for WhatsApp messages.",
   },
 };
 

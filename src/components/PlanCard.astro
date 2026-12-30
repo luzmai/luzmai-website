@@ -23,7 +23,8 @@ interface Props {
   priceSuffix?: string;
   /** Under the price: the total with IVA, or what stands in for it. */
   priceDetail: string;
-  cta: { label: string; href: string };
+  /** None for a plan nobody can take yet: its place stays, so the lists line up. */
+  cta?: { label: string; href: string };
   /** The line above the list: "Incluye:", "Todo lo de Basic, más:". */
   featuresIntro: string;
   features: string[];
@@ -77,9 +78,13 @@ const dark = tone === "premium";
       {priceDetail}
     </p>
   </div>
-  <Button href={cta.href} surface={dark ? "dark" : "light"} wide>
-    {cta.label}
-  </Button>
+  {cta ? (
+    <Button href={cta.href} surface={dark ? "dark" : "light"} wide>
+      {cta.label}
+    </Button>
+  ) : (
+    <div class="hidden h-12 lg:block" />
+  )}
   <p
     class:list={[
       "mt-2 border-t pt-4 text-small font-medium",

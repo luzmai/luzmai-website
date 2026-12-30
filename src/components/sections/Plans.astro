@@ -1,7 +1,7 @@
 ---
 /*
- * The plans band (Inicio, "Planes"): Basic, Plus (the featured one), and Premium, then the
- * conditions that hold for every plan. One section with its own copy (src/i18n/sections/plans.ts),
+ * The plans band (Inicio, "Planes"): Basic, Plus (the featured one), and Premium, then Luzmai
+ * Assistant, which is added to any of them, and the conditions that hold for every plan. One section with its own copy (src/i18n/sections/plans.ts),
  * shown as it is on the home page and the Business page. Its id is the plans anchor the header's
  * "Planes" links to. It has no outer margin: the page sets the space around it.
  *
@@ -19,6 +19,7 @@ import { formatPrice } from "../../i18n/format";
 import type { Lang } from "../../i18n/routing";
 import plans, { planNames, planPrices } from "../../i18n/sections/plans";
 import { localizedLinks, plansAnchor, useTranslations } from "../../i18n/ui";
+import Button from "../Button.astro";
 import PlanCard from "../PlanCard.astro";
 import PlanFootnotes from "../PlanFootnotes.astro";
 import SectionHeader from "../SectionHeader.astro";
@@ -67,7 +68,6 @@ const cards: ComponentProps<typeof PlanCard>[] = [
     description: copy.premium.description,
     price: copy.premium.price,
     priceDetail: copy.premium.priceDetail,
-    cta: { label: copy.premium.cta, href: links.assistant },
     featuresIntro: copy.premium.featuresIntro,
     features: copy.premium.features,
   },
@@ -154,6 +154,15 @@ const start = Math.max(
         </button>
       </div>
       <p data-plans-status aria-live="polite" class="sr-only"></p>
+    </div>
+    <div class="flex flex-col items-start justify-between gap-6 rounded-card bg-paper p-8 shadow-card lg:flex-row lg:items-center">
+      <div class="flex flex-col gap-2">
+        <h3 class="text-subtitle">{t("assistant")}</h3>
+        <p class="text-body text-slate">{copy.assistant.text}</p>
+      </div>
+      <Button href={links.assistant} variant="soft">
+        {copy.assistant.cta}
+      </Button>
     </div>
     <PlanFootnotes label={copy.conditionsLabel} items={copy.conditions} />
   </div>

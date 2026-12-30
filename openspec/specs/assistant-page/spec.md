@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The coming-soon page of Luzmai Assistant, in Spanish at `/assistant` and in English at `/en/assistant`: what the assistant will do, that it works with Luzmai Business, and that it is still in development.
+The page of Luzmai Assistant, in Spanish at `/assistant` and in English at `/en/assistant`: what the assistant does for a business's customers, what comes later, and that it is added to any plan of Luzmai Business.
 
 ## Requirements
 
@@ -23,7 +23,7 @@ The site SHALL serve the assistant page at `/assistant` in Spanish and at `/en/a
 
 ### Requirement: FR-2 The sections follow the artboard
 
-The page SHALL hold, in this order: the hero (label with the "Próximamente" / "Soon" pill, one `h1`, lead, "Probar Luzmai Business" with its note, the example conversation); "Tres formas de ayudar" (three cards with the 1-of-3 dot marker and three checked lines each); "Una sola agenda" on navy with "Cómo se comporta"; "Lo que viene después" (two items); the closing (rose box with typing dots, heading, paragraph, "Probar Luzmai"); and the note.
+The page SHALL hold, in this order: the hero (label, one `h1`, lead, "Probar Luzmai Business" with its note, the example conversation); "Tres formas de ayudar" (three cards with the 1-of-3 dot marker and three checked lines each; the second and the third, which come later, with the "Próximamente" / "Soon" pill); "Una sola agenda" on navy with "Cómo se comporta"; "Lo que viene después" (two items); the closing (rose box with typing dots, heading, paragraph, "Probar Luzmai"); and the note.
 
 #### Scenario: AC-3 Structure
 
@@ -60,14 +60,14 @@ The typing dots in the conversation and in the closing box SHALL animate with CS
 - **WHEN** the page is opened with `prefers-reduced-motion: reduce`
 - **THEN** the dots show still, at full opacity
 
-### Requirement: FR-5 The copy is the artboard's, in Spanish and English, and claims no more
+### Requirement: FR-5 The copy says what exists today and marks what comes later
 
-Every string a person reads on the page SHALL come from the page's copy file (or the header's `soon` key), in Spanish (the artboard's words) and in English (its translation), with the same keys in both. The page SHALL show no price and no date, SHALL end with the artboard's note, and its English SHALL describe the assistant as what it will do, never as available now.
+Every string a person reads on the page SHALL come from the page's copy file (or the header's `soon` key), in Spanish and in English, with the same keys in both. What Luzmai Assistant does today SHALL be in the present tense; what comes later SHALL be in the future and carry the pill or be under "Después" / "Later". The page SHALL show no price and no date, and SHALL end with the note.
 
 #### Scenario: AC-12 The note
 
 - **WHEN** a person reads the end of the page
-- **THEN** it says "Luzmai Assistant está en desarrollo. Lo que describe esta página puede cambiar antes de su lanzamiento. Precio por anunciar." in Spanish and "Luzmai Assistant is in development. What this page describes may change before launch. Price to be announced." in English
+- **THEN** it says "Luzmai Assistant es un servicio aparte de Luzmai Business. Meta le cobra directamente a su negocio los mensajes de WhatsApp." in Spanish and "Luzmai Assistant is a separate service from Luzmai Business. Meta charges your business directly for WhatsApp messages." in English
 
 #### Scenario: AC-8 Same keys in both languages
 

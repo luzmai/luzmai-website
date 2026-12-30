@@ -41,7 +41,7 @@ const es = {
     featuresIntro: "Incluye:",
     features: [
       "1 persona que atiende",
-      "Catálogo, agenda, citas y clientes",
+      "Catálogo, agenda, citas, seguimientos y clientes",
       "Recordatorios por correo antes de cada cita",
       "Conexión con su herramienta de chat",
       "Las cuentas de su equipo no tienen costo",
@@ -57,12 +57,19 @@ const es = {
       `Cada persona más: ${price} + IVA al mes (${total} con IVA)`,
   },
   premium: {
-    description: "Luzmai Business con Luzmai Assistant.",
+    description: "Para quien tiene varios negocios propios.",
     price: "Pronto",
     priceDetail: "Precio por anunciar",
+    featuresIntro: "Incluirá:",
+    features: [
+      "Todos sus negocios con una sola cuenta",
+      "Cada negocio con sus propias citas, clientes y equipo",
+    ],
+  },
+  // An add-on, not a plan. Its price is not published; when it is, it goes in this strip.
+  assistant: {
+    text: "Se agrega a cualquier plan. Responde por WhatsApp a sus clientes y crea sus citas.",
     cta: "Conocer Luzmai Assistant",
-    featuresIntro: "Todo lo de Plus, más:",
-    features: ["Luzmai Assistant", "Varios negocios con una sola cuenta"],
   },
   carousel: {
     roleDescription: "carrusel",
@@ -74,7 +81,7 @@ const es = {
   conditionsLabel: "Condiciones",
   conditions: [
     "Prueba de 14 días, sin tarjeta.",
-    "No se cobra nada por sí solo.",
+    "Luzmai no le cobra automáticamente.",
     "Cancele cuando quiera.",
   ],
 };
@@ -90,7 +97,7 @@ const en: typeof es = {
     featuresIntro: "Includes:",
     features: [
       "1 person who attends",
-      "Catalog, scheduling, bookings, and customers",
+      "Catalog, scheduling, bookings, follow-ups, and customers",
       "Email reminders before each booking",
       "Connection to your chat tool",
       "Your team's accounts cost nothing",
@@ -105,12 +112,18 @@ const en: typeof es = {
       `Each additional person: ${price} + IVA a month (${total} with IVA)`,
   },
   premium: {
-    description: "Luzmai Business with Luzmai Assistant.",
+    description: "For an owner of several businesses.",
     price: "Coming soon",
     priceDetail: "Price to be announced",
+    featuresIntro: "It will include:",
+    features: [
+      "All your businesses with one account",
+      "Each business with its own bookings, customers, and team",
+    ],
+  },
+  assistant: {
+    text: "An add-on to any plan. It answers your customers on WhatsApp and creates their bookings.",
     cta: "Learn about Luzmai Assistant",
-    featuresIntro: "Everything in Plus, and:",
-    features: ["Luzmai Assistant", "Several businesses with one account"],
   },
   carousel: {
     roleDescription: "carousel",

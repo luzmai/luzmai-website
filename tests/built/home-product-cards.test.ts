@@ -22,7 +22,7 @@ const homes: [string, string, string][] = [
   [
     "en.html",
     "Your schedule, your services, your customers, and your team, in one place.",
-    "An AI assistant that will know your business.",
+    "An AI assistant that knows your business.",
   ],
 ];
 

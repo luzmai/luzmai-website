@@ -73,7 +73,6 @@ import {
 } from "../i18n/ui";
 import Button from "./Button.astro";
 import Logo from "./Logo.astro";
-import Pill from "./Pill.astro";
 
 interface Props {
   lang: Lang;
@@ -98,13 +97,11 @@ const products = [
     href: links.business,
     name: t("business"),
     summary: t("businessSummary"),
-    soon: false,
   },
   {
     href: links.assistant,
     name: t("assistant"),
     summary: t("assistantSummary"),
-    soon: true,
   },
 ];
 ---
@@ -213,11 +210,6 @@ const products = [
             >
               <span class="flex flex-wrap items-center gap-2 font-medium">
                 {product.name}
-                {product.soon && (
-                  <Pill caps size="sm">
-                    {t("soon")}
-                  </Pill>
-                )}
               </span>
               <span class="text-small text-slate">{product.summary}</span>
             </a>
@@ -258,11 +250,6 @@ const products = [
                 >
                   <span class="flex flex-wrap items-center gap-2 font-medium">
                     {product.name}
-                    {product.soon && (
-                      <Pill caps size="sm">
-                        {t("soon")}
-                      </Pill>
-                    )}
                   </span>
                   <span class="text-small text-slate">{product.summary}</span>
                 </a>

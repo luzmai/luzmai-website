@@ -8,7 +8,7 @@ The plans band of luzmai.com: the three plans (Basic, Plus, Premium), their pric
 
 ### Requirement: FR-1 Plans and prices
 
-The section SHALL show Basic, Plus (mint border, "Para equipos" / "For teams"), and Premium (green, "Próximamente" / "Soon"). Each price SHALL show the price before IVA, in US dollars, by the month, and beside it the total with IVA (`docs/claims-and-words.md` rule 5), written for the page's language: "US$32,77" in Spanish, "US$32.77" in English.
+The section SHALL show Basic, Plus (mint border, "Para equipos" / "For teams"), and Premium (green, "Próximamente" / "Soon"), the later plan for an owner of several businesses. Under the cards a strip SHALL name Luzmai Assistant as added to any plan, with no price. Each price SHALL show the price before IVA, in US dollars, by the month, and beside it the total with IVA (`docs/claims-and-words.md` rule 5), written for the page's language: "US$32,77" in Spanish, "US$32.77" in English.
 
 #### Scenario: AC-1 Prices in Spanish
 
@@ -22,7 +22,7 @@ The section SHALL show Basic, Plus (mint border, "Para equipos" / "For teams"), 
 
 ### Requirement: FR-2 Links and anchor
 
-The section's id SHALL be the plans anchor of the page's language (`planes` / `plans`), so the header's "Precios" / "Pricing" link lands on it. The Basic and Plus buttons ("Probar Luzmai" / "Try Luzmai") SHALL link to `https://app.luzmai.com/sign-up`; the Premium button to the Assistant page in the page's language.
+The section's id SHALL be the plans anchor of the page's language (`planes` / `plans`), so the header's "Precios" / "Pricing" link lands on it. The Basic and Plus buttons ("Probar Luzmai" / "Try Luzmai") SHALL link to `https://app.luzmai.com/sign-up`. Premium has no button while nobody can take it. The strip's button SHALL link to the Assistant page in the page's language.
 
 #### Scenario: AC-3 Anchor
 

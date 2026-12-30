@@ -81,11 +81,14 @@ const copy = {
   },
   premium: {
     name: "Premium",
-    description: "Luzmai Business con Luzmai Assistant.",
+    description: "Para quien tiene varios negocios propios.",
     price: "Pronto",
     detail: "Precio por anunciar",
-    intro: "Todo lo de Plus, más:",
-    features: ["Luzmai Assistant", "Varios negocios con una sola cuenta"],
+    intro: "Incluirá:",
+    features: [
+      "Todos sus negocios con una sola cuenta",
+      "Cada negocio con sus propias citas, clientes y equipo",
+    ],
   },
   conditionsLabel: "Condiciones",
   conditions: [
@@ -251,7 +254,6 @@ const propsClass = "text-small text-slate";
             href={links.assistant}
             tone="rose"
             name={copy.assistant.name}
-            pill={copy.soon}
             statement={copy.assistant.statement}
           >
             <ChatPreview lang={lang} />
@@ -294,7 +296,6 @@ const propsClass = "text-small text-slate";
               description={copy.premium.description}
               price={copy.premium.price}
               priceDetail={copy.premium.detail}
-              cta={{ label: copy.assistant.cta, href: links.assistant }}
               featuresIntro={copy.premium.intro}
               features={copy.premium.features}
             />

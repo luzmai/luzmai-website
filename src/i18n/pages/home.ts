@@ -91,7 +91,7 @@ const en: typeof es = {
         "Your schedule, your services, your customers, and your team, in one place.",
     },
     assistant: {
-      statement: "An AI assistant that will know your business.",
+      statement: "An AI assistant that knows your business.",
     },
   },
   story: {

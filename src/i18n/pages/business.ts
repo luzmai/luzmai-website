@@ -48,7 +48,7 @@ const es = {
     // The one sentence of the page that names WhatsApp, Instagram and Facebook: where customers
     // write, never something Luzmai connects to (docs/claims-and-words.md, rules 16 and 19).
     where: "Le escriben por WhatsApp, Instagram o Facebook.",
-    body: "Luzmai no recibe esos mensajes. Les da una sola agenda, con sus servicios y sus cupos libres, a quienes responden: un bot en su herramienta o su equipo.",
+    body: "Luzmai Business no recibe esos mensajes. Les da una sola agenda, con sus servicios y sus cupos libres, a quienes responden: un bot en su herramienta o su equipo.",
     cases: [
       {
         title: "Si su chat ya tiene un bot",
@@ -60,7 +60,7 @@ const es = {
       },
     ],
     assistant: {
-      text: "Muy pronto, Luzmai Assistant responderá a sus clientes por usted.",
+      text: "Y si quiere que alguien responda por usted, Luzmai Assistant atiende el WhatsApp de su negocio.",
       cta: "Conocer Luzmai Assistant",
     },
   },
@@ -70,7 +70,7 @@ const es = {
     items: [
       {
         title: "Catálogo",
-        text: "Sus servicios y productos en un solo lugar, con duración y precio.",
+        text: "Sus servicios y productos, con duración y precio. Si un servicio tiene variantes, cada una lleva el suyo.",
       },
       {
         title: "Agenda",
@@ -78,15 +78,15 @@ const es = {
       },
       {
         title: "Citas",
-        text: "Cree, confirme y reprograme citas. Usted decide si se confirman solas.",
+        text: "Cree, confirme y reprograme citas, también las que se repiten. Usted decide si se confirman solas.",
       },
       {
-        title: "Clientes",
-        text: "Cada cliente con su historial de citas.",
+        title: "Clientes y seguimientos",
+        text: "Cada cliente con su historial de citas, y las fechas pendientes que no son una cita, como una llamada o una renovación.",
       },
       {
         title: "Recordatorios",
-        text: "Recordatorios por correo antes de cada cita, y un correo cuando se confirma, se cancela o se reprograma.",
+        text: "Recordatorios por correo de cada cita y cada seguimiento, y un correo cuando una cita se confirma, se cancela o se reprograma.",
       },
       {
         title: "Equipo",
@@ -207,7 +207,7 @@ const en: typeof es = {
     eyebrow: "Who answers",
     title: "Your customers write to you to ask for a booking.",
     where: "They write on WhatsApp, Instagram, or Facebook.",
-    body: "Luzmai does not receive those messages. It gives one schedule, with your services and your free times, to those who answer: a bot in your tool or your team.",
+    body: "Luzmai Business does not receive those messages. It gives one schedule, with your services and your free times, to those who answer: a bot in your tool or your team.",
     cases: [
       {
         title: "If your chat already has a bot",
@@ -219,7 +219,7 @@ const en: typeof es = {
       },
     ],
     assistant: {
-      text: "Coming soon: Luzmai Assistant will answer your customers for you.",
+      text: "And if you want someone to answer for you, Luzmai Assistant attends to your business's WhatsApp.",
       cta: "Learn about Luzmai Assistant",
     },
   },
@@ -229,7 +229,7 @@ const en: typeof es = {
     items: [
       {
         title: "Catalog",
-        text: "Your services and products in one place, with duration and price.",
+        text: "Your services and products, with duration and price. If a service has variants, each one has its own.",
       },
       {
         title: "Scheduling",
@@ -237,15 +237,15 @@ const en: typeof es = {
       },
       {
         title: "Bookings",
-        text: "Create, confirm, and reschedule bookings. You decide whether they are confirmed automatically.",
+        text: "Create, confirm, and reschedule bookings, including the ones that repeat. You decide whether they are confirmed automatically.",
       },
       {
-        title: "Customers",
-        text: "Each customer with their booking history.",
+        title: "Customers and follow-ups",
+        text: "Each customer with their booking history, and the pending dates that are not a booking, such as a call or a renewal.",
       },
       {
         title: "Reminders",
-        text: "Email reminders before each booking, and an email when one is confirmed, canceled, or rescheduled.",
+        text: "Email reminders of each booking and each follow-up, and an email when a booking is confirmed, canceled, or rescheduled.",
       },
       {
         title: "Team",
