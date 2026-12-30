@@ -12,6 +12,15 @@ const notInSitemap = new Set(
   ),
 );
 
+const interTight = (weight: 300 | 400 | 500) => {
+  const file = `@fontsource/inter-tight/files/inter-tight-latin-${weight}-normal`;
+  return {
+    weight,
+    style: "normal" as const,
+    src: [`${file}.woff2`, `${file}.woff`] as [string, string],
+  };
+};
+
 export default defineConfig({
   site,
   output: "static",
@@ -31,24 +40,25 @@ export default defineConfig({
   // Lossless whitespace removal. Astro 7's default ('jsx') drops the space between two inline
   // elements on separate lines, which glues words together in copy that mixes tags.
   compressHTML: true,
-  // Inter Tight is downloaded at build time and served from /_astro/fonts: no font CDN at run time.
+  // Inter Tight comes from the @fontsource/inter-tight package, pinned, and is served from
+  // /_astro/fonts: no font CDN at run time, and none at build time, where a new version of the
+  // font would change or stop a publication. Version 6 of the package has no WOFF.
   // The generated fallback is the local sans-serif with Inter Tight's metrics, so the swap does
   // not move text.
   fonts: [
     {
-      provider: fontProviders.fontsource(),
+      provider: fontProviders.local(),
       name: "Inter Tight",
       cssVariable: "--font-inter-tight",
-      weights: [300, 400, 500],
-      styles: ["normal"],
-      subsets: ["latin"],
       fallbacks: ["sans-serif"],
       display: "swap",
       // Browsers take the WOFF2. The WOFF is for the Open Graph images: satori reads WOFF and not
       // WOFF2 (src/pages/og/[image].png.ts). @font-face lists the WOFF after the WOFF2, and only
       // the WOFF2 is preloaded, so a browser never fetches the WOFF: every browser the site
       // supports reads WOFF2, and it takes the first format it can.
-      formats: ["woff2", "woff"],
+      options: {
+        variants: [interTight(300), interTight(400), interTight(500)],
+      },
     },
   ],
   // Astro hashes its own scripts and styles into a per-page <meta> CSP. A meta CSP cannot carry
