@@ -73,7 +73,8 @@ const es = {
     },
     // It answers only the people the business lists: "a todos" is written the day the app offers it.
     assistant: {
-      statement: "Responde y agenda citas en su WhatsApp, a quien usted elija.",
+      statement:
+        "Informa, agenda, cambia y cancela citas en su WhatsApp, con quien usted elija.",
     },
   },
   story: {
@@ -128,7 +129,7 @@ const en: typeof es = {
     },
     assistant: {
       statement:
-        "It answers and books on your WhatsApp, for whoever you choose.",
+        "It answers, books, reschedules, and cancels on your WhatsApp, for whoever you choose.",
     },
   },
   story: {
