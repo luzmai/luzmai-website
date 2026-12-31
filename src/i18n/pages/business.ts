@@ -167,7 +167,7 @@ const es = {
       {
         // The claims page's "99,5 %", with a no-break space (U+00A0) so "%" never falls onto a line of its own.
         title: "Disponibilidad y soporte",
-        text: "Procuramos una disponibilidad del 99,5 %. Primera respuesta en un día hábil.",
+        text: "Procuramos una disponibilidad del 99,5\u00a0%. Primera respuesta en un día hábil.",
       },
     ],
   },

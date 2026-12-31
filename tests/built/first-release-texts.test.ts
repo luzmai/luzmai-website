@@ -41,3 +41,12 @@ describe("The plans", () => {
     expect(strip.slice(0, 1500)).toContain(`href="${href}"`);
   });
 });
+
+describe("The availability figure", () => {
+  it.each([["business.html", /99,5(\u00a0|&nbsp;|&#160;|&#xA0;)%/i]])(
+    "never leaves its percent sign alone on a line, on %s",
+    (page, figure) => {
+      expect(readDist(page)).toMatch(figure);
+    },
+  );
+});

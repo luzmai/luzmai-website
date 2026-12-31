@@ -54,12 +54,7 @@ const free = ["11:30", "14:00", "16:30"].map(formatTime);
     </div>
     {rows.map((row) => (
       <div class="flex items-start gap-4 border-b border-line px-4 py-3 sm:px-6">
-        <span
-          class:list={[
-            "flex-none text-body font-medium whitespace-nowrap",
-            lang === "es" ? "w-12" : "w-18",
-          ]}
-        >
+        <span class="w-18 flex-none text-body font-medium whitespace-nowrap">
           {formatTime(row.at)}
         </span>
         <span class="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-1">
