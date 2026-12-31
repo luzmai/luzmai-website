@@ -1,0 +1,55 @@
+---
+/*
+ * The Assistant page's hero picture: a customer at home in the evening, the conversation, and the
+ * booking it leaves, outlined in rose as in Home's scene. One image for a screen reader. Under sm
+ * the three stack; from sm the cards float over the photo; between lg
+ * and xl the booking leaves out its service, so it does not cover the conversation.
+ */
+import { Picture } from "astro:assets";
+import evening from "../../assets/media/assistant-evening.jpg";
+import assistant from "../../i18n/pages/assistant";
+import type { Lang } from "../../i18n/routing";
+import ChatCard from "../ChatCard.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = assistant[lang].scene;
+---
+
+<div
+  role="img"
+  aria-label={copy.label}
+  class="relative w-full sm:h-170 sm:max-w-160"
+>
+  <Picture
+    src={evening}
+    alt=""
+    formats={["avif", "webp"]}
+    widths={[480, 720, 960, 1280, 1880]}
+    width={1280}
+    sizes="(min-width: 640px) 705px, max(calc(100vw - 64px), 432px)"
+    loading="eager"
+    fetchpriority="high"
+    class="h-72 w-full rounded-media object-cover object-[26%_40%] sm:absolute sm:top-0 sm:right-0 sm:h-117.5 sm:w-[84%]"
+  />
+  <ChatCard
+    lang={lang}
+    class="relative mx-4 -mt-22 sm:absolute sm:bottom-0 sm:left-0 sm:mx-0 sm:mt-0 sm:w-[64%]"
+  />
+  <div
+    aria-hidden="true"
+    class="relative mx-4 mt-4 rounded-panel border-2 border-rose bg-paper px-4 py-3 text-small whitespace-nowrap shadow-float sm:absolute sm:-right-4 sm:bottom-43 sm:mx-0 sm:mt-0"
+  >
+    <span class="block">
+      <span class="font-medium">{copy.customer}</span>
+      <span class="lg:max-xl:hidden"> · {copy.service}</span>
+    </span>
+    <span class="flex items-center gap-2 text-slate">
+      <span class="size-2 flex-none rounded-full bg-mint" />
+      {copy.state}
+    </span>
+  </div>
+</div>

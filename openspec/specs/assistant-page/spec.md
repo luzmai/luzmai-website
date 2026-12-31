@@ -23,7 +23,7 @@ The site SHALL serve the assistant page at `/assistant` in Spanish and at `/en/a
 
 ### Requirement: FR-2 The sections follow the artboard
 
-The page SHALL hold, in this order: the hero (label, one `h1`, lead, "Probar Luzmai Business" with its note, the example conversation); "Tres formas de ayudar" (three cards with the 1-of-3 dot marker and three checked lines each; the second and the third, which come later, with the "Próximamente" / "Soon" pill); "Una sola agenda" on navy with "Cómo se comporta"; the closing (rose box with typing dots, heading, paragraph, "Probar Luzmai"); and the note.
+The page SHALL hold, in this order: the hero (label, one `h1`, lead, "Probar Luzmai Business" with its note, and the picture: an evening photo, the example conversation of Home and the booking it leaves); "Tres formas de ayudar" (three cards with the 1-of-3 dot marker and three checked lines each; the second and the third, which come later, with the "Próximamente" / "Soon" pill); "Una sola agenda" on navy with "Cómo se comporta"; the closing (photo, heading, paragraph, "Probar Luzmai"); and the note.
 
 #### Scenario: AC-3 Structure
 
@@ -33,32 +33,18 @@ The page SHALL hold, in this order: the hero (label, one `h1`, lead, "Probar Luz
 #### Scenario: AC-4 Layout at a wide and a narrow width
 
 - **WHEN** the page is shown at 1440 and at 390 CSS px
-- **THEN** at 1440 the conversation is beside the hero's text, the three cards are in one row, the navy box is beside the navy text, and the rose box is beside the closing text, as in the artboard
+- **THEN** at 1440 the picture is beside the hero's text, the three cards are in one row, the navy box is beside the navy text, and the photo is beside the closing text, as in the artboard
 - **AND** at 390 each pair stacks in the artboard's order
 - **AND** at 320 nothing scrolls sideways
 
-### Requirement: FR-3 The example conversation is one image with a name
+### Requirement: FR-3 The hero's picture is one image with a name
 
-The conversation SHALL be markup (not a picture file) with `role="img"` and an accessible name in the page's language, so a screen reader announces one described image and not its bubbles one by one.
+The photo, the conversation and the booking SHALL be one `role="img"` with an accessible name in the page's language, so a screen reader announces one described image and not its bubbles one by one. The conversation and the booking are markup, not a picture file, and the conversation is the same one Home shows.
 
-#### Scenario: AC-5 The conversation's name
+#### Scenario: AC-5 The picture's name
 
-- **WHEN** a screen reader reaches the conversation
-- **THEN** it announces an image named "Ejemplo de una conversación: un cliente pide una cita y el asistente le ofrece los horarios libres" in Spanish, and its English translation in English
-
-### Requirement: FR-4 The typing dots move only when motion is welcome
-
-The typing dots in the conversation and in the closing box SHALL animate with CSS keyframes from a stylesheet (no inline style, no script), for less than 5 seconds (WCAG 2.2.2), and SHALL not move when the person asks for reduced motion.
-
-#### Scenario: AC-6 Motion
-
-- **WHEN** the page is opened with no motion preference
-- **THEN** each set of dots bounces in turn and comes to rest within 5 seconds
-
-#### Scenario: AC-7 Reduced motion
-
-- **WHEN** the page is opened with `prefers-reduced-motion: reduce`
-- **THEN** the dots show still, at full opacity
+- **WHEN** a screen reader reaches the picture
+- **THEN** it announces an image named "Ejemplo: a las 9:04 de la noche una clienta pide una cita por mensaje, el asistente se la agenda y la cita queda confirmada" in Spanish, and its English translation in English
 
 ### Requirement: FR-5 The copy says what exists today and marks what comes later
 

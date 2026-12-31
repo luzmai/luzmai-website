@@ -31,16 +31,7 @@ const es = {
   },
   agenda: {
     label: "Ejemplo de la agenda de un día",
-    today: "Citas de hoy",
-    free: "Libres hoy",
     confirmed: "Confirmado",
-    pending: "Pendiente",
-    bookings: [
-      { service: "Corte de cabello", who: "Ana Rojas · con Sofía" },
-      { service: "Manicura", who: "Carlos Mora · con Lucía" },
-      { service: "Tinte", who: "Laura Jiménez · con Sofía" },
-      { service: "Corte de cabello", who: "Diego Vargas · con Andrés" },
-    ],
   },
   problem: {
     eyebrow: "Quién responde",
@@ -121,8 +112,7 @@ const es = {
     booking: { service: "Corte de cabello", when: "mañana 2:00 PM" },
     note: "Una cita es la misma, la cree su equipo en el panel o su herramienta de chat.",
   },
-  // The example beside the flow: a made-up salon, the agenda example's services and free times.
-  // The times are written as the app writes them, as in the agenda example.
+  // The example beside the flow: a made-up salon. The times are written as the app writes them.
   conversation: {
     label: "Ejemplo de conversación",
     initials: "SA",
@@ -192,16 +182,7 @@ const en: typeof es = {
   },
   agenda: {
     label: "Example of one day's schedule",
-    today: "Today's bookings",
-    free: "Free today",
     confirmed: "Confirmed",
-    pending: "Pending",
-    bookings: [
-      { service: "Haircut", who: "Ana Rojas · with Sofía" },
-      { service: "Manicure", who: "Carlos Mora · with Lucía" },
-      { service: "Hair color", who: "Laura Jiménez · with Sofía" },
-      { service: "Haircut", who: "Diego Vargas · with Andrés" },
-    ],
   },
   problem: {
     eyebrow: "Who answers",
@@ -279,7 +260,7 @@ const en: typeof es = {
     booking: { service: "Haircut", when: "tomorrow 2:00 PM" },
     note: "A booking is the same whether your team creates it in the admin or your chat tool does.",
   },
-  // The times as Intl writes them for en-US, the agenda example's English clock.
+  // The times as Intl writes them for en-US, the app's English clock.
   conversation: {
     label: "Example conversation",
     initials: "SA",

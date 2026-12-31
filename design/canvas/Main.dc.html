@@ -66,22 +66,9 @@ a{color:#12161C}
 <p style="margin: 0; font-size: 14px; line-height: 1.45; font-weight: 400; color: #64748D">Prueba de 14 días, sin tarjeta.</p>
 </div>
 </div>
-<div style="grid-column: span 6; min-width: 0; border-radius: 32px; background: #0E2634; padding: 48px">
-<div role="img" aria-label="Ejemplo de la agenda de un día" style="background: #FDFEFE; color: #12161C; border-radius: 16px; overflow: hidden">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 24px; border-bottom: 1px solid #E4F1FA"><span style="font-size: 16px; line-height: 1.5; font-weight: 400">Citas de hoy</span><span style="font-size: 14px; line-height: 1.45; font-weight: 400; color: #64748D">jue, 4 dic</span></div>
-<sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
-<div style="display: flex; align-items: flex-start; gap: 16px; padding: 12px 24px; border-bottom: 1px solid #E4F1FA">
-<span style="width: 72px; flex: none; white-space: nowrap; font-size: 16px; line-height: 1.5; font-weight: 400; font-weight: 500">{{ r.time }}</span>
-<span style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px"><span style="display: flex; flex-direction: column"><span style="font-size: 16px; line-height: 1.5; font-weight: 400">{{ r.service }}</span><span style="font-size: 14px; line-height: 1.45; font-weight: 400; color: #64748D">{{ r.who }}</span></span><span style="display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 9999px; font-size: 13px; line-height: 1.5; font-weight: 500; background: {{ r.bg }}">{{ r.status }}</span></span>
-</div>
-</sc-for>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 16px 24px">
-<span style="margin-right: 4px; font-size: 14px; line-height: 1.45; font-weight: 400; color: #64748D">Libres hoy</span>
-<span style="padding: 4px 12px; border-radius: 9999px; border: 1px solid #75DCCB; font-size: 14px; line-height: 1.45; font-weight: 400">11:30 AM</span>
-<span style="padding: 4px 12px; border-radius: 9999px; border: 1px solid #75DCCB; font-size: 14px; line-height: 1.45; font-weight: 400">2:00 PM</span>
-<span style="padding: 4px 12px; border-radius: 9999px; border: 1px solid #75DCCB; font-size: 14px; line-height: 1.45; font-weight: 400">4:30 PM</span>
-</div>
-</div>
+<div role="img" aria-label="Ejemplo de la agenda de un día" style="grid-column: span 6; min-width: 0; position: relative; height: 600px">
+<img src="/_blob/13ebafea8136cde997bd22137a6139a2" alt="" style="position: absolute; top: 0; right: 0; width: 84%; height: 430px; border-radius: 32px; object-fit: cover; object-position: 60% 30%; display: block">
+<div aria-hidden="true" style="position: absolute; left: 0; bottom: 0; width: 78%; height: 318px; box-sizing: border-box; overflow: hidden; border-radius: 24px; border: 1px solid #E4F1FA; background: #FDFEFE; box-shadow: 0 24px 48px -16px rgba(14, 38, 52, 0.18), 0 4px 12px rgba(14, 38, 52, 0.06)"><img src="/_blob/233cc8838a421941a5698fcf804daaa4" alt="" style="width: 880px; max-width: none; display: block"></div>
 </div>
 </div>
 </section>
@@ -276,7 +263,7 @@ a{color:#12161C}
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6250}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6357}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -289,12 +276,6 @@ class Component extends DCLogic {
       menuExpanded: menu ? 'true' : 'false',
       chevron: menu ? '180deg' : '0deg',
       toggleMenu: () => this.setState({ menu: !menu }),
-      rows: [
-        { time: '9:00 AM', service: 'Corte de cabello', who: 'Ana Rojas · con Sofía', status: 'Confirmado', bg: '#75DCCB' },
-        { time: '10:30 AM', service: 'Manicura', who: 'Carlos Mora · con Lucía', status: 'Pendiente', bg: '#E4F1FA' },
-        { time: '1:00 PM', service: 'Tinte', who: 'Laura Jiménez · con Sofía', status: 'Confirmado', bg: '#75DCCB' },
-        { time: '3:30 PM', service: 'Corte de cabello', who: 'Diego Vargas · con Andrés', status: 'Pendiente', bg: '#E4F1FA' }
-      ],
       features: [
         { title: 'Catálogo', text: 'Sus servicios y productos, con duración y precio. Si un servicio tiene variantes, cada una lleva el suyo.', icon: 'M3 12V4h8l10 10-8 8zM7.5 7.5h.01' },
         { title: 'Agenda', text: 'El horario semanal de cada recurso, con sus franjas y días cerrados.', icon: 'M3 6h18v15H3zM3 10h18M8 3v4M16 3v4' },

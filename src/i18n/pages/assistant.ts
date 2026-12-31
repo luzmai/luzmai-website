@@ -18,17 +18,12 @@ const es = {
   lead: "Responde a los clientes que usted elija en el WhatsApp de su negocio, y agenda, cambia y cancela citas en la misma agenda de Luzmai Business.",
   cta: "Probar Luzmai Business",
   ctaNote: "Luzmai Assistant se agrega a cualquier plan.",
-  conversation: {
+  scene: {
     label:
-      "Ejemplo de una conversación: un cliente pide una cita y el asistente le ofrece los horarios libres",
-    initials: "SA",
-    business: "Salón Aurora",
-    role: "Asistente con inteligencia artificial",
-    // As Luzmai Assistant writes: it says it is an AI, asks for a name and a contact, and writes "a. m.".
-    question: "Hola, ¿tienen espacio mañana para un corte?",
-    answer:
-      "Hola, le escribe el asistente de inteligencia artificial de Salón Aurora. Mañana hay espacio a las 10:30\u00a0a.\u00a0m. y a las 3:00\u00a0p.\u00a0m. ¿Cuál le sirve? Indíqueme también su nombre completo y un teléfono o correo.",
-    choice: "A las 10:30\u00a0a.\u00a0m. Soy Ana Mora, ana@example.com.",
+      "Ejemplo: a las 9:04 de la noche una clienta pide una cita por mensaje, el asistente se la agenda y la cita queda confirmada",
+    customer: "Mariana Solís",
+    service: "Corte de cabello",
+    state: "Confirmado · 10:30\u00a0AM",
   },
   ways: {
     eyebrow: "Tres formas de ayudar",
@@ -96,17 +91,12 @@ const en: typeof es = {
   lead: "It answers the customers you choose on your business's WhatsApp, and creates, changes, and cancels bookings in the same schedule as Luzmai Business.",
   cta: "Try Luzmai Business",
   ctaNote: "Luzmai Assistant is an add-on to any plan.",
-  conversation: {
+  scene: {
     label:
-      "Example of a conversation: a customer asks for a booking and the assistant offers the free times",
-    initials: "SA",
-    business: "Salón Aurora",
-    role: "AI assistant",
-    // As Luzmai Assistant writes in English, "a. m." included; the times are never split over a line.
-    question: "Hi, do you have an opening tomorrow for a haircut?",
-    answer:
-      "Hello, you are chatting with the artificial intelligence assistant of Salón Aurora. Tomorrow there are openings at 10:30\u00a0a.\u00a0m. and 3:00\u00a0p.\u00a0m. Which works for you? Please also tell me your full name and a phone or email.",
-    choice: "10:30\u00a0a.\u00a0m. I am Ana Mora, ana@example.com.",
+      "Example: at 9:04 at night a customer asks for a booking by message, the assistant books it, and the booking is confirmed",
+    customer: "Mariana Solís",
+    service: "Haircut",
+    state: "Confirmed · 10:30\u00a0AM",
   },
   ways: {
     eyebrow: "Three ways to help",

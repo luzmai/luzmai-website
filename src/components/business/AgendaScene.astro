@@ -1,0 +1,72 @@
+---
+/*
+ * The Business page's hero picture: the owner at ease and, over the photo, the app's own agenda
+ * with an invented salon (docs/media.md). One image for a screen reader. Under sm the agenda is
+ * the phone's list; from sm it is the calendar of the day, cut at its right and its foot, before
+ * the next hour's line.
+ */
+import { Picture } from "astro:assets";
+import agendaEn from "../../assets/media/agenda-day-en.png";
+import agendaEs from "../../assets/media/agenda-day-es.png";
+import agendaPhoneEn from "../../assets/media/agenda-day-phone-en.png";
+import agendaPhoneEs from "../../assets/media/agenda-day-phone-es.png";
+import owner from "../../assets/media/hero-02-pause-poster.jpg";
+import business from "../../i18n/pages/business";
+import type { Lang } from "../../i18n/routing";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const agenda = {
+  es: { day: agendaEs, phone: agendaPhoneEs },
+  en: { day: agendaEn, phone: agendaPhoneEn },
+}[lang];
+---
+
+<div
+  role="img"
+  aria-label={business[lang].agenda.label}
+  class="relative w-full sm:h-150 sm:max-w-160"
+>
+  <Picture
+    src={owner}
+    alt=""
+    formats={["avif", "webp"]}
+    widths={[480, 720, 960, 1280]}
+    width={1280}
+    sizes="(min-width: 640px) 538px, calc(100vw - 64px)"
+    loading="eager"
+    fetchpriority="high"
+    class="h-72 w-full rounded-media object-cover object-[60%_30%] sm:absolute sm:top-0 sm:right-0 sm:h-107.5 sm:w-[84%]"
+  />
+  <div
+    aria-hidden="true"
+    class="absolute bottom-0 left-0 h-79.5 w-[78%] overflow-hidden rounded-card border border-line bg-paper shadow-float max-sm:hidden"
+  >
+    <Picture
+      src={agenda.day}
+      alt=""
+      formats={["avif", "webp"]}
+      widths={[880, 1760]}
+      sizes="880px"
+      width={880}
+      class="block w-220 max-w-none"
+    />
+  </div>
+  <div
+    aria-hidden="true"
+    class="relative mx-4 -mt-16 overflow-hidden rounded-card border border-line shadow-float sm:hidden"
+  >
+    <Picture
+      src={agenda.phone}
+      alt=""
+      formats={["avif", "webp"]}
+      widths={[354, 708]}
+      sizes="calc(100vw - 96px)"
+      width={708}
+      class="block w-full"
+    />
+  </div>
+</div>

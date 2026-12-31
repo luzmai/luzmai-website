@@ -2,7 +2,7 @@
 /*
  * The Business page, in the language of its URL: src/pages/business.astro and
  * src/pages/en/business.astro both render it. The Business artboard (design/canvas/Main.dc.html),
- * top to bottom: the hero with the agenda example, who answers (the two cases), what it includes,
+ * top to bottom: the hero with the agenda over a photo, who answers (the two cases), what it includes,
  * the chat tool band (an example conversation beside the flow, then the steps), the plans, the
  * data facts, and the closing panel.
  */
@@ -14,7 +14,7 @@ import Button from "../Button.astro";
 import Eyebrow from "../Eyebrow.astro";
 import Pill from "../Pill.astro";
 import SectionHeader from "../SectionHeader.astro";
-import AgendaExample from "../business/AgendaExample.astro";
+import AgendaScene from "../business/AgendaScene.astro";
 import ChatExample from "../business/ChatExample.astro";
 import Plans from "../sections/Plans.astro";
 import { softwareApplication } from "../../seo/structured-data";
@@ -71,8 +71,8 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
           <p class="text-small text-slate-soft">{copy.hero.trial}</p>
         </div>
       </div>
-      <div class="min-w-0 rounded-media bg-navy p-6 sm:p-12 lg:col-span-6">
-        <AgendaExample lang={lang} />
+      <div class="min-w-0 lg:col-span-6">
+        <AgendaScene lang={lang} />
       </div>
     </div>
   </section>
@@ -221,7 +221,7 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
               >
                 <path d="M12 4v16M6 14l6 6 6-6"></path>
               </svg>
-              {/* The booking the example conversation created, in the agenda example's row. */}
+              {/* The booking the example conversation created. */}
               <div class="flex flex-col gap-4 rounded-card bg-paper px-6 py-5 text-ink">
                 <p class="text-lead">{copy.chat.agenda}</p>
                 <p class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line pt-4">

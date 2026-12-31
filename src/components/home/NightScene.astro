@@ -19,6 +19,7 @@ import agendaPhoneEs from "../../assets/media/agenda-day-phone-es.png";
 import night from "../../assets/media/products-night.jpg";
 import home from "../../i18n/pages/home";
 import type { Lang } from "../../i18n/routing";
+import ChatCard from "../ChatCard.astro";
 
 interface Props {
   lang: Lang;
@@ -61,32 +62,10 @@ const agenda = {
       <span class="absolute top-[41.9%] left-[6.75%] h-[13.7%] w-[30.9%] rounded-control border-2 border-rose" />
     </div>
   </div>
-  <div
-    aria-hidden="true"
-    class="relative mx-4 -mt-32 overflow-hidden rounded-card bg-paper shadow-float lg:absolute lg:-bottom-36 lg:left-10 lg:mx-0 lg:mt-0 lg:w-[37%]"
-  >
-    <div class="flex items-center gap-3 border-b border-line px-5 py-3">
-      <span class="flex size-9 flex-none items-center justify-center rounded-full bg-navy text-small font-medium text-paper">
-        {copy.initials}
-      </span>
-      <span class="text-body font-medium">{copy.business}</span>
-    </div>
-    <div class="flex flex-col gap-2 p-5 text-small xl:text-body">
-      <span class="self-center text-small text-slate-soft">{copy.time}</span>
-      {copy.messages.map((message, index) => (
-        <span
-          class:list={[
-            "max-w-5/6 rounded-bubble px-4 py-2.5",
-            index % 2 === 0
-              ? "self-start rounded-bl-tail bg-mist"
-              : "self-end rounded-br-tail bg-navy text-paper",
-          ]}
-        >
-          {message}
-        </span>
-      ))}
-    </div>
-  </div>
+  <ChatCard
+    lang={lang}
+    class="relative mx-4 -mt-32 lg:absolute lg:-bottom-36 lg:left-10 lg:mx-0 lg:mt-0 lg:w-[37%]"
+  />
   <div
     aria-hidden="true"
     class="relative mx-4 mt-4 max-w-100 overflow-hidden rounded-card border border-line shadow-float sm:mx-auto lg:hidden"
