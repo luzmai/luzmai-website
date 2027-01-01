@@ -31,16 +31,7 @@ const es = {
   },
   agenda: {
     label: "Ejemplo de la agenda de un día",
-    today: "Citas de hoy",
-    free: "Libres hoy",
     confirmed: "Confirmado",
-    pending: "Pendiente",
-    bookings: [
-      { service: "Corte de cabello", who: "Ana Rojas · con Sofía" },
-      { service: "Manicura", who: "Carlos Mora · con Lucía" },
-      { service: "Tinte", who: "Laura Jiménez · con Sofía" },
-      { service: "Corte de cabello", who: "Diego Vargas · con Andrés" },
-    ],
   },
   problem: {
     eyebrow: "Quién responde",
@@ -48,7 +39,7 @@ const es = {
     // The one sentence of the page that names WhatsApp, Instagram and Facebook: where customers
     // write, never something Luzmai connects to (docs/claims-and-words.md, rules 16 and 19).
     where: "Le escriben por WhatsApp, Instagram o Facebook.",
-    body: "Luzmai no recibe esos mensajes. Les da una sola agenda, con sus servicios y sus cupos libres, a quienes responden: un bot en su herramienta o su equipo.",
+    body: "Luzmai Business no recibe esos mensajes. Les da una sola agenda, con sus servicios y sus cupos libres, a quienes responden: un bot en su herramienta o su equipo.",
     cases: [
       {
         title: "Si su chat ya tiene un bot",
@@ -60,7 +51,7 @@ const es = {
       },
     ],
     assistant: {
-      text: "Muy pronto, Luzmai Assistant responderá a sus clientes por usted.",
+      text: "Luzmai Assistant puede responder por usted a los clientes que elija.",
       cta: "Conocer Luzmai Assistant",
     },
   },
@@ -70,7 +61,7 @@ const es = {
     items: [
       {
         title: "Catálogo",
-        text: "Sus servicios y productos en un solo lugar, con duración y precio.",
+        text: "Sus servicios y productos, con duración y precio. Si un servicio tiene variantes, cada una lleva el suyo.",
       },
       {
         title: "Agenda",
@@ -78,15 +69,15 @@ const es = {
       },
       {
         title: "Citas",
-        text: "Cree, confirme y reprograme citas. Usted decide si se confirman solas.",
+        text: "Cree, confirme y reprograme citas, también las que se repiten. Usted decide si se confirman solas.",
       },
       {
-        title: "Clientes",
-        text: "Cada cliente con su historial de citas.",
+        title: "Clientes y seguimientos",
+        text: "Cada cliente con su historial de citas, y las fechas pendientes que no son una cita, como una llamada o una renovación.",
       },
       {
         title: "Recordatorios",
-        text: "Recordatorios por correo antes de cada cita, y un correo cuando se confirma, se cancela o se reprograma.",
+        text: "Recordatorios por correo de cada cita y cada seguimiento, y un correo cuando una cita se confirma, se cancela o se reprograma.",
       },
       {
         title: "Equipo",
@@ -118,11 +109,10 @@ const es = {
     operations: ["Listar ofertas", "Consultar cupos libres", "Crear cita"],
     agenda: "Su agenda en Luzmai",
     // The booking the example conversation creates, as it appears in the agenda.
-    booking: { service: "Corte de cabello", when: "mañana 14:00" },
+    booking: { service: "Corte de cabello", when: "mañana 2:00 PM" },
     note: "Una cita es la misma, la cree su equipo en el panel o su herramienta de chat.",
   },
-  // The example beside the flow: a made-up salon, the agenda example's services and free times.
-  // The times are on the 24-hour clock, as the agenda example writes them.
+  // The example beside the flow: a made-up salon. The times are written as the app writes them.
   conversation: {
     label: "Ejemplo de conversación",
     initials: "SA",
@@ -135,10 +125,10 @@ const es = {
     services: ["Corte de cabello", "Manicura", "Tinte"],
     serviceChoice: "Corte de cabello.",
     timesQuestion: "Mañana tengo estos horarios disponibles:",
-    times: ["11:30", "14:00", "16:30"],
-    timeChoice: "A las 14:00, por favor.",
+    times: ["11:30 AM", "2:00 PM", "4:30 PM"],
+    timeChoice: "A las 2:00 PM, por favor.",
     confirmation:
-      "Listo. Su cita quedó confirmada: corte de cabello, mañana a las 14:00.",
+      "Listo. Su cita quedó confirmada: corte de cabello, mañana a las 2:00 PM.",
   },
   data: {
     eyebrow: "Sus datos",
@@ -173,7 +163,7 @@ const es = {
   },
   closing: {
     title: "Pruebe Luzmai Business 14 días.",
-    body: "Sin tarjeta. No se cobra nada por sí solo.",
+    body: "Sin tarjeta. Luzmai no le cobra automáticamente.",
     cta: "Probar Luzmai",
   },
 };
@@ -192,22 +182,13 @@ const en: typeof es = {
   },
   agenda: {
     label: "Example of one day's schedule",
-    today: "Today's bookings",
-    free: "Free today",
     confirmed: "Confirmed",
-    pending: "Pending",
-    bookings: [
-      { service: "Haircut", who: "Ana Rojas · with Sofía" },
-      { service: "Manicure", who: "Carlos Mora · with Lucía" },
-      { service: "Hair color", who: "Laura Jiménez · with Sofía" },
-      { service: "Haircut", who: "Diego Vargas · with Andrés" },
-    ],
   },
   problem: {
     eyebrow: "Who answers",
     title: "Your customers write to you to ask for a booking.",
     where: "They write on WhatsApp, Instagram, or Facebook.",
-    body: "Luzmai does not receive those messages. It gives one schedule, with your services and your free times, to those who answer: a bot in your tool or your team.",
+    body: "Luzmai Business does not receive those messages. It gives one schedule, with your services and your free times, to those who answer: a bot in your tool or your team.",
     cases: [
       {
         title: "If your chat already has a bot",
@@ -219,7 +200,7 @@ const en: typeof es = {
       },
     ],
     assistant: {
-      text: "Coming soon: Luzmai Assistant will answer your customers for you.",
+      text: "Luzmai Assistant can answer for you the customers you choose.",
       cta: "Learn about Luzmai Assistant",
     },
   },
@@ -229,7 +210,7 @@ const en: typeof es = {
     items: [
       {
         title: "Catalog",
-        text: "Your services and products in one place, with duration and price.",
+        text: "Your services and products, with duration and price. If a service has variants, each one has its own.",
       },
       {
         title: "Scheduling",
@@ -237,15 +218,15 @@ const en: typeof es = {
       },
       {
         title: "Bookings",
-        text: "Create, confirm, and reschedule bookings. You decide whether they are confirmed automatically.",
+        text: "Create, confirm, and reschedule bookings, including the ones that repeat. You decide whether they are confirmed automatically.",
       },
       {
-        title: "Customers",
-        text: "Each customer with their booking history.",
+        title: "Customers and follow-ups",
+        text: "Each customer with their booking history, and the pending dates that are not a booking, such as a call or a renewal.",
       },
       {
         title: "Reminders",
-        text: "Email reminders before each booking, and an email when one is confirmed, canceled, or rescheduled.",
+        text: "Email reminders of each booking and each follow-up, and an email when a booking is confirmed, canceled, or rescheduled.",
       },
       {
         title: "Team",
@@ -279,7 +260,7 @@ const en: typeof es = {
     booking: { service: "Haircut", when: "tomorrow 2:00 PM" },
     note: "A booking is the same whether your team creates it in the admin or your chat tool does.",
   },
-  // The times as Intl writes them for en-US, the agenda example's English clock.
+  // The times as Intl writes them for en-US, the app's English clock.
   conversation: {
     label: "Example conversation",
     initials: "SA",

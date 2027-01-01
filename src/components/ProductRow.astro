@@ -1,0 +1,44 @@
+---
+/*
+ * A product, as one line and one link: its name, one sentence, and "Conocer más" with the arrow
+ * of the story's link. The details are on the product's own page. The rows stack between hairlines.
+ *
+ * The name is the heading. The whole row is one target and one focus stop: the link's ::after
+ * covers it. The link's own words are the ones it shows and the product's name, so a list of links
+ * tells one from the other (WCAG 2.4.4, 2.5.3).
+ */
+interface Props {
+  href: string;
+  name: string;
+  statement: string;
+  /** "Conocer más". */
+  more: string;
+  /** What follows it for a screen reader: "sobre Luzmai Business". */
+  about: string;
+}
+
+const { href, name, statement, more, about } = Astro.props;
+---
+
+<div
+  data-product-row
+  class="group relative grid gap-3 border-t border-line py-8 last:border-b has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-navy lg:grid-cols-[4fr_6fr_auto] lg:items-center lg:gap-12 lg:py-10"
+>
+  <h3 class="text-title text-ink">{name}</h3>
+  <p class="text-lead text-balance text-slate">{statement}</p>
+  <a
+    href={href}
+    class="mt-1 inline-flex min-h-12 items-center gap-3 justify-self-start text-body font-medium text-ink after:absolute after:inset-0 focus-visible:outline-none lg:mt-0"
+  >
+    <span>
+      {more}
+      <span class="sr-only">{about}</span>
+    </span>
+    <span
+      aria-hidden="true"
+      class="flex size-10 flex-none items-center justify-center rounded-full bg-ink text-paper transition-transform group-hover:translate-x-1"
+    >
+      →
+    </span>
+  </a>
+</div>

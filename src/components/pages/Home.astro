@@ -3,7 +3,7 @@
  * The home page, in the language of its URL: src/pages/index.astro and src/pages/en/index.astro
  * both render it, and so does src/pages/home.astro, an alias of the Spanish home page
  * (src/seo/aliases.ts). The Inicio artboard (design/canvas/Home.dc.html), top to bottom: the hero and its
- * video carousel, the two products, the plans band, and the story.
+ * video carousel, the two products under a picture of them at work, the plans band, and the story.
  */
 import hero1Mp4 from "../../assets/media/hero-01-work.mp4";
 import hero1Avif from "../../assets/media/hero-01-work-poster.avif";
@@ -23,12 +23,11 @@ import { langFromPath } from "../../i18n/routing";
 import { localizedLinks, useTranslations } from "../../i18n/ui";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Button from "../Button.astro";
+import Eyebrow from "../Eyebrow.astro";
 import Lines from "../Lines.astro";
-import ProductCard from "../ProductCard.astro";
-import SectionHeader from "../SectionHeader.astro";
+import ProductRow from "../ProductRow.astro";
 import StoryBlock from "../StoryBlock.astro";
-import BookingsPreview from "../home/BookingsPreview.astro";
-import ChatPreview from "../home/ChatPreview.astro";
+import NightScene from "../home/NightScene.astro";
 import VideoCarousel from "../media/VideoCarousel.astro";
 import Plans from "../sections/Plans.astro";
 
@@ -54,9 +53,6 @@ const slides = [
     poster: { avif: hero3Avif, jpg: hero3Jpg },
   },
 ];
-
-const business = copy.products.business;
-const assistant = copy.products.assistant;
 ---
 
 <BaseLayout
@@ -86,25 +82,28 @@ const assistant = copy.products.assistant;
 
   <section class="px-gutter">
     <div class="mx-auto flex max-w-page flex-col gap-12 pb-section">
-      <SectionHeader eyebrow={t("products")} title={copy.products.title} />
-      <div class="grid gap-5 lg:grid-cols-2">
-        <ProductCard
+      <div class="flex flex-col gap-4">
+        <Eyebrow>{t("products")}</Eyebrow>
+        <h2 class="text-title text-balance text-ink">
+          <Lines lines={copy.products.title} from="lg" />
+        </h2>
+      </div>
+      <NightScene lang={lang} />
+      <div>
+        <ProductRow
           href={links.business}
-          tone="navy"
           name={t("business")}
-          statement={business.statement}
-        >
-          <BookingsPreview lang={lang} />
-        </ProductCard>
-        <ProductCard
+          statement={copy.products.business.statement}
+          more={copy.products.more}
+          about={copy.products.about(t("business"))}
+        />
+        <ProductRow
           href={links.assistant}
-          tone="rose"
           name={t("assistant")}
-          pill={t("soon")}
-          statement={assistant.statement}
-        >
-          <ChatPreview lang={lang} />
-        </ProductCard>
+          statement={copy.products.assistant.statement}
+          more={copy.products.more}
+          about={copy.products.about(t("assistant"))}
+        />
       </div>
     </div>
   </section>

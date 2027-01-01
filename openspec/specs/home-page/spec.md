@@ -69,12 +69,17 @@ The carousel SHALL show the three hero videos, one at a time, crossfading to the
 
 ### Requirement: FR-4 Products
 
-The products section SHALL show two product cards, each a single link: Luzmai Business (navy) to the Business page and Luzmai Assistant (rose, with the "Próximamente" / "Soon" pill) to the Assistant page. Each card holds the product's name, its statement, a white arrow in its top corner, and a picture of the product set straight on the card's color (three bookings of a day; the start of a conversation), in the page's language and hidden from assistive technology. The arrow moves on hover.
+The products section SHALL show one picture of the two products at work and, under it, one row for each. The picture is an evening photo, the example conversation of a customer who books at 9:04 PM, and the app's own agenda, in the page's language and with an invented business, where that booking is marked. It is one image with a name for assistive technology. The conversation SHALL follow the product: it says it is an artificial intelligence assistant, sums the booking up, and creates it only after a yes. Each row holds the product's name, one sentence, and "Conocer más" / "Learn more" with an arrow; the details are on the product's page. The Luzmai Assistant sentence SHALL say that it answers whom the business chooses, never everyone, while the service offers only a list.
 
 #### Scenario: AC-10 Product links
 
 - **WHEN** the person tabs through the products
-- **THEN** each card is one focus stop and one target over the whole card, named by the product it shows ("Luzmai Business"; "Luzmai Assistant"), described by its pill and statement, linking to `/business` and `/assistant` (or `/en/business`, `/en/assistant`)
+- **THEN** each row is one focus stop and one target over the whole row, named "Conocer más sobre Luzmai Business" and "Conocer más sobre Luzmai Assistant" ("Learn more about …"), linking to `/business` and `/assistant` (or `/en/business`, `/en/assistant`)
+
+#### Scenario: AC-13 The picture's name
+
+- **WHEN** a screen reader reaches the picture
+- **THEN** it announces one image, named as an example of a booking asked for at night that appears in the business's agenda, and none of its bubbles
 
 ### Requirement: FR-5 Story
 

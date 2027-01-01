@@ -47,14 +47,24 @@ const es = {
     play: "Reanudar los videos",
   },
   products: {
-    title: "Un mismo propósito, devolverle tiempo.",
+    title: [
+      "De día o de noche, su negocio avanza",
+      "mientras usted atiende lo importante.",
+    ],
+    scene: {
+      label:
+        "Ejemplo: a las 9:04 de la noche una clienta pide una cita por mensaje, el asistente se la agenda y la cita aparece en la agenda del negocio",
+    },
+    more: "Conocer más",
+    about: (product: string) => `sobre ${product}`,
     business: {
       statement:
-        "Su agenda, sus servicios, sus clientes y su equipo, en un solo lugar.",
+        "Su agenda, su equipo, sus clientes, sus seguimientos y mucho más.",
     },
+    // It answers only the people the business lists: "a todos" is written the day the app offers it.
     assistant: {
       statement:
-        "Un asistente con inteligencia artificial que conoce su negocio.",
+        "Informa, agenda, cambia y cancela citas en su WhatsApp, con quien usted elija.",
     },
   },
   story: {
@@ -85,13 +95,22 @@ const en: typeof es = {
     play: "Resume the videos",
   },
   products: {
-    title: "One purpose: to give you back your time.",
+    title: [
+      "Day or night, your business moves forward",
+      "while you take care of what matters.",
+    ],
+    scene: {
+      label:
+        "Example: at 9:04 at night a customer asks for a booking by message, the assistant books it, and the booking appears in the business's schedule",
+    },
+    more: "Learn more",
+    about: (product: string) => `about ${product}`,
     business: {
-      statement:
-        "Your schedule, your services, your customers, and your team, in one place.",
+      statement: "Your schedule, team, customers, follow-ups, and much more.",
     },
     assistant: {
-      statement: "An AI assistant that will know your business.",
+      statement:
+        "It answers, books, reschedules, and cancels on your WhatsApp, for whoever you choose.",
     },
   },
   story: {

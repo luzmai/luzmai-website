@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuilds every file in src/assets/media/: the videos, their posters, the story photo and the
+# Rebuilds the files of src/assets/media/ that are cut or encoded (docs/media.md names the others): the videos, their posters, the story photo and the
 # Assistant's closing photo from the masters, which stay outside the repository; Luz María's photo
 # from design/assets/.
 # Usage: pnpm media. docs/media.md explains the choices; this file holds the commands.

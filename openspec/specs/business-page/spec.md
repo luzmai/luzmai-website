@@ -23,7 +23,7 @@ The site SHALL serve the Business page at `/business` in Spanish and at `/en/bus
 
 ### Requirement: FR-2 The sections follow the artboard
 
-The page SHALL hold, in this order: the hero with the agenda example in a navy panel; El problema; Qué incluye with six cards on the mist band; Para su herramienta de chat on navy, with three steps and the three operations; Planes; Sus datos with six facts; and the closing panel with one "Probar Luzmai" / "Try Luzmai" button.
+The page SHALL hold, in this order: the hero with the app's agenda over a photo of the owner; El problema; Qué incluye with six cards on the mist band; Para su herramienta de chat on navy, with three steps and the three operations; Planes; Sus datos with six facts; and the closing panel with one "Probar Luzmai" / "Try Luzmai" button.
 
 #### Scenario: AC-3 Structure
 
@@ -33,7 +33,7 @@ The page SHALL hold, in this order: the hero with the agenda example in a navy p
 #### Scenario: AC-4 Layout at a wide and a narrow width
 
 - **WHEN** the page is shown at 1440 CSS px
-- **THEN** the hero's text sits beside the navy panel, the problem's text beside its list, the features and the facts three to a row, and the steps beside the operations box, as in the artboard
+- **THEN** the hero's text sits beside the picture, the problem's text beside its list, the features and the facts three to a row, and the steps beside the operations box, as in the artboard
 - **AND** at 390 each pair stacks in reading order, and at 320 nothing scrolls sideways
 
 ### Requirement: FR-3 The copy is the artboard's, in Spanish and English
@@ -65,19 +65,19 @@ The sentences of "Sus datos" and "Planes" SHALL be the wording of `docs/claims-a
 - **WHEN** a person reads "Planes"
 - **THEN** it is the shared plans section, each price beside its total with IVA, as on the home page
 
-### Requirement: FR-5 The agenda example is an image made of markup
+### Requirement: FR-5 The agenda example is the app's own, with an invented business
 
-The agenda example SHALL be markup, not a picture file, exposed as one image with an accessible name in the page's language, with its day and times written per the page's locale.
+The hero's picture SHALL show the app's own agenda, in the page's language and with an invented business, over a photo, exposed as one image with an accessible name in the page's language. Under 640 px it is the phone's list; from 640 px it is the calendar of the day.
 
 #### Scenario: AC-9 Accessible name
 
 - **WHEN** a screen reader reaches the example
 - **THEN** it is one image named "Ejemplo de la agenda de un día" in Spanish and "Example of one day's schedule" in English
 
-#### Scenario: AC-10 Dates and times per locale
+#### Scenario: AC-10 The page's language
 
-- **WHEN** the example is shown
-- **THEN** its day reads "jue, 4 dic" in Spanish and "Thu, Dec 4" in English, and its times read "09:00" on the 24-hour clock in Spanish and "9:00 AM" on the 12-hour clock in English, as the footer's hours write each language, and no time wraps at 320, 390 or 1440
+- **WHEN** the example is shown on `/business` and on `/en/business`
+- **THEN** its services and states read in Spanish on the first and in English on the second
 
 ### Requirement: FR-6 Quality targets
 

@@ -3,7 +3,8 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import home from "../../src/i18n/pages/home";
 import type { Lang } from "../../src/i18n/routing";
-import plans, { planNames } from "../../src/i18n/sections/plans";
+import { planNames } from "../../src/i18n/plan-names";
+import plans from "../../src/i18n/sections/plans";
 import { dist, readDist } from "./dist";
 
 /*
@@ -298,26 +299,21 @@ describe("guards for what CI cannot see", () => {
 
   it.each(withPlans)("names no plan outside the plans band on %s", (page) => {
     const html = readDist(page);
-    const before = html.slice(0, html.indexOf("data-plans-track"));
+    const before = html.slice(0, html.indexOf("data-plan-calculator"));
 
     expect(before).not.toMatch(/sign-up\?plan=/);
   });
 
-  it.each(withPlans)(
-    "sets the plans' lists at 14 px and Premium's pill at 11 px on %s",
-    (page) => {
-      const html = readDist(page);
-      const band = html.slice(html.indexOf("data-plans-track"));
-      const cards = [...band.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(
-        ([card]) => card,
-      );
+  it.each(withPlans)("sets the plans' lists at 14 px on %s", (page) => {
+    const html = readDist(page);
+    const band = html.slice(
+      html.indexOf("data-plans-track"),
+      html.indexOf("data-plans-controls"),
+    );
+    const lists = [...band.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(
+      ([card]) => /<ul class="([^"]*)"/.exec(card)?.[1]?.includes("text-small"),
+    );
 
-      expect({
-        lists: cards.map((card) =>
-          /<ul class="([^"]*)"/.exec(card)?.[1]?.includes("text-small"),
-        ),
-        premiumPill: /rounded-full[^"]*\btext-label-sm\b/.test(cards[2] ?? ""),
-      }).toEqual({ lists: [true, true, true], premiumPill: true });
-    },
-  );
+    expect(lists).toEqual([true, true]);
+  });
 });

@@ -9,10 +9,10 @@ globs: ["src/**/*.astro", "src/**/*.css", "src/**/*.ts", "design/**"]
 
 ## Tokens
 
-- The tokens are written from Fundamentos: the palette, Línea, the type scale, radii, the one shadow, and spacing. They live in one file, `src/styles/tokens.css` (a Tailwind v4 `@theme` block). Tailwind's default colors, type sizes, radii, and shadows are removed there, so only the tokens exist. A feature uses the token names.
+- The tokens are written from Fundamentos: the palette, Línea, the type scale, radii, the two shadows, and spacing. They live in one file, `src/styles/tokens.css` (a Tailwind v4 `@theme` block). Tailwind's default colors, type sizes, radii, and shadows are removed there, so only the tokens exist. A feature uses the token names.
 - **No hex, rgb, font family, radius, or shadow in a component.** No arbitrary Tailwind value (`bg-[#…]`, `text-[13px]`, `rounded-[10px]`) for something a token covers. A value Fundamentos lacks is added to Fundamentos and the tokens together, not to one component.
 - Colors are the palette's only. A transparency is of a palette color. No color is invented to pass contrast: a pair that fails is changed to another palette pair.
-- One shadow. One type family, self-hosted. The type scale is Fundamentos', not Tailwind's defaults.
+- Two shadows: the white card's on mist, and the deeper one of what floats over a photo in Home's products picture. Nothing else has one. One type family, self-hosted. The type scale is Fundamentos', not Tailwind's defaults.
 - A pull request that changes a token asks the orchestrator to update Fundamentos in the canvas; the orchestrator adds the new snapshot to the same pull request. A design change lands as a new snapshot in its own pull request. A builder never edits the canvas (`design/SYNC.md`).
 
 ## The design snapshot

@@ -6,16 +6,20 @@ Credits for the stock files: `docs/credits.md`.
 
 ## The files
 
-| File                          | What                                        | Size and format                                                                                                             |
-| ----------------------------- | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `hero-01-work.{webm,mp4}`     | Home hero, slide 1 (Pexels 7393133)         | 1280 × 1040 (16:13), 7 s, no audio. WebM VP9 and MP4 H.264 with `faststart`                                                 |
-| `hero-02-pause.{webm,mp4}`    | Home hero, slide 2 (Pexels 4115528)         | 1280 × 1040, 8 s, same formats                                                                                              |
-| `hero-03-family.{webm,mp4}`   | Home hero, slide 3 (Pexels 6970193)         | 1280 × 1040, 8 s, same formats                                                                                              |
-| `about-closing.{webm,mp4}`    | About, closing section (Pexels 4087104)     | 960 × 660 (16:11), 8 s, same formats                                                                                        |
-| `<video>-poster.{avif,jpg}`   | The poster of each video                    | The video's size. The design's still of that clip, cropped like the video                                                   |
-| `story-hands-dough.jpg`       | Home, story section (Pexels 19987144)       | 2400 px wide; `<Picture>` makes the served sizes                                                                            |
-| `assistant-closing-break.jpg` | Assistant, closing section (Pexels 5951380) | 1920 × 1320 (16:11), cut from the portrait master on the laptop, his head and his hands; `<Picture>` makes the served sizes |
-| `luz-maria.jpg`               | About only                                  | 800 × 1204, as the founder provided it, metadata stripped, Display P3 profile kept                                          |
+| File                           | What                                                                | Size and format                                                                                                             |
+| ------------------------------ | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `hero-01-work.{webm,mp4}`      | Home hero, slide 1 (Pexels 7393133)                                 | 1280 × 1040 (16:13), 7 s, no audio. WebM VP9 and MP4 H.264 with `faststart`                                                 |
+| `hero-02-pause.{webm,mp4}`     | Home hero, slide 2 (Pexels 4115528)                                 | 1280 × 1040, 8 s, same formats                                                                                              |
+| `hero-03-family.{webm,mp4}`    | Home hero, slide 3 (Pexels 6970193)                                 | 1280 × 1040, 8 s, same formats                                                                                              |
+| `about-closing.{webm,mp4}`     | About, closing section (Pexels 4087104)                             | 960 × 660 (16:11), 8 s, same formats                                                                                        |
+| `<video>-poster.{avif,jpg}`    | The poster of each video                                            | The video's size. The design's still of that clip, cropped like the video                                                   |
+| `story-hands-dough.jpg`        | Home, story section (Pexels 19987144)                               | 2400 px wide; `<Picture>` makes the served sizes                                                                            |
+| `assistant-closing-break.jpg`  | Assistant, closing section (Pexels 5951380)                         | 1920 × 1320 (16:11), cut from the portrait master on the laptop, his head and his hands; `<Picture>` makes the served sizes |
+| `products-night.jpg`           | Home, products section (Pexels 7504915)                             | 1880 × 1058, as Pexels serves it; `<Picture>` makes the served sizes                                                        |
+| `assistant-evening.jpg`        | Assistant, hero (Pexels 7162250)                                    | 1880 × 1253, as Pexels serves it; `<Picture>` makes the served sizes                                                        |
+| `agenda-day-{es,en}.png`       | Home, products section, from 1024 px; Business, hero, from 640 px   | 1948 px wide, at 2x: Luzmai Business's day calendar in each language, from 8:00, with an invented salon and invented people |
+| `agenda-day-phone-{es,en}.png` | Home, products section, under 1024 px; Business, hero, under 640 px | 708 × 508, at 2x: three bookings of the same day, as the app lists them on a phone                                          |
+| `luz-maria.jpg`                | About only                                                          | 800 × 1204, as the founder provided it, metadata stripped, Display P3 profile kept                                          |
 
 Every file stays under 25 MiB, the most Workers static assets serve. A hero is about 1 to 1.3 MB per format, a poster about 20 to 45 KB in AVIF and 45 to 100 KB in JPEG.
 
@@ -128,5 +132,7 @@ import story from "../assets/media/story-hands-dough.jpg";
 - **`loading`.** Lazy by default. An image that is the first paint of a page takes `loading="eager"` and `fetchpriority="high"`.
 - **Crop.** A box with another aspect crops with `object-cover` and `object-position` from the design (the story photo: 62 % 55 %; Luz María: 50 % 30 %). The Assistant's closing photo is cut to its 16:11 box in `scripts/media/build.sh`, so the page shows the whole file.
 - **`alt`.** Says what the photo shows, in Spanish, from the design. Luz María's photo is used only on /about.
+
+Two kinds of file are not made by `scripts/media/build.sh`. `products-night.jpg` is kept as Pexels serves it. The four `agenda-day-*.png` are screenshots of Luzmai Business running locally, at 2x, with an invented salon and invented people, cut to the calendar; take them again when the app's calendar changes its look, and check that the rose mark of `NightScene.astro` still lands on Mariana's booking.
 
 The logo is the Logo component (LUZWEB-6).

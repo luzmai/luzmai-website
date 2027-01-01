@@ -72,7 +72,7 @@
   --text-label: 0.8125rem;
   --text-label--letter-spacing: 0.08em;
   --text-label--font-weight: 500;
-  /* "Próximamente" beside a product's or a plan's name; every other pill is a label. */
+  /* "Próximamente" beside a product's name; every other pill is a label. */
   --text-label-sm: 0.6875rem;
   --text-label-sm--letter-spacing: 0.08em;
   --text-label-sm--font-weight: 500;
@@ -104,13 +104,17 @@
   --radius-tail: 0.25rem;
   /* Plan cards and the panel of a menu. */
   --radius-card: 1.5rem;
-  /* Photos, videos, and product cards. */
+  /* Photos and videos. */
   --radius-media: 2rem;
 
-  /* The one shadow: the white card on mist. Navy at 14 % and ink at 16 %, held to the bottom edge and pulled in 1 px. */
+  /* The card's shadow: the white card on mist. Navy at 14 % and ink at 16 %, held to the bottom edge and pulled in 1 px. */
   --shadow-card:
     0 2px 5px -1px color-mix(in srgb, var(--color-navy) 14%, transparent),
     0 1px 3px -1px color-mix(in srgb, var(--color-ink) 16%, transparent);
+  /* What floats over a photo, in Home's products scene and the product pages' heroes: the same navy, deeper and softer. */
+  --shadow-float:
+    0 24px 48px -16px color-mix(in srgb, var(--color-navy) 18%, transparent),
+    0 4px 12px color-mix(in srgb, var(--color-navy) 6%, transparent);
 }
 
 /* One section spacing for every page: py-section grows to the wide value from Tailwind's lg width,

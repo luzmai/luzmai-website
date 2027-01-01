@@ -36,7 +36,7 @@ const es = {
   privacy: "Privacidad",
   subprocessors: "Subencargados",
   supportEmail: "soporte@luzmai.com",
-  supportHours: "Lunes a viernes, de 8:00 a 17:00 (hora de Costa Rica)",
+  supportHours: "Lunes a viernes, de 8:00 AM a 5:00 PM (hora de Costa Rica)",
 };
 
 type UiKey = keyof typeof es;

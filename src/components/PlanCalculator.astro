@@ -1,0 +1,228 @@
+---
+/*
+ * "Calcule su plan": the green card beside the plans. A person says how many people attend and
+ * reads the plan, the total with IVA, and the sum it comes from (docs/claims-and-words.md rule 5).
+ * The number changes with − and + or by typing it.
+ *
+ * It is built for one person, so without JavaScript it reads as Basic's price, with its controls
+ * disabled; the script enables them. The price is src/plans/price.ts's, the same the cards show.
+ * With large text on a phone the number takes its own line, above the two buttons.
+ * A screen reader hears the new total once the number rests, not at every step.
+ */
+import { formatPrice } from "../i18n/format";
+import type { Lang } from "../i18n/routing";
+import { planNames } from "../i18n/plan-names";
+import plans from "../i18n/sections/plans";
+import { localizedLinks, useTranslations } from "../i18n/ui";
+import { planFor } from "../plans/price";
+import Button from "./Button.astro";
+
+interface Props {
+  lang: Lang;
+  class?: string;
+}
+
+const { lang, class: className } = Astro.props;
+const copy = plans[lang].calculator;
+const t = useTranslations(lang);
+const links = localizedLinks(lang);
+const start = planFor(1);
+const stepClass =
+  "grid size-12 flex-none cursor-pointer @max-[11.5rem]:w-auto @max-[11.5rem]:flex-1 place-items-center rounded-control bg-paper text-ink hover:bg-mist aria-disabled:cursor-default aria-disabled:bg-paper/40";
+---
+
+<article
+  data-plan-calculator
+  data-surface="dark"
+  data-lang={lang}
+  data-sum-one={copy.sumOne}
+  data-sum-many={copy.sumMany}
+  data-net={copy.net}
+  data-announce={copy.announce}
+  data-basic-href={links.signUpBasic}
+  data-plus-href={links.signUpPlus}
+  class:list={[
+    "@container flex flex-col gap-4 rounded-card bg-green p-8 text-paper",
+    className,
+  ]}
+>
+  <div class="flex min-h-9 items-center">
+    <h3 class="text-subtitle">{copy.title}</h3>
+  </div>
+  <label for="plan-people" class="text-body text-mist lg:min-h-12">
+    {copy.question}
+  </label>
+  <div class="flex items-center justify-between gap-2 @max-[11.5rem]:flex-wrap rounded-control bg-paper/10 p-1.5">
+    <button
+      type="button"
+      disabled
+      aria-label={copy.fewer}
+      aria-disabled="true"
+      data-people-step="-1"
+      class={stepClass}
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        class="size-5"
+      >
+        <path d="M6 12h12"></path>
+      </svg>
+    </button>
+    <input
+      id="plan-people"
+      type="number"
+      inputmode="numeric"
+      min="1"
+      max="999"
+      step="1"
+      value="1"
+      autocomplete="off"
+      disabled
+      data-people
+      class="h-12 w-full min-w-0 @max-[11.5rem]:order-first @max-[11.5rem]:basis-full [appearance:textfield] rounded-control bg-transparent text-center text-title text-paper [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+    />
+    <button
+      type="button"
+      disabled
+      aria-label={copy.more}
+      data-people-step="1"
+      class={stepClass}
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        class="size-5"
+      >
+        <path d="M6 12h12M12 6v12"></path>
+      </svg>
+    </button>
+  </div>
+  <div class="mt-2 flex flex-col gap-1">
+    <p class="text-body text-mist">
+      {copy.yourPlan}
+      <span data-plan-name class="font-medium text-mint">
+        {planNames[start.plan]}
+      </span>
+    </p>
+    <p class="flex flex-wrap items-baseline gap-x-2">
+      <span
+        data-plan-total
+        class="text-[min(var(--text-display),16cqi)] leading-none font-light"
+      >
+        {formatPrice(start.total, lang)}
+      </span>
+      <span class="text-body text-mist">{copy.perMonth}</span>
+    </p>
+    <p class="text-small text-mist lg:min-h-10">
+      <span data-plan-sum></span>
+      <span data-plan-net class="whitespace-nowrap">
+        {copy.net.replace("{net}", formatPrice(start.price, lang))}
+      </span>
+    </p>
+  </div>
+  <div data-plan-cta class="flex flex-col">
+    <Button href={links.signUpBasic} surface="dark" wide>
+      {t("tryLuzmai")}
+    </Button>
+  </div>
+  <p class="mt-2 border-t border-paper/20 pt-4 text-small text-mist">
+    {copy.free}
+  </p>
+  <p class="mt-auto text-small text-mist">
+    {copy.several}
+    <a
+      href={links.support}
+      class="font-medium whitespace-nowrap text-paper underline underline-offset-4 hover:text-mint any-pointer-coarse:inline-flex any-pointer-coarse:min-h-11 any-pointer-coarse:items-center"
+    >
+      {copy.write}
+    </a>
+  </p>
+  <p data-plan-status aria-live="polite" class="sr-only"></p>
+</article>
+
+<script>
+  import { formatPrice } from "../i18n/format";
+  import { planNames } from "../i18n/plan-names";
+  import { planFor, planPrices } from "../plans/price";
+
+  for (const card of document.querySelectorAll<HTMLElement>(
+    "[data-plan-calculator]",
+  )) {
+    const find = <T extends HTMLElement>(hook: string) =>
+      card.querySelector<T>(`[${hook}]`);
+    const input = find<HTMLInputElement>("data-people");
+    const name = find("data-plan-name");
+    const total = find("data-plan-total");
+    const sum = find("data-plan-sum");
+    const net = find("data-plan-net");
+    const status = find("data-plan-status");
+    const cta = card.querySelector<HTMLAnchorElement>("[data-plan-cta] a");
+    if (!input || !name || !total || !sum || !net || !status || !cta) continue;
+
+    const steps = Array.from(
+      card.querySelectorAll<HTMLButtonElement>("[data-people-step]"),
+    );
+    const lang = card.dataset.lang === "en" ? "en" : "es";
+    const words = card.dataset;
+    const max = Number(input.max);
+    const usd = (amount: number) => formatPrice(amount, lang);
+    let people = 1;
+    let said: number | undefined;
+
+    const show = (next: number) => {
+      const changed = next !== people;
+      people = next;
+      const { plan, extra, price, total: withTax } = planFor(people);
+      const template =
+        extra === 0 ? "" : extra === 1 ? words.sumOne : words.sumMany;
+      name.textContent = planNames[plan];
+      total.textContent = usd(withTax);
+      sum.textContent = (template ?? "")
+        .replace("{base}", usd(planPrices[plan].price))
+        .replace("{count}", String(extra))
+        .replace("{each}", usd(planPrices.extraPerson.price));
+      net.textContent = (words.net ?? "").replace("{net}", usd(price));
+      cta.href = (plan === "basic" ? words.basicHref : words.plusHref) ?? "";
+      steps.forEach((step) => {
+        const to = people + Number(step.dataset.peopleStep);
+        step.setAttribute("aria-disabled", String(to < 1 || to > max));
+      });
+      if (!changed) return;
+      window.clearTimeout(said);
+      said = window.setTimeout(() => {
+        status.textContent = (words.announce ?? "")
+          .replace("{plan}", planNames[plan])
+          .replace("{total}", usd(withTax));
+      }, 700);
+    };
+
+    const inRange = (value: number) =>
+      Math.min(max, Math.max(1, Math.trunc(value)));
+
+    steps.forEach((step) =>
+      step.addEventListener("click", () => {
+        show(inRange(people + Number(step.dataset.peopleStep)));
+        input.value = String(people);
+      }),
+    );
+    // A field left empty for a moment keeps the last price; leaving it writes the number back.
+    input.addEventListener("input", () => {
+      if (Number.isFinite(input.valueAsNumber))
+        show(inRange(input.valueAsNumber));
+    });
+    input.addEventListener("change", () => {
+      input.value = String(people);
+    });
+
+    for (const control of [input, ...steps]) control.disabled = false;
+  }
+</script>

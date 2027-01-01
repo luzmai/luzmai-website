@@ -1,0 +1,44 @@
+---
+/*
+ * Luzmai Assistant's example conversation, as a card that floats over a photo: Home's products
+ * scene and the Assistant page's hero show the same one. The customer is on mist at the left, the
+ * assistant on navy at the right. It is part of a picture: whoever shows it names it.
+ */
+import conversation from "../i18n/sections/conversation";
+import type { Lang } from "../i18n/routing";
+
+interface Props {
+  lang: Lang;
+  class?: string;
+}
+
+const { lang, class: className } = Astro.props;
+const copy = conversation[lang];
+---
+
+<div
+  aria-hidden="true"
+  class:list={["overflow-hidden rounded-card bg-paper shadow-float", className]}
+>
+  <div class="flex items-center gap-3 border-b border-line px-5 py-3">
+    <span class="flex size-9 flex-none items-center justify-center rounded-full bg-navy text-small font-medium text-paper">
+      {copy.initials}
+    </span>
+    <span class="text-body font-medium">{copy.business}</span>
+  </div>
+  <div class="flex flex-col gap-2 p-5 text-small xl:text-body">
+    <span class="self-center text-small text-slate-soft">{copy.time}</span>
+    {copy.messages.map((message, index) => (
+      <span
+        class:list={[
+          "max-w-5/6 rounded-bubble px-4 py-2.5",
+          index % 2 === 0
+            ? "self-start rounded-bl-tail bg-mist"
+            : "self-end rounded-br-tail bg-navy text-paper",
+        ]}
+      >
+        {message}
+      </span>
+    ))}
+  </div>
+</div>

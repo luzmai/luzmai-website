@@ -1,7 +1,7 @@
 ---
 /*
  * A plan (Componentes, "Tarjeta de plan"): a white card with the one shadow on the mist band. The
- * featured plan has the 2 px mint border; Premium is the green card. The price always shows its
+ * featured plan has the 2 px mint border. The price always shows its
  * total with IVA beside it, and the button is always filled.
  */
 import Button from "./Button.astro";
@@ -10,7 +10,7 @@ import Pill from "./Pill.astro";
 
 interface Props {
   name: string;
-  tone?: "default" | "featured" | "premium";
+  tone?: "default" | "featured";
   pill?: {
     label: string;
     tone: "mint" | "ink";
@@ -20,11 +20,11 @@ interface Props {
   description: string;
   price: string;
   /** Beside the price: "+ IVA al mes". */
-  priceSuffix?: string;
-  /** Under the price: the total with IVA, or what stands in for it. */
+  priceSuffix: string;
+  /** Under the price: the total with IVA. */
   priceDetail: string;
   cta: { label: string; href: string };
-  /** The line above the list: "Incluye:", "Todo lo de Basic, más:". */
+  /** The line above the list: "Incluye:". */
   featuresIntro: string;
   features: string[];
 }
@@ -41,15 +41,11 @@ const {
   featuresIntro,
   features,
 } = Astro.props;
-
-const dark = tone === "premium";
 ---
 
 <article
-  data-surface={dark ? "dark" : undefined}
   class:list={[
-    "flex flex-col gap-4 rounded-card p-8",
-    dark ? "bg-green text-paper" : "bg-paper text-ink shadow-card",
+    "flex flex-col gap-4 rounded-card bg-paper p-8 text-ink shadow-card",
     { "inset-ring-2 inset-ring-mint": tone === "featured" },
   ]}
 >
@@ -61,32 +57,19 @@ const dark = tone === "premium";
       </Pill>
     )}
   </div>
-  <p class:list={["min-h-12 text-body", dark ? "text-mist" : "text-slate"]}>
-    {description}
-  </p>
+  <p class="min-h-12 text-body text-slate">{description}</p>
   <div class="flex flex-col gap-1">
     <p class="flex flex-wrap items-baseline gap-x-2">
       <span class="text-title leading-none">{price}</span>
-      {priceSuffix && (
-        <span class:list={["text-body", dark ? "text-mist" : "text-slate"]}>
-          {priceSuffix}
-        </span>
-      )}
+      <span class="text-body text-slate">{priceSuffix}</span>
     </p>
-    <p class:list={["text-body", dark ? "text-mist" : "text-slate"]}>
-      {priceDetail}
-    </p>
+    <p class="text-body text-slate">{priceDetail}</p>
   </div>
-  <Button href={cta.href} surface={dark ? "dark" : "light"} wide>
+  <Button href={cta.href} wide>
     {cta.label}
   </Button>
-  <p
-    class:list={[
-      "mt-2 border-t pt-4 text-small font-medium",
-      dark ? "border-paper/20" : "border-line",
-    ]}
-  >
+  <p class="mt-2 border-t border-line pt-4 text-small font-medium">
     {featuresIntro}
   </p>
-  <CheckList items={features} surface={dark ? "dark" : "light"} size="sm" />
+  <CheckList items={features} size="sm" />
 </article>

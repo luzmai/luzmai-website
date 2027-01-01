@@ -1,0 +1,85 @@
+---
+/*
+ * Home's picture of the two products: a customer writes to the business at night, Luzmai
+ * Assistant answers, and the appointment is in Luzmai Business's agenda. A photo, the
+ * conversation as markup, and the app's own agenda, photographed with an invented salon; the
+ * appointment is marked in rose. One image for a screen reader, named by what it shows.
+ *
+ * The conversation is the short form the product has when the first message brings the name and a
+ * contact: it says it is an AI, sums up the appointment, asks for a yes, and only then creates it.
+ *
+ * From lg the agenda is the calendar of the day, cut at its right and its foot; below lg it is the
+ * phone's list. The marks sit by percentage on each picture, so a new picture moves them.
+ */
+import { Picture } from "astro:assets";
+import agendaEn from "../../assets/media/agenda-day-en.png";
+import agendaEs from "../../assets/media/agenda-day-es.png";
+import agendaPhoneEn from "../../assets/media/agenda-day-phone-en.png";
+import agendaPhoneEs from "../../assets/media/agenda-day-phone-es.png";
+import night from "../../assets/media/products-night.jpg";
+import home from "../../i18n/pages/home";
+import type { Lang } from "../../i18n/routing";
+import ChatCard from "../ChatCard.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = home[lang].products.scene;
+const agenda = {
+  es: { day: agendaEs, phone: agendaPhoneEs },
+  en: { day: agendaEn, phone: agendaPhoneEn },
+}[lang];
+---
+
+<div role="img" aria-label={copy.label} class="relative lg:mb-36 lg:h-150">
+  <Picture
+    src={night}
+    alt=""
+    formats={["avif", "webp"]}
+    widths={[480, 720, 960, 1280, 1880]}
+    width={1280}
+    sizes="(min-width: 1024px) 924px, (min-width: 776px) calc(100vw - 64px), 712px"
+    loading="lazy"
+    class="h-100 w-full rounded-media object-cover object-top lg:absolute lg:top-0 lg:left-0 lg:h-130 lg:w-[52%]"
+  />
+  <div
+    aria-hidden="true"
+    class="absolute top-12 right-0 h-126 w-[55%] overflow-hidden rounded-card border border-line bg-paper shadow-float max-lg:hidden"
+  >
+    <div class="relative w-243.5">
+      <Picture
+        src={agenda.day}
+        alt=""
+        formats={["avif", "webp"]}
+        widths={[974, 1948]}
+        sizes="974px"
+        width={974}
+        loading="lazy"
+        class="block w-full"
+      />
+      <span class="absolute top-[41.9%] left-[6.75%] h-[13.7%] w-[30.9%] rounded-control border-2 border-rose" />
+    </div>
+  </div>
+  <ChatCard
+    lang={lang}
+    class="relative mx-4 -mt-32 lg:absolute lg:-bottom-36 lg:left-10 lg:mx-0 lg:mt-0 lg:w-[37%]"
+  />
+  <div
+    aria-hidden="true"
+    class="relative mx-4 mt-4 max-w-100 overflow-hidden rounded-card border border-line shadow-float sm:mx-auto lg:hidden"
+  >
+    <Picture
+      src={agenda.phone}
+      alt=""
+      formats={["avif", "webp"]}
+      widths={[354, 708]}
+      sizes="(min-width: 464px) 400px, calc(100vw - 80px)"
+      width={708}
+      loading="lazy"
+      class="block w-full"
+    />
+    <span class="absolute inset-x-1 top-[33.6%] h-[33%] rounded-control border-2 border-rose" />
+  </div>
+</div>

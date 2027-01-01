@@ -22,7 +22,7 @@ The artboards draw the built site at 1440 px. What a static artboard cannot show
 | `Main.dc.html`        | Business          | luzmai.com/business               | Luzmai Business, the product page                                                      | `/business`             |
 | `Assistant.dc.html`   | Assistant         | luzmai.com/assistant              | Luzmai Assistant, the coming-soon page                                                 | `/assistant`            |
 | `NotFound.dc.html`    | Inicio            | luzmai.com — página no encontrada | The page for an address that does not exist, drawn from the built one                  | `/404`, `/en/404`       |
-| `Foundations.dc.html` | Sistema de diseño | Fundamentos                       | Color, type, space, corners, the one shadow, and the rules                             | `src/styles/tokens.css` |
+| `Foundations.dc.html` | Sistema de diseño | Fundamentos                       | Color, type, space, corners, the two shadows, and the rules                            | `src/styles/tokens.css` |
 | `Components.dc.html`  | Sistema de diseño | Componentes                       | The repeated pieces: buttons, navigation, cards, carousel, footer                      | The site's components   |
 | `Logo.dc.html`        | Sistema de diseño | Logo                              | Versions, sizes, clear space, misuse, the approved icon                                | `assets/logo-*.svg`     |
 | `Built.dc.html`       | Sistema de diseño | Construido y diseño               | The 11 rules a static artboard cannot show: motion, the phone, touch, and the keyboard | The site's components   |

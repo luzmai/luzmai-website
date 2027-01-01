@@ -1,6 +1,6 @@
 ---
 /*
- * The Luzmai Assistant coming-soon page, in the language of its URL: src/pages/assistant.astro and
+ * The Luzmai Assistant page, in the language of its URL: src/pages/assistant.astro and
  * src/pages/en/assistant.astro both render it. Layout from design/canvas/Assistant.dc.html; values
  * from the tokens.
  */
@@ -15,7 +15,7 @@ import CheckList from "../CheckList.astro";
 import Eyebrow from "../Eyebrow.astro";
 import Pill from "../Pill.astro";
 import SectionHeader from "../SectionHeader.astro";
-import TypingDots from "../assistant/TypingDots.astro";
+import EveningScene from "../assistant/EveningScene.astro";
 
 const lang = langFromPath(Astro.url.pathname);
 const copy = assistant[lang];
@@ -31,12 +31,7 @@ const links = localizedLinks(lang);
   <section class="px-gutter pt-8 pb-section">
     <div class="mx-auto grid max-w-page items-center gap-12 lg:grid-cols-11 lg:gap-x-16">
       <div class="flex flex-col gap-6 lg:col-span-5">
-        <Eyebrow>
-          {copy.eyebrow}{" "}
-          <span class="ms-1 inline-flex align-middle">
-            <Pill caps>{t("soon")}</Pill>
-          </span>
-        </Eyebrow>
+        <Eyebrow>{copy.eyebrow}</Eyebrow>
         <h1 class="text-display text-slate">{copy.heading}</h1>
         <p class="max-w-xl text-lead text-slate">{copy.lead}</p>
         <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -47,43 +42,8 @@ const links = localizedLinks(lang);
         </div>
       </div>
 
-      <div class="rounded-media bg-rose p-6 sm:p-12 lg:col-span-6">
-        <div
-          role="img"
-          aria-label={copy.conversation.label}
-          class="overflow-hidden rounded-card bg-paper"
-        >
-          {/* The picture's name says what it shows; its bubbles are not read one by one. */}
-          <div aria-hidden="true">
-            <div class="flex items-center gap-3 border-b border-line px-6 py-4">
-              <span class="flex size-9 flex-none items-center justify-center rounded-full bg-navy text-small font-medium text-paper">
-                {copy.conversation.initials}
-              </span>
-              <span class="flex flex-col">
-                <span class="text-body font-medium">
-                  {copy.conversation.business}
-                </span>
-                <span class="text-small text-slate-soft">
-                  {copy.conversation.role}
-                </span>
-              </span>
-            </div>
-            <div class="flex flex-col gap-2 p-6 text-body">
-              <div class="max-w-4/5 self-start rounded-bubble rounded-bl-tail bg-mist px-4 py-3">
-                {copy.conversation.question}
-              </div>
-              <div class="max-w-4/5 self-end rounded-bubble rounded-br-tail bg-navy px-4 py-3 text-paper">
-                {copy.conversation.answer}
-              </div>
-              <div class="max-w-4/5 self-start rounded-bubble rounded-bl-tail bg-mist px-4 py-3">
-                {copy.conversation.choice}
-              </div>
-              <span class="flex self-end rounded-bubble rounded-br-tail bg-navy p-4">
-                <TypingDots />
-              </span>
-            </div>
-          </div>
-        </div>
+      <div class="min-w-0 lg:col-span-6">
+        <EveningScene lang={lang} />
       </div>
     </div>
   </section>
@@ -111,7 +71,14 @@ const links = localizedLinks(lang);
                 />
               ))}
             </svg>
-            <h3 class="text-subtitle">{card.title}</h3>
+            <div class="flex min-h-8 flex-wrap items-center gap-3">
+              <h3 class="text-subtitle">{card.title}</h3>
+              {card.soon && (
+                <Pill caps size="sm">
+                  {t("soon")}
+                </Pill>
+              )}
+            </div>
             <p class="text-body text-slate lg:min-h-18">{card.text}</p>
             <div class="border-t border-line pt-4">
               <CheckList items={card.items} />
@@ -145,20 +112,6 @@ const links = localizedLinks(lang);
             </li>
           ))}
         </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="px-gutter pt-section">
-    <div class="mx-auto flex max-w-page flex-col gap-12">
-      <SectionHeader eyebrow={copy.later.eyebrow} title={copy.later.title} />
-      <div class="grid lg:grid-cols-2 lg:gap-x-10">
-        {copy.later.items.map((item) => (
-          <div class="flex flex-col gap-2 border-t border-line py-8">
-            <h3 class="text-subtitle">{item.title}</h3>
-            <p class="text-body text-slate">{item.text}</p>
-          </div>
-        ))}
       </div>
     </div>
   </section>

@@ -68,7 +68,7 @@ body{margin:0;background:#FDFEFE;font-family:'Inter Tight',Inter,system-ui,sans-
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3177}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3399}}'>
 class Component extends DCLogic {
   renderVals() {
     return {
@@ -76,7 +76,7 @@ class Component extends DCLogic {
         { name: 'Tinta', hex: '#12161C', token: '--ink', role: 'Titulares, texto, botón principal. El negro de Luzmai.', contrast: '18,1:1 sobre blanco' },
         { name: 'Rosa Luzmai', hex: '#DC7586', token: '--rose', role: 'El logo, los íconos, una línea de acento, texto grande sobre azul. Nunca texto pequeño sobre claro: una etiqueta o un número pequeño van en Gris.', contrast: '3,0:1 sobre blanco (solo gráficos y texto de 24 px o más) · 5,2:1 sobre azul' },
         { name: 'Azul Luzmai', hex: '#0E2634', token: '--navy', role: 'Banda oscura y pie. Fondo, no texto.', contrast: 'Blanco encima: 15,7:1' },
-        { name: 'Verde Luzmai', hex: '#425048', token: '--green', role: 'La tarjeta del plan Premium. Fondo, no texto. El rosa no va encima.', contrast: 'Blanco encima: 8,4:1 · menta 5,2:1 · rosa 2,8:1: no' },
+        { name: 'Verde Luzmai', hex: '#425048', token: '--green', role: 'La tarjeta de la calculadora, Calcule su plan. Fondo, no texto. El rosa no va encima.', contrast: 'Blanco encima: 8,4:1 · menta 5,2:1 · rosa 2,8:1: no' },
         { name: 'Menta', hex: '#75DCCB', token: '--mint', role: 'Solo acentos: íconos, marcas de verificación, insignias, el borde del plan destacado. Nunca fondo de una sección.', contrast: 'Tinta encima: 11,1:1 · 9,6:1 sobre azul · 5,2:1 sobre verde' },
         { name: 'Gris', hex: '#50617A', token: '--slate', role: 'Segundo renglón del titular, texto secundario, etiquetas.', contrast: '6,3:1 sobre blanco · 5,9:1 sobre gris claro' },
         { name: 'Gris alterno', hex: '#64748D', token: '--slate-soft', role: 'Notas y bordes de botón secundario, solo sobre blanco.', contrast: '4,7:1 sobre blanco · 4,46:1 sobre gris claro: no' },
@@ -88,8 +88,8 @@ class Component extends DCLogic {
         { title: 'Tamaños que se ajustan', text: 'Display, título y declaración bajan con el ancho de la pantalla (display en líneas, con el ancho de su columna), del tamaño menor en un teléfono al mayor en una pantalla ancha. El resto del texto no cambia de tamaño.' },
         { title: 'Base de 8 px', text: 'Todo espacio es múltiplo de 8: 8, 16, 24, 32, 48, 64, 96. Entre secciones, 96 px en un teléfono y 128 px en pantalla ancha, igual en todas las páginas. Dentro de una pieza pequeña (los tres puntos, un ícono junto a su texto, una etiqueta) se usa también la mitad: 4 y 12.' },
         { title: 'Contenedor de 1200 px', text: 'Centrado, con 32 px a cada lado. Texto corrido a 760 px de ancho como máximo.' },
-        { title: 'Esquinas según el tamaño', text: 'Botones, campos y opciones de un menú 12 px. Un panel dentro de una tarjeta 16 px. Burbuja de chat 18 px, con la esquina de quien habla en 4 px. Tarjetas de plan y el panel de un menú 24 px. Fotos, videos y tarjetas de producto 32 px. Redondo completo: un estado, un punto o un control del carrusel. Ningún otro valor.' },
-        { title: 'Una sola sombra', text: 'Solo la tarjeta blanca sobre gris claro lleva sombra, y siempre la misma: pegada al borde de abajo, contraída 1 px: azul al 14 % (2 px de caída, 5 px de difuminado) y tinta al 16 % (1 px, 3 px). Lo demás toma profundidad del fondo. El plan destacado se marca con un borde menta de 2 px.' },
+        { title: 'Esquinas según el tamaño', text: 'Botones, campos y opciones de un menú 12 px. Un panel dentro de una tarjeta 16 px. Burbuja de chat 18 px, con la esquina de quien habla en 4 px. Tarjetas de plan y el panel de un menú 24 px. Fotos y videos 32 px. Redondo completo: un estado, un punto o un control del carrusel. Ningún otro valor.' },
+        { title: 'Dos sombras', text: 'La de la tarjeta blanca sobre gris claro es siempre la misma: pegada al borde de abajo, contraída 1 px: azul al 14 % (2 px de caída, 5 px de difuminado) y tinta al 16 % (1 px, 3 px). La segunda, más honda y suave, es solo de lo que flota sobre la foto de los productos en Inicio: azul al 18 % (24 px de caída, 48 px de difuminado, contraída 16 px) y azul al 6 % (4 px, 12 px). Lo demás toma profundidad del fondo. El plan destacado se marca con un borde menta de 2 px.' },
         { title: 'Líneas finas', text: 'Las secciones se separan con 1 px de color Línea y espacio, no con cajas.' },
         { title: 'Los tres puntos', text: 'Los puntos del logo son los de un chat que escribe. Señalan cuál de tres opciones se describe y, en Luzmai Assistant, son el escribiendo… del chat. La etiqueta de cada sección va sin puntos. Al cargar la página, el logo sube y aparece, y sus puntos llegan uno tras otro. Sin animación si la persona pidió menos movimiento.' },
         { title: 'Solo colores de la paleta', text: 'Ningún color fuera de esta tabla. Una transparencia es un color de la paleta con opacidad: la sombra (tinta y azul), una línea sobre fondo oscuro (blanco al 16 % o 20 %), el botón sobre una foto (azul al 72 %), la pastilla del carrusel (azul al 80 %, sus puntos en blanco al 50 %), el botón suave del encabezado (rosa al 15 %, al 25 % al pasar el puntero). El botón en tinta pasa a azul al pasar el puntero.' },
