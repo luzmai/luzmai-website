@@ -2,8 +2,8 @@
 /*
  * The Assistant page's hero picture: a customer at home in the evening, the conversation, and the
  * booking it leaves, outlined in rose as in Home's scene. One image for a screen reader. Under sm
- * the three stack; from sm the cards float over the photo; between lg
- * and xl the booking leaves out its service, so it does not cover the conversation.
+ * the three stack; from sm the cards float over the photo. Under xl the conversation is narrower,
+ * and between lg and xl the booking leaves out its service, so neither covers the other.
  */
 import { Picture } from "astro:assets";
 import evening from "../../assets/media/assistant-evening.jpg";
@@ -37,7 +37,7 @@ const copy = assistant[lang].scene;
   />
   <ChatCard
     lang={lang}
-    class="relative mx-4 -mt-22 sm:absolute sm:bottom-0 sm:left-0 sm:mx-0 sm:mt-0 sm:w-[64%]"
+    class="relative mx-4 -mt-22 sm:absolute sm:bottom-0 sm:left-0 sm:mx-0 sm:mt-0 sm:w-[60%] xl:w-[64%]"
   />
   <div
     aria-hidden="true"

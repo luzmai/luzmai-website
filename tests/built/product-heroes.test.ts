@@ -24,11 +24,16 @@ describe("The hero of a product page", () => {
   });
 
   it.each([
-    ["business.html", "agenda-day-es", "agenda-day-en"],
-    ["en/business.html", "agenda-day-en", "agenda-day-es"],
-  ])("shows the agenda in the page's language on %s", (page, own, other) => {
-    expect(hero(page)).toContain(own);
-    expect(hero(page)).not.toContain(other);
+    ["business.html", "es"],
+    ["en/business.html", "en"],
+  ])("shows both agendas in the page's language on %s", (page, lang) => {
+    const pictures = [
+      ...hero(page).matchAll(/agenda-day(?:-phone)?-(?:es|en)\b/g),
+    ];
+
+    expect(new Set(pictures.map((match) => match[0]))).toEqual(
+      new Set([`agenda-day-${lang}`, `agenda-day-phone-${lang}`]),
+    );
   });
 
   it.each([
@@ -37,6 +42,12 @@ describe("The hero of a product page", () => {
     ["en.html", "en"],
     ["en/assistant.html", "en"],
   ] as const)("shares the example conversation, on %s", (page, lang) => {
-    expect(readDist(page)).toContain(conversation[lang].messages[3]);
+    const { initials, business, time, messages } = conversation[lang];
+    const text = readDist(page)
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&#39;/g, "'")
+      .replace(/[ \n]+/g, " ");
+
+    expect(text).toContain([initials, business, time, ...messages].join(" "));
   });
 });
